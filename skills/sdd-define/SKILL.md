@@ -12,15 +12,13 @@ description: "Runs the Define phase of SDD (spec-driven development) for one fea
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[the feature request, or the feature to continue]"
 
-# Pre-approves only the reading this phase does often. Creating the feature's branch and writing
+# Pre-approves only the reading this phase does often. Creating the feature's workspace and writing
 # its files is left to the normal permission prompt on purpose: section 9 keeps changes controlled.
+# No version-control tool is pre-approved: which one the project uses is its own practice.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git branch --list:*)
 ---
 
 # SDD Define: What to Build and Why
@@ -196,7 +194,7 @@ Throughout the phase, keep a working model of the feature:
 
 The questions and answers, and every decision, go into the feature's decisions record as they happen, not at the end. Your working notes can stay internal, but nothing the brief or the requirements rely on may live only in the conversation.
 
-Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and commit the feature's files on the feature branch.
+Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and save a version of the feature's files in its workspace.
 
 When new information invalidates an earlier conclusion, update the model and revisit what depends on it, including drafts already written.
 
@@ -265,19 +263,19 @@ Give the feature its identity and its place in the project, so that everything t
 
 Activities:
 
-1. Give the feature the next free number. Check the existing feature folders and the open feature branches, so the number is not taken.
+1. Give the feature the next free number. Check the existing feature folders and the open feature workspaces, so the number is not taken.
 2. Give it a short, descriptive name of a few words.
-3. Create its branch from the latest main, named as the constitution's version-control practices define. If the repository has no commits yet, ask the human to make the first one; never commit to main yourself.
+3. Create its workspace from the latest baseline, as the constitution's version-control practices define. If there is no baseline yet, ask the human to establish the first one; never save anything to the baseline yourself.
 4. Create the feature's folder with its state record and its decisions record, from their templates. The state record shows the feature in Define, and names the roadmap item it delivers.
-5. Update the roadmap on the feature branch, if Phase 2 changed it: a new item for a request that had none, or the split item closed as split, with each piece as an item and the remainder in the inbox. Record the human's choice in the decisions record.
-6. Take the first checkpoint, so the feature exists in the repository before any question is asked.
+5. Update the roadmap in the feature workspace, if Phase 2 changed it: a new item for a request that had none, or the split item closed as split, with each piece as an item and the remainder in the inbox. Record the human's choice in the decisions record.
+6. Take the first checkpoint, so the feature exists in the project's record before any question is asked.
 
-Tell the human the feature's number, name, branch and roadmap item.
+Tell the human the feature's number, name, workspace and roadmap item.
 
 Completion criteria:
 
 - The feature has a unique number and a name.
-- Its branch exists and is checked out.
+- Its workspace exists, and the work happens in it.
 - Its state and decisions records exist and follow their templates, and the state record names its roadmap item.
 
 ### Phase 4 — Discover
@@ -459,7 +457,7 @@ When the request or the answers grow beyond the smallest valuable slice:
 - Name the growth explicitly.
 - Recommend what stays in scope and what becomes a non-goal or a later feature.
 - Let the human decide, and record the decision.
-- What becomes a later feature is added to the roadmap's inbox as a candidate, on the feature branch, with this feature as its origin.
+- What becomes a later feature is added to the roadmap's inbox as a candidate, in the feature workspace, with this feature as its origin.
 - If what stays in scope no longer fits one item (the size signals of the methodology reference), the feature is too large: propose splitting it, as in Phase 2.
 
 Widening the feature beyond its roadmap item is a change to the roadmap, and the human's decision.
@@ -491,10 +489,10 @@ Before modifying an existing artifact, read it, preserve its valid content, and 
 
 ### 9.4 Authorization and honesty
 
-- Create the feature's branch and files when the human has asked for the feature; don't ask permission for every edit within the phase.
-- Change the roadmap only on the feature branch, and only to add the feature's item, record a split the human agreed to, or add candidates to the inbox. Never reorder it or drop an item.
+- Create the feature's workspace and files when the human has asked for the feature; don't ask permission for every edit within the phase.
+- Change the roadmap only in the feature workspace, and only to add the feature's item, record a split the human agreed to, or add candidates to the inbox. Never reorder it or drop an item.
 - Ask before anything destructive, or outside this feature.
-- Commit the feature's files on the feature branch at every checkpoint (section 5), following the constitution's version-control practices. Never commit to main, and do not push or merge unless the human asks.
+- Save a version of the feature's files in its workspace at every checkpoint (section 5), following the constitution's version-control practices. Never save to the baseline, and do not hand over or accept anything unless the human asks.
 - Do not claim that something was written, recorded or approved unless it actually was.
 
 ## 10. Requirements Quality Checks

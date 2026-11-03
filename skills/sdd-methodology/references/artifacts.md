@@ -156,7 +156,7 @@ A checkpoint is taken after every step, and before any stop: when the work waits
 
 1. **`decisions.md`:** add what happened since the last checkpoint: questions put to the human, their answers, decisions, notable choices, documentation impact.
 2. **`state.yaml`:** overwrite `phase`, `step`, `status`, `next`, `waiting-for-human`, `blocked-by`, `tasks`, `known-failures` and `stale` so they describe the present, and add one line to `history`.
-3. **Commit** the feature's changed files on the feature branch, never on main, with a message that says what happened, following the project's version-control practices (section 9).
+3. **Save a version** of the feature's changed files in the feature workspace, never in the baseline, with a message that says what happened, following the project's version-control practices (section 9).
 
 ### 7.3 Writing decisions
 
@@ -191,16 +191,49 @@ Skills carry established practice for the technologies, patterns and practices a
 - **New skills are approved by the human.** A phase that finds a skill would help proposes it through a decision entry; it is added as `approved` once the human agrees. Candidate skills come from the skills the session lists as available, or from the human, never from scanning the machine.
 - **Keep it current.** When the stack, the architecture or the constitution changes, check the entries that cover what changed: add, retire, or keep them.
 
-## 9. Branches and commits
+## 9. Version control
 
-Branch names, commit messages and the way work is merged belong to the project, not to the method. They are defined in the constitution's practices, and a skill in the skills catalogue may help apply them.
+The method depends on what version control does, not on any tool. It speaks of these capabilities:
+
+| Term | What it means |
+|---|---|
+| **record** | where the project's files are kept, with every saved version and its history |
+| **baseline** | the accepted state of the product; only the human changes it, by accepting a feature |
+| **feature workspace** | where a feature's work happens, created from the latest baseline and kept apart from it until the human accepts it |
+| **task workspace** | where one task is built, created from the feature workspace and kept apart from it until the task is integrated |
+| **save a version** | keep the current state of the changed files in the record, with a message that says what changed |
+| **integrate** | bring a finished task's changes into the feature workspace; **undo the integration** when it breaks the feature |
+| **update from the baseline** | bring the latest baseline into the feature workspace, so the feature is checked on top of what is accepted now |
+| **changes against the baseline** | everything the feature changes compared with the baseline |
+| **handover** | what the human receives to decide whether to accept the feature: the feature workspace and a description of it |
+| **accept** | the human brings the feature into the baseline; only the human does this |
+
+How each capability is carried out belongs to the project, not to the method: which tool is used, how workspaces and versions are named, how messages are written, how work is integrated, where the handover is made, and how finished workspaces are cleaned up. They are defined in the constitution's practices, and a skill in the skills catalogue may help apply them.
 
 The method only requires that:
 
-- Feature work happens on a feature branch, and each task on its own branch from it. Nothing is committed to main; the human merges into main.
-- A commit made for a task is traceable to its feature and its task, however the convention expresses it.
+- Feature work happens in a feature workspace, and each task in its own task workspace from it. Nothing is saved directly to the baseline; only the human accepts work into it.
+- A version saved for a task is traceable to its feature and its task, however the convention expresses it.
+- The record keeps earlier versions, so an artifact can be read as it was at any version.
 
-When the constitution says nothing about version control, follow the convention the repository's history shows, record it as an assumption in the decisions record, and recommend that the human make it a practice.
+For example, with git and a hosting platform that has pull requests:
+
+| Term | With git |
+|---|---|
+| record | the repository |
+| baseline | the main branch |
+| feature workspace | a feature branch created from the latest main |
+| task workspace | a task branch created from the feature branch, in its own working tree when tasks run at the same time |
+| save a version | a commit |
+| integrate, undo the integration | merge the task branch into the feature branch; revert the merge |
+| update from the baseline | merge or rebase the latest main into the feature branch |
+| changes against the baseline | the diff between the feature branch and main |
+| handover | push the feature branch and open a draft pull request into main |
+| accept | the human merges the pull request |
+
+A project without a version-control tool describes in its practices how each capability is met by hand, for example a workspace as a separate copy of the project and a saved version as a dated snapshot.
+
+When the constitution says nothing about version control, follow the convention the project's record shows, record it as an assumption in the decisions record, and recommend that the human make it a practice.
 
 ## 10. The documentation catalogue
 
@@ -218,11 +251,11 @@ The roadmap, `.sdd/roadmap.md`, holds the increments the product will grow by. E
 
 - **Where an item sits says what it is.** The sequence holds the items the human has placed, in priority order, the first being the next feature. The inbox holds candidates not yet placed. Closed holds the items delivered, split or dropped.
 - **Two statuses while open.** `candidate`: not yet refined enough to start. `ready`: meets the readiness criteria and can become a feature. The items near the top of the sequence are ready.
-- **In progress is not recorded.** An item is in progress while a feature whose state record names it is open. It is not marked in the roadmap, because that change would sit on the feature branch, unseen on main, until the merge.
+- **In progress is not recorded.** An item is in progress while a feature whose state record names it is open. It is not marked in the roadmap, because that change would sit in the feature workspace, unseen in the baseline, until the human accepts the feature.
 - **One item, one feature.** A feature delivers exactly one item, named in its state record's `roadmap-item`. A feature that leaves part of its item for later splits it: the original is closed as split, each piece becomes an item, and the feature names the piece it builds.
 - **The order is the human's.** Placing an item in the sequence, reordering it and dropping an item are the human's decisions. Refining an item, splitting it with the human's agreement, and adding candidates to the inbox are not.
-- **Features change it on their branch.** Define adds the remainder of an item it narrows or splits; Document closes the delivered item, with the feature and the date, and adds the feature's follow-ups to the inbox; Release adds what the human defers while the pull request is open. Those changes reach main with the merge. Outside a feature, the roadmap is changed in the working tree, and the human commits it.
+- **Features change it in their workspace.** Define adds the remainder of an item it narrows or splits; Document closes the delivered item, with the feature and the date, and adds the feature's follow-ups to the inbox; Release adds what the human defers while the handover is open. Those changes reach the baseline when the human accepts the feature. Outside a feature, the roadmap is changed in place, and the human saves it to the baseline.
 - **Never delete.** A closed item keeps its heading and its ID, with how it closed. IDs are never reused.
 - **Point, don't copy.** An item names its capability (`CAP-nn`) and its dependencies (`RM-nn`) by ID. It never restates the product description, a feature's requirements or the design.
-- **Keep it aligned.** Every planned capability in the product description has at least one item, or is explicitly deferred there. Every item names a capability that exists, or says it is an enabler. Every delivered item names a merged feature.
+- **Keep it aligned.** Every planned capability in the product description has at least one item, or is explicitly deferred there. Every item names a capability that exists, or says it is an enabler. Every delivered item names an accepted feature.
 

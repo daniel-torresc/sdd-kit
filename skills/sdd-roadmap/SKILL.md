@@ -18,10 +18,6 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git branch --list:*)
-  - Bash(git show:*)
 ---
 
 # SDD Roadmap: What to Build Next
@@ -121,7 +117,7 @@ Respect the template's structure. If it is missing, contradictory, or doesn't fi
 
 - **The roadmap,** if it exists.
 - **The product description:** its capabilities and their status, objectives, users, scope, current state, known gaps and intended evolution.
-- **The features:** every feature folder, and the state records on open feature branches, to know which items are delivered and which are in progress. Read the follow-ups and non-goals of recent features.
+- **The features:** every feature folder, and the state records in open feature workspaces, to know which items are delivered and which are in progress. Read the follow-ups and non-goals of recent features.
 - **The architecture description:** its known debt and limitations, and what the system already provides.
 - **The constitution:** any sizing or planning practice it sets.
 - **The stack:** the choices the human has fixed, and the decisions still open, which tell you where the one-way doors are.
@@ -303,7 +299,7 @@ Before writing, and after any change, verify:
 - **Slices, not layers:** every item has an outcome a user or caller can observe, or says it is an enabler and what it unblocks.
 - **Dependencies:** they point to existing items, have no cycles, and no item comes before what it depends on.
 - **Capabilities:** every item names a capability that exists in the product description, or is an enabler; every planned capability has an item, or is explicitly deferred.
-- **Delivered:** every delivered item names a merged feature, and every merged feature's item is delivered; no item is shown open that a feature has delivered.
+- **Delivered:** every delivered item names an accepted feature, and every accepted feature's item is delivered; no item is shown open that a feature has delivered.
 - **Nothing lost:** the follow-ups and deferred scope of the delivered features are in the roadmap, or were dropped by the human.
 - **One fact, one place:** nothing restates the product description, a requirement or the design.
 - **Decisions are the human's:** the order, every placement and every drop trace to the human.
@@ -340,8 +336,8 @@ Before changing the roadmap, read it. Never delete an item or reuse an ID: a clo
 
 ### 9.3 Where the change is made
 
-- **Outside a feature,** write the roadmap in the working tree, and leave the commit to the human. Never commit to main yourself.
-- **On a feature branch,** ask the human whether the change belongs to that feature. If it does, it is committed on the feature branch and reaches main with the merge; if it doesn't, it waits until the human is back on main.
+- **Outside a feature,** write the roadmap in place, and leave saving it to the baseline to the human. Never save to the baseline yourself.
+- **In a feature workspace,** ask the human whether the change belongs to that feature. If it does, it is saved in the feature workspace and reaches the baseline when the human accepts the feature; if it doesn't, it waits until the human is working outside the feature.
 
 ### 9.4 Authorization and honesty
 
@@ -372,6 +368,6 @@ When you finish, or when you stop, report:
 2. The items refined, split, added, placed, reordered or dropped, and who decided each.
 3. Any disagreement found between the roadmap, the product description and the features, and how it was resolved.
 4. Anything waiting for the human.
-5. Whether the roadmap still needs to be committed, and on which branch.
+5. Whether the roadmap still needs to be saved, and in which workspace.
 
 Distinguish what the human decided from what you recommend.

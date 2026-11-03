@@ -1,6 +1,6 @@
 # The SDD methodology in detail
 
-This document explains how a project is onboarded to SDD, and then how each piece of work travels through it, from the request to the merge: the phases, what each one aims for, what it starts from, what happens in it, what it produces, and when it is finished.
+This document explains how a project is onboarded to SDD, and then how each piece of work travels through it, from the request to the human's acceptance: the phases, what each one aims for, what it starts from, what happens in it, what it produces, and when it is finished.
 
 It describes the methodology, not how it is run. It doesn't say who carries out a phase, how the work is coordinated, or how a person is asked a question. Where each file lives, what it holds and how it is versioned is described in [artifacts.md](artifacts.md); the templates are in this skill's `templates/` folder.
 
@@ -19,7 +19,7 @@ The human decides:
 - The order of the roadmap: what is built next, what waits, and what is dropped.
 - Scope, risk, cost and legal matters.
 - Anything that can't be resolved from the files and the evidence.
-- The merge.
+- The acceptance of the finished feature into the baseline.
 
 Everything else is decided as the work goes, inside the approved scope: how an artifact is structured, implementation details, a library within the chosen stack.
 
@@ -31,14 +31,14 @@ When information is missing and the decision isn't the human's, the work doesn't
 
 Everything of substance lives in files: the artifacts, the reviews, the questions and decisions, and where the feature stands. Nothing depends on a conversation being remembered, so the work can stop at any point and resume from the files.
 
-Each feature keeps two running records next to its artifacts: its **state** (the phase, the step, what is waiting, what comes next, the tasks) and its **decisions** (every question, answer and decision about the feature, append-only). They are updated at every checkpoint, and committed on the feature branch. How they are kept is described in [artifacts.md](artifacts.md) (section 7).
+Each feature keeps two running records next to its artifacts: its **state** (the phase, the step, what is waiting, what comes next, the tasks) and its **decisions** (every question, answer and decision about the feature, append-only). They are updated at every checkpoint, and saved as a version in the feature's workspace. How they are kept is described in [artifacts.md](artifacts.md) (section 7).
 
 ### Traceability
 
 Every item has an ID, and links point upward, from what was built to what it was built for:
 
 ```
-requirement ◄── acceptance criterion ◄── task ◄── test, commit
+requirement ◄── acceptance criterion ◄── task ◄── test, saved version
      ▲
      └── component / interface
 ```
@@ -161,9 +161,9 @@ In a brownfield project, the items come from the gaps between the current and th
 | Define | The feature starts from a ready item. A request that is not on the roadmap, or is too large, is checked and split first, and the remainder is added as candidates. |
 | Design | A feature that turns out too large is split with the human, and what is taken out becomes candidates. |
 | Document | The delivered item is closed, and the feature's follow-ups are added as candidates. |
-| Release | A request, while the pull request is open, to defer something becomes a candidate. |
+| Release | A request, while the handover is open, to defer something becomes a candidate. |
 
-Changes made during a feature are made on its branch and reach main with its merge, so the human sees them in the pull request.
+Changes made during a feature are made in its workspace and reach the baseline when the human accepts it, so the human sees them in the handover.
 
 ### Keeping it aligned
 
@@ -180,7 +180,7 @@ The roadmap plans the order of change; it never describes the product, the behav
       ▼
    DEFINE ──────► DESIGN ──────► BUILD ──────► VERIFY ──────► DOCUMENT ──────► RELEASE
    what & why     how, in tasks   task by task  the whole      docs match      the human
-                                                feature        what was built  merges
+                                                feature        what was built  accepts
    ✔ brief        [✔ one-way door] ▲             │
    ✔ requirements ✔ design         │             │ blocking problems
                                    └─ fix tasks ◄┘
@@ -192,7 +192,7 @@ Onboarding runs once per project (section 2), before its first feature. After it
 
 ### Starting a feature
 
-A feature starts from a ready roadmap item, usually the first in the order: the human picks it, or brings a request that is checked against the roadmap first (section 5). It gets the next free number and a short name, its own branch from the latest main, and its own folder holding its state and decisions records. Then it enters Define.
+A feature starts from a ready roadmap item, usually the first in the order: the human picks it, or brings a request that is checked against the roadmap first (section 5). It gets the next free number and a short name, its own workspace from the latest baseline, and its own folder holding its state and decisions records. Then it enters Define.
 
 ## 5. Define: what to build and why
 
@@ -287,30 +287,30 @@ The plan has no review and no human approval of its own: it is the approved desi
 
 ## 7. Build: one task at a time
 
-**Aim.** To turn the plan into working code, one task at a time, each reviewed before it joins the feature, so the feature branch is always in a working state.
+**Aim.** To turn the plan into working code, one task at a time, each reviewed before it joins the feature, so the feature workspace is always in a working state.
 
-**Starts from** the approved design and the plan. A task can start once every task it depends on is merged. Independent tasks can run in parallel.
+**Starts from** the approved design and the plan. A task can start once every task it depends on is integrated. Independent tasks can run in parallel.
 
 Each task goes through three steps:
 
-1. **Implement.** On its own branch, created from the feature branch, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. The task is done when its tests and the project's checks pass. It stays within the task: work the task doesn't ask for is reported, not done. Documentation the change affects is noted for Document.
+1. **Implement.** In its own workspace, created from the feature workspace, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. The task is done when its tests and the project's checks pass. It stays within the task: work the task doesn't ask for is reported, not done. Documentation the change affects is noted for Document.
 2. **Review.** The change is reviewed independently (section 11) against the task, its acceptance criteria, the design and the constitution. Blocking findings are fixed and the change is reviewed again, until it is approved. If the plan turns out to be what's wrong, the task goes back to the plan.
-3. **Merge.** The approved task branch is merged into the feature branch, and the full test suite runs. If anything fails, the merge is undone and the task goes back to be fixed.
+3. **Integrate.** The approved task is integrated into the feature workspace, and the full test suite runs. If anything fails, the integration is undone and the task goes back to be fixed.
 
 If the design or the plan turns out not to work in practice, the build doesn't improvise: the task waits while the design or plan is corrected (section 12). A requirement that turns out wrong or untestable is a problem in the requirements.
 
-**Produces** code and tests, merged task by task into the feature branch, and notes on the documentation affected.
+**Produces** code and tests, integrated task by task into the feature workspace, and notes on the documentation affected.
 
-**Finished when** every task in the plan is reviewed and merged into the feature branch, and the full test suite passes.
+**Finished when** every task in the plan is reviewed and integrated into the feature workspace, and the full test suite passes.
 
 ## 8. Verify: the whole feature
 
 **Aim.** To confirm that the feature as a whole does what the requirements say, independently of how each task was built.
 
-**Starts from** the feature branch with every task merged.
+**Starts from** the feature workspace with every task integrated.
 
-1. **Full check.** Every check the project has runs against the feature branch. The results are recorded as evidence, together with the traceability matrix showing which test proves each acceptance criterion.
-2. **Feature review.** The whole feature, its full difference from main, is reviewed independently (section 11) against the requirements, the design and the evidence.
+1. **Full check.** Every check the project has runs against the feature workspace. The results are recorded as evidence, together with the traceability matrix showing which test proves each acceptance criterion.
+2. **Feature review.** The whole feature, all its changes against the baseline, is reviewed independently (section 11) against the requirements, the design and the evidence.
 
 If the full check fails or the review finds blocking problems, each becomes a **fix task**, added to the task list and the plan. Fix tasks go through Build like any other task, and then Verify runs again from the start. A problem that lies in the requirements, not the code, is a problem in the requirements (section 12).
 
@@ -332,7 +332,7 @@ Three kinds of documentation are updated, to describe what was built, not what w
 - every document in the documentation catalogue whose update triggers match what the feature changed, keeping the structure each one requires;
 - the rest of the project's own documentation that the documentation impact names.
 
-It also brings the roadmap up to date: the item the feature delivered is closed, and the feature's follow-ups (deferred open questions, scope exclusions worth a later feature, work reported but not done, rejected minor findings worth revisiting) are added as candidates, so that they reach main with the feature and the human sees them in the pull request.
+It also brings the roadmap up to date: the item the feature delivered is closed, and the feature's follow-ups (deferred open questions, scope exclusions worth a later feature, work reported but not done, rejected minor findings worth revisiting) are added as candidates, so that they reach the baseline with the feature and the human sees them in the handover.
 
 Where the code and the specification differ, the code is the truth, and the gap is reported as a problem in the specification. A required document that cannot be updated with the information available is put to the human, never skipped.
 
@@ -340,23 +340,23 @@ Where the code and the specification differ, the code is the truth, and the gap 
 
 **Finished when** the documentation describes the feature as built, and the roadmap shows the item delivered and holds the follow-ups.
 
-## 10. Release: the human merges
+## 10. Release: the human accepts
 
-**Aim.** To hand the finished feature to the human for the merge, with everything they need to decide, and to close the feature once it is merged.
+**Aim.** To hand the finished feature to the human for acceptance, with everything they need to decide, and to close the feature once it is accepted.
 
 **Starts from** a feature that has passed Verify and finished Document, with nothing waiting for the human.
 
-1. **Bring the feature up to date.** The feature branch is updated with the latest main, as the project's version-control practices say, and the full test suite and the checks run again. Conflicts or failures go back to Build as fix tasks; Release never fixes code.
+1. **Bring the feature up to date.** The feature workspace is updated from the latest baseline, as the project's version-control practices say, and the full test suite and the checks run again. Conflicts or failures go back to Build as fix tasks; Release never fixes code.
 2. **Release chores.** Whatever the project's practices or its documentation catalogue require for a release, such as a version bump, a changelog entry or release notes, is done. The method itself requires none.
-3. **The pull request.** The feature branch is pushed and a draft pull request is opened into main. Its description says what the feature does; links to the brief, the requirements, the design and the evidence; lists the decisions the human made and the ADRs; states what the human accepts by merging (assumptions, open risks, unverified qualities, known failures); names the documentation updated and the roadmap item it delivers, with the follow-ups added; and says how to try it.
-4. **While it is open.** A failing check on the pull request goes back for fix tasks, as in Verify. The human's comments on it are their input: a fix within the approved approach becomes a fix task, a change to the requirements goes back to Define, a request to defer something becomes a roadmap candidate, and a question is answered.
-5. **Closing.** Once the human merges it, the feature is done, and its roadmap item, closed on the feature branch, is delivered on main. Its merged branch is cleaned up as the project's practices say.
+3. **The handover.** The feature is handed over to the human as the project's version-control practices say ([artifacts.md](artifacts.md), section 9). Its description says what the feature does; links to the brief, the requirements, the design and the evidence; lists the decisions the human made and the ADRs; states what the human takes on by accepting it (assumptions, open risks, unverified qualities, known failures); names the documentation updated and the roadmap item it delivers, with the follow-ups added; and says how to try it.
+4. **While it is open.** A check that fails on the handover goes back for fix tasks, as in Verify. The human's comments on it are their input: a fix within the approved approach becomes a fix task, a change to the requirements goes back to Define, a request to defer something becomes a roadmap candidate, and a question is answered.
+5. **Closing.** Once the human accepts it, the feature is done, and its roadmap item, closed in the feature workspace, is delivered in the baseline. Its workspace is cleaned up as the project's practices say.
 
-Deploying is the project's own process, after the merge; it is not part of the method.
+Deploying is the project's own process, after the acceptance; it is not part of the method.
 
-**Produces** the draft pull request, and, once it is merged, the closed feature.
+**Produces** the handover, and, once the feature is accepted, the closed feature.
 
-**Finished when** the human merges the pull request. Merging into main is always the human's act. If the human closes it without merging, or wants something different instead, that is a decision for them to make, not a guess.
+**Finished when** the human accepts the feature into the baseline. Accepting it is always the human's act. If the human rejects it, or wants something different instead, that is a decision for them to make, not a guess.
 
 ## 11. Shared activities: review and research
 
@@ -373,7 +373,7 @@ Review and research are not phases of their own. Every phase can call on them, a
 | Design review | the complete design and its task list | the brief, the requirements, the research, the decisions already made, the foundational files | Design |
 | Fairness review | the write-up of a one-way door | the research note, the requirements | Design |
 | Task review | the change a task makes | the task in the plan, its acceptance criteria, the design, the constitution | Build |
-| Feature review | the whole feature: its full difference from main | the requirements, the design, the evidence | Verify |
+| Feature review | the whole feature: all its changes against the baseline | the requirements, the design, the evidence | Verify |
 
 **Independence.** The review receives the work and its sources, never the author's explanation or reasoning. It judges against the sources, not against preferences, and a decision the human made is challenged only with new evidence. It never edits what it reviews.
 
@@ -451,12 +451,12 @@ Any decision that belongs to the human (section 1) is put to them with a recomme
 |                 | Design review              | the design and everything before it                           | review file                                       | approval                                             |
 |                 | Design approval            | the design, its task list, open findings                      | —                                                 | **human approval**                                   |
 |                 | Plan                       | the approved design                                           | plan                                              | consistency check clean                              |
-| Build, per task | Implement                  | the task, its criteria, design, constitution, stack, code     | code and tests on the task branch                 | tests and checks pass                                |
+| Build, per task | Implement                  | the task, its criteria, design, constitution, stack, code     | code and tests in the task workspace              | tests and checks pass                                |
 |                 | Review                     | the change, the task, its criteria, design                    | review file                                       | approval                                             |
-|                 | Merge                      | the approved task branch                                      | merge into the feature branch                     | full suite passes                                    |
-| Verify          | Full check                 | the feature branch                                            | evidence, traceability matrix                     | —                                                    |
+|                 | Integrate                  | the approved task                                             | the task integrated into the feature workspace    | full suite passes                                    |
+| Verify          | Full check                 | the feature workspace                                         | evidence, traceability matrix                     | —                                                    |
 |                 | Feature review             | the whole feature, the evidence                               | review file                                       | no blocking findings, or fix tasks back to Build     |
 | Document        | Documentation              | everything that was built, the documentation notes            | updated documentation and roadmap                 | docs match what was built, item closed               |
-| Release         | Update and release chores  | the documented feature branch, the latest main                | updated branch, version or changelog if required  | full suite passes                                    |
-|                 | Pull request               | the updated feature branch                                    | draft pull request                                | **the human merges**                                 |
-|                 | Close                      | the merged pull request                                       | the feature done                                  | feature closed                                       |
+| Release         | Update and release chores  | the documented feature, the latest baseline                   | updated workspace, version or changelog if required | full suite passes                                    |
+|                 | Handover                   | the updated feature workspace                                 | the handover                                      | **the human accepts**                                |
+|                 | Close                      | the accepted feature                                          | the feature done                                  | feature closed                                       |

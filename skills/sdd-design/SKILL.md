@@ -12,18 +12,14 @@ description: "Runs the Design phase of SDD (spec-driven development) for one fea
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[the feature to design, or the step to continue]"
 
-# Pre-approves only the reading and git inspection this phase does often. Writing the design,
+# Pre-approves only the reading this phase does often. No version-control tool is pre-approved,
+# because which one the project uses is its own practice. Writing the design,
 # the plan, ADRs and stack changes is left to the normal permission prompt on purpose:
 # section 9 keeps changes controlled.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git diff:*)
-  - Bash(git show:*)
-  - Bash(git branch --list:*)
 ---
 
 # SDD Design: How to Build It
@@ -62,7 +58,7 @@ Apply it throughout the whole workflow:
 - **It can name the feature,** or ask for a specific step: continuing a design, revising an approved design, writing the plan, or adding fix tasks after Verify. Keep to what it asks for; every rule of this skill still applies within it.
 - **It can carry technical preferences.** Treat them as input to the design. They become constraints only if the human confirms they are, and they never override the approved requirements.
 - **It is context, not approval.** It never counts as the human's approval of the design, or as their choice in a one-way door, unless it explicitly says so about a version or a write-up they have seen.
-- **If it is empty,** take the feature from the current branch and its state record, and ask if it cannot be established.
+- **If it is empty,** take the feature from the current workspace and its state record, and ask if it cannot be established.
 
 ## 2. Operating Principles
 
@@ -183,7 +179,7 @@ Verify found blocking problems, and each becomes a fix task.
 
 Keep a working model of the design as you go: the requirements each part serves, the choices made and why, the open questions, the assumptions, and the risks. Anything the design relies on goes into the artifacts or the decisions record as it happens, not at the end.
 
-Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and commit the feature's files on the feature branch.
+Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and save a version of the feature's files in its workspace.
 
 Record in the decisions record:
 
@@ -349,7 +345,7 @@ For each task in the design's task list:
 
 - **What it delivers:** the acceptance criteria it makes true, or the groundwork it lays.
 - **What it implements:** the components and interfaces from the design.
-- **What it depends on:** the tasks that must be merged first.
+- **What it depends on:** the tasks that must be integrated first.
 - **Its stack, skills and files:** the stack concerns it involves, the skills catalogue entries to load for it, and the files it creates or changes.
 - **Its approach:** what to build and in what order.
 - **How it is checked:** the tests that will show each acceptance criterion holds, and any other check.
@@ -481,7 +477,7 @@ Before modifying an existing artifact, read it and preserve its valid content. N
 
 - Write the feature's design files when the human has asked for the design; don't ask permission for every edit within the phase.
 - Ask before anything destructive, or outside this feature. Changes to project files other than the stack and the ADRs wait for Document.
-- Commit the feature's files on the feature branch at every checkpoint, following the constitution's version-control practices. Never commit to main, and do not push or merge unless the human asks.
+- Save a version of the feature's files in its workspace at every checkpoint, following the constitution's version-control practices. Never save to the baseline, and do not hand over or accept anything unless the human asks.
 - Do not claim that something was written, reviewed, decided or approved unless it actually was.
 
 ## 10. Quality Checks

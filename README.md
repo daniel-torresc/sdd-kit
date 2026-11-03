@@ -28,7 +28,7 @@
 
 ---
 
-SDD Kit gives an AI coding agent a structured way to build software. A project is onboarded once. After that, every feature starts as a written specification the human approves. It is then designed, built task by task, verified, and documented, and it ends as a draft pull request that only the human merges. Each step leaves a versioned file in the repository, so the work can be reviewed, traced, paused and resumed by anyone, in any session.
+SDD Kit gives an AI coding agent a structured way to build software. A project is onboarded once. After that, every feature starts as a written specification the human approves. It is then designed, built task by task, verified, and documented, and it ends as a handover, such as a draft pull request, that only the human accepts. Each step leaves a versioned file in the project, so the work can be reviewed, traced, paused and resumed by anyone, in any session.
 
 SDD Kit is **the core methodology, not a complete ecosystem**. It sets the development process: the phases, the artifacts, the approvals, the reviews and the traceability. It does not try to teach the agent every framework, architecture style or engineering practice, and it does not ship integrations. Those come from the skills, tools and MCP servers you already use, or choose to add. A project records the skills it relies on in a catalogue, and every phase loads the ones that apply. You keep your existing open-source and proprietary skills, your tools and your practices. **The methodology organizes the process. The ecosystem around it makes the agent capable.**
 
@@ -93,7 +93,7 @@ Spec-driven development answers these by putting a written, approved specificati
 | A way to record which external skills a project relies on, and when to load them | A skill installer or discovery service. Curated plugins are listed separately, in [sdd-marketplace](https://github.com/daniel-torresc/sdd-marketplace) |
 | A process that works alongside your MCP servers, tools and CI | A set of integrations, MCP servers or CI pipelines |
 
-The methodology is technology-agnostic. It doesn't prescribe a language, an architecture style, a testing strategy such as TDD, or a branching model. Each project writes down its own choices in its foundational files.
+The methodology is technology-agnostic. It doesn't prescribe a language, an architecture style, a testing strategy such as TDD, or a version-control tool. It relies on what version control does (a baseline only the human changes, separate workspaces for features and tasks, saved versions, integration and a handover), and each project writes down in its foundational files how its own tools provide that, git or otherwise.
 
 ---
 
@@ -130,7 +130,7 @@ This is the most important idea in SDD Kit: **the methodology provides the struc
 A few examples show how the layers fit together:
 
 - **Architecture.** A hexagonal-architecture skill explains how to separate the domain from its adapters. The methodology decides when that knowledge is used: when the feature is designed, when each task is built, and when the change is reviewed.
-- **Testing.** A TDD or testing skill helps the agent write effective tests. The methodology says that every acceptance criterion needs a test that names its ID, that a task is reviewed before it is merged, and that Verify shows which test proves each criterion. Test-first itself is a practice your project can require in its constitution; the methodology doesn't impose it.
+- **Testing.** A TDD or testing skill helps the agent write effective tests. The methodology says that every acceptance criterion needs a test that names its ID, that a task is reviewed before it is integrated, and that Verify shows which test proves each criterion. Test-first itself is a practice your project can require in its constitution; the methodology doesn't impose it.
 - **Frameworks.** A LangChain or Pydantic skill provides framework-specific implementation knowledge. The methodology structures the feature that uses the framework.
 - **Documentation.** A skill for your company's runbook format tells the agent how a runbook must look. The documentation catalogue says the runbook must be updated whenever a feature changes deployment, and Document does it.
 - **Tools.** An issue-tracker or documentation MCP server lets the agent read tickets or look things up. The methodology doesn't need to know about it; the agent uses it wherever it helps.
@@ -153,7 +153,7 @@ Any skill your agent can load can be listed, including ones from other repositor
 The methodology doesn't reference, configure or record MCP servers or other tools, and the plugin's own `.mcp.json` is empty. Tools you configure in your agent stay available during every phase, and the agent uses them as it normally would. Two places in your project's files do touch tooling:
 
 - `stack.yaml` lists the **commands** used to install, test, check, build and run the project. Build, Verify and Release run those commands.
-- The constitution's **practices** can state how a tool must be used, for example "every pull request is opened with the GitHub CLI".
+- The constitution's **practices** can state how a tool must be used, for example "every handover is opened as a pull request with the GitHub CLI".
 
 No foundational file catalogues tools the way `skills.yaml` catalogues skills (see [Future work](#future-work)).
 
@@ -168,7 +168,7 @@ flowchart TD
     ON["Onboard (once per project)<br/>foundational files, first roadmap<br/>+ readiness verdict"] --> RM["Roadmap (any time)<br/>refine, split, order the increments"]
     RM --> G0{{"Human decides the order"}}
     G0 --> PICK["Define: choose the item<br/>the next ready one, split if too large"]
-    PICK --> START["Start a feature<br/>number, branch, folder, records"]
+    PICK --> START["Start a feature<br/>number, workspace, folder, records"]
     START --> DISC["Define: Discover<br/>question rounds with the human"]
     DISC --> BRIEF["Write the brief"]
     BRIEF --> G1{{"Human approves brief"}}
@@ -181,18 +181,18 @@ flowchart TD
     DES --> DREV["Independent design review"]
     DREV --> G4{{"Human approves design"}}
     G4 --> PLAN["Plan each task<br/>+ consistency check"]
-    PLAN --> BUILD["Build, per task:<br/>implement, review, merge"]
+    PLAN --> BUILD["Build, per task:<br/>implement, review, integrate"]
     BUILD --> VER["Verify: full check, evidence,<br/>independent feature review"]
     VER -- "blocking problems" --> FIX["Design adds fix tasks"]
     FIX --> BUILD
     VER -- "pass" --> DOC["Document: docs match what was built,<br/>roadmap item closed, follow-ups added"]
-    DOC --> REL["Release: update with main,<br/>release chores, draft PR"]
-    REL --> G5{{"Human merges"}}
+    DOC --> REL["Release: update from the baseline,<br/>release chores, handover"]
+    REL --> G5{{"Human accepts"}}
     G5 --> CLOSE["Close the feature"]
     CLOSE -. "next increment" .-> RM
 ```
 
-Hexagons are human decisions. Within a feature, each phase starts only when the one before it has finished, and each phase skill checks that before it starts. There are only two ways back: blocking problems found in Verify (or later, on the pull request) become **fix tasks** that go through Build again, and an approved artifact that turns out to be wrong can be corrected at any point, after which everything built on it is checked again.
+Hexagons are human decisions. Within a feature, each phase starts only when the one before it has finished, and each phase skill checks that before it starts. There are only two ways back: blocking problems found in Verify (or later, on the handover) become **fix tasks** that go through Build again, and an approved artifact that turns out to be wrong can be corrected at any point, after which everything built on it is checked again.
 
 ### Where the human is involved
 
@@ -207,7 +207,7 @@ Hexagons are human decisions. Within a feature, each phase starts only when the 
 | Unverifiable qualities | Accepts them as a recorded risk, or provides what is needed to verify them |
 | Required documents with missing information | Supplies it |
 | New skills or catalogued documents | Approves them |
-| The pull request | Reviews it, comments, and merges. **Merging into main is always the human's act.** |
+| The handover (for example a pull request) | Reviews it, comments, and accepts it. **Accepting a feature into the baseline is always the human's act.** |
 
 The agent decides everything else inside the approved scope, such as how to structure components, which library to use within the chosen stack and how to implement a behaviour. It records the notable choices so you can review them.
 
@@ -219,7 +219,7 @@ Each phase is a skill you invoke. Every phase skill:
 
 - loads `sdd-methodology` and reads the templates it will fill;
 - resumes from the feature's records if the phase was interrupted;
-- takes a **checkpoint** after every step: it appends to `decisions.md`, overwrites `state.yaml` and commits on the feature branch;
+- takes a **checkpoint** after every step: it appends to `decisions.md`, overwrites `state.yaml` and saves a version in the feature's workspace;
 - ends with a report of where the feature stands and what is waiting for you.
 
 ### Onboard: once per project
@@ -253,7 +253,7 @@ Onboarding can be run again at any time to review or update the foundational fil
 - **Inputs:** the next ready roadmap item, or your request; the product description, the constitution, the stack, and earlier features that touch the same area.
 - **Activities:**
   1. **Choose the item:** the feature delivers exactly one roadmap item. Asked for the next feature, the agent takes the first ready item. Given a request, it matches it to an item or checks it as a new one. An item or request that is too large is split with you before the feature opens, and the rest goes to the roadmap.
-  2. **Open the feature:** it gets the next free number (`F003`), a short name, a branch from the latest main named as your constitution says, and a folder `specs/003-<slug>/` holding `state.yaml` and `decisions.md`.
+  2. **Open the feature:** it gets the next free number (`F003`), a short name, a workspace from the latest baseline (with git, a branch from main) named as your constitution says, and a folder `specs/003-<slug>/` holding `state.yaml` and `decisions.md`.
   3. **Discover:** for every unknown, the agent decides whether the files answer it, whether it needs research, whether it can be a recorded assumption, or whether only you can answer it. Your questions come in rounds. Each question says why it matters and gives a recommended answer. Answers are recorded word for word, and nothing is asked twice. There is no fixed number of rounds: the loop ends when nothing important is open, or when you say "use the recommendations".
   4. **Brief:** the problem, the users, the desired outcome, success criteria (`SC-nn`) with baselines and targets, scope and non-goals, constraints (`CON-nn`), assumptions, open questions and risks. You approve it.
   5. **Requirements:** functional requirements (`REQ-nn`), written in EARS patterns ("When …, the system shall …"), each with acceptance criteria (`AC-nn.m`) concrete enough that anyone could check them, plus measurable qualities (`NFR-nn`), each stating how it will be verified. You approve them.
@@ -277,24 +277,24 @@ Onboarding can be run again at any time to review or update the foundational fil
 
 ### Build: one task at a time
 
-**Skills:** `sdd-build` coordinates, `sdd-implement` builds each task, `sdd-review` reviews it. · **Purpose:** turn the plan into working code, keeping the feature branch working after every merge.
+**Skills:** `sdd-build` coordinates, `sdd-implement` builds each task, `sdd-review` reviews it. · **Purpose:** turn the plan into working code, keeping the feature workspace working after every integration.
 
 - **Inputs:** the approved design, the checked plan, the constitution, and the `stack.yaml` commands.
 - **Activities:**
   1. **Baseline:** the full test suite and checks run first, and pre-existing failures are recorded as `known-failures`, so a task is judged only on what it changes.
-  2. **Task loop:** a task starts when every task it depends on is merged. By default up to three tasks run in parallel; your constitution or your input can change that limit. Each task is implemented in its **own subagent, working copy and branch**. It is built with tests that name the acceptance criteria they prove (`F003:AC-02.1`), following the constitution, the stack and the skills the task names. Work outside the task is reported, not done.
+  2. **Task loop:** a task starts when every task it depends on is integrated. By default up to three tasks run in parallel; your constitution or your input can change that limit. Each task is implemented in its **own subagent and task workspace**. It is built with tests that name the acceptance criteria they prove (`F003:AC-02.1`), following the constitution, the stack and the skills the task names. Work outside the task is reported, not done.
   3. **Task review:** a separate subagent reviews the change against the task, its criteria, the design and the constitution. Blocking findings are fixed and reviewed again.
-  4. **Merge:** approved tasks merge into the feature branch one at a time, and the full suite runs after each merge. If anything fails, the merge is undone and the task goes back to be fixed.
+  4. **Integrate:** approved tasks are integrated into the feature workspace one at a time, and the full suite runs after each one. If anything fails, the integration is undone and the task goes back to be fixed.
 - **Rules worth knowing:** Build never changes the requirements, the design or the plan. A blocked task holds only itself and the tasks that depend on it, and everything else keeps going.
-- **Done when:** every task is merged, every acceptance criterion has a test that names it, and the full suite passes with no failures beyond the known ones.
+- **Done when:** every task is integrated, every acceptance criterion has a test that names it, and the full suite passes with no failures beyond the known ones.
 
 ### Verify: the whole feature
 
 **Skill:** `sdd-verify` · **Purpose:** confirm that the feature as a whole does what the requirements say, independently of how each task was built.
 
 - **Activities:**
-  1. **Full check:** every project check runs on the feature branch. A **traceability matrix** links each acceptance criterion to the tests that name it and their results. Each quality is verified as its requirement says. Everything is recorded in `evidence/README.md`.
-  2. **Feature review:** an independent review of the full difference from main, against the requirements, the design and the evidence.
+  1. **Full check:** every project check runs in the feature workspace. A **traceability matrix** links each acceptance criterion to the tests that name it and their results. Each quality is verified as its requirement says. Everything is recorded in `evidence/README.md`.
+  2. **Feature review:** an independent review of all the feature's changes against the baseline, against the requirements, the design and the evidence.
 - **Rules worth knowing:** only results from checks that actually ran count. A flaky test counts as a failure. A quality that can't be verified in the available environment goes to you, never passes silently. Verify changes no code.
 - **Outcome:** if everything passes, the feature moves to Document. If something fails, Design adds fix tasks, Build builds them, and Verify runs again from the start.
 
@@ -305,17 +305,17 @@ Onboarding can be run again at any time to review or update the foundational fil
 - **Updates:** the product and architecture descriptions; the roadmap, where it closes the delivered item and adds the feature's follow-ups as candidates; every entry in the **documentation catalogue** whose `update-when` trigger matches the feature, in the structure that document requires; and anything else named in the documentation impact collected during Build.
 - **Rules worth knowing:** where the code and the specification differ, the documentation follows the code, and the gap is reported to you. A required document that can't be completed with the information available goes to you, and is never skipped.
 
-### Release: the human merges
+### Release: the human accepts
 
-**Skill:** `sdd-release` · **Purpose:** hand the feature to you with everything you need to decide, and close it once merged.
+**Skill:** `sdd-release` · **Purpose:** hand the feature to you with everything you need to decide, and close it once accepted.
 
 - **Activities:**
-  1. Bring the branch up to date with main, then re-run the suite and the checks. Conflicts and new failures become fix tasks; Release never fixes code itself.
+  1. Bring the feature up to date from the baseline, then re-run the suite and the checks. Conflicts and new failures become fix tasks; Release never fixes code itself.
   2. Do the release chores your practices or catalogue require, such as a version bump, a changelog entry or release notes. The method itself requires none.
-  3. Push the branch and open a **draft pull request**. Its description says what the feature does, links the specification and the evidence, lists your decisions and the ADRs, states **what you accept by merging** (assumptions, open risks, unverified qualities, known failures), names the documentation updated and the roadmap item delivered with the follow-ups added, and explains how to try it. With no remote, the branch itself is the handover.
-  4. While the pull request is open, failing checks become fix tasks. Your comments are recorded and routed: a fix within the approved approach becomes a fix task, a change to the requirements goes back to Define, a request to leave something for later goes to the roadmap, and a question is answered.
-  5. Once you merge, the feature is closed and the branch is cleaned up as your practices say. Its roadmap item and **follow-ups** were updated on the feature branch, so they reach main with the merge and you see them in the pull request.
-- **Rules worth knowing:** Release never merges into main and never pushes to it. Deployment is your own process, after the merge, and is outside the method.
+  3. Hand the feature over as your practices say, as a draft where your tools allow it (with git, push the branch and open a **draft pull request**). Its description says what the feature does, links the specification and the evidence, lists your decisions and the ADRs, states **what you take on by accepting it** (assumptions, open risks, unverified qualities, known failures), names the documentation updated and the roadmap item delivered with the follow-ups added, and explains how to try it. With no place to hand it over, the feature workspace itself is the handover.
+  4. While the handover is open, failing checks become fix tasks. Your comments are recorded and routed: a fix within the approved approach becomes a fix task, a change to the requirements goes back to Define, a request to leave something for later goes to the roadmap, and a question is answered.
+  5. Once you accept it, the feature is closed and its workspace is cleaned up as your practices say. Its roadmap item and **follow-ups** were updated in the feature workspace, so they reach the baseline with the feature and you see them in the handover.
+- **Rules worth knowing:** Release never accepts the feature into the baseline and never saves anything to it. Deployment is your own process, after the acceptance, and is outside the method.
 
 ---
 
@@ -330,7 +330,7 @@ Two activities aren't phases. Any phase calls on them, and both run **independen
 | Design review | the design and its task list | brief, requirements, research, decisions, foundational files, ADRs | Design |
 | Fairness review | the write-up of a one-way door | the research note, requirements, constraints | Design |
 | Task review | one task's change | the task, its criteria, the design, the constitution, the stack | Build |
-| Feature review | the full difference from main | requirements, design, evidence | Verify |
+| Feature review | all its changes against the baseline | requirements, design, evidence | Verify |
 
 - **Findings:** each finding is `blocking` or `minor`. A blocking finding must carry concrete evidence, or it is downgraded to minor. Anything that would add scope is minor.
 - **Verdicts and answers:** the verdict is `approve` or `changes-required`. Every finding gets one answer in a separate answers file: fixed, or rejected with a reason grounded in the sources. Review files are never edited.
@@ -432,7 +432,7 @@ When a file's `version` is higher than the version another file lists for it in 
 IDs are local to a feature, and across features they are prefixed with the feature ID (`F003:REQ-02`). They are never reused or renumbered; an item that no longer applies is marked `[withdrawn]`. Links point upward, from what was built to what it was built for:
 
 ```
-requirement (REQ-02) ◄── acceptance criterion (AC-02.1) ◄── task (T-04) ◄── test, commit
+requirement (REQ-02) ◄── acceptance criterion (AC-02.1) ◄── task (T-04) ◄── test, saved version
         ▲
         └── component / interface (C-01, IF-02)
 ```
@@ -466,7 +466,7 @@ sdd-kit/
 │   ├── sdd-define/SKILL.md        Define
 │   ├── sdd-design/SKILL.md        Design
 │   ├── sdd-build/SKILL.md         Build (coordinator)
-│   ├── sdd-implement/SKILL.md     one task: implement, fix review findings, fix a failed merge
+│   ├── sdd-implement/SKILL.md     one task: implement, fix review findings, fix a failed integration
 │   ├── sdd-review/SKILL.md        one independent review round
 │   ├── sdd-research/SKILL.md      one independent research question
 │   ├── sdd-verify/SKILL.md        Verify
@@ -484,7 +484,7 @@ sdd-kit/
 - **The roadmap skill** (`sdd-roadmap`) works on the project, not on a feature, like onboarding. It can run at any time, and the phases rely on the roadmap it keeps.
 - **Shared skills** (`sdd-implement`, `sdd-review`, `sdd-research`) do one unit of work each. A phase starts them in a **subagent** that gets only the feature, the IDs and the file paths, so the work stays independent. Each one documents how a phase should start it, in its last section. You can also invoke them directly, for example to review a specific task.
 - **Activation.** In Claude Code, every skill except `sdd-methodology` is a slash command. Skills also load automatically when your request matches their description, so "let's design feature 3" works too. `sdd-methodology` is hidden from the menu (`user-invocable: false`) and loads whenever the method or its files are needed.
-- **Permissions.** Each skill pre-approves only reading files and inspecting git, plus web search for `sdd-research` and `git fetch` for `sdd-release` (`allowed-tools`). Writing files, committing, running tests, pushing and opening pull requests go through your agent's normal permission prompts.
+- **Permissions.** Each skill pre-approves only reading files, plus web search for `sdd-research` (`allowed-tools`). No version-control tool is pre-approved, because which one a project uses is its own practice. Writing files, saving versions, running tests and making the handover go through your agent's normal permission prompts.
 
 You normally don't modify anything in SDD Kit to use it. Your project's configuration lives in your project's `.sdd/` folder.
 
@@ -501,7 +501,7 @@ You normally don't modify anything in SDD Kit to use it. Your project's configur
 - decides reversible, in-scope details itself, and records the notable ones;
 - puts every decision that belongs to you to you, with a recommended answer;
 - starts reviews, research and task implementations in separate subagents;
-- keeps the running records and commits them at every checkpoint;
+- keeps the running records and saves them as a version at every checkpoint;
 - reports honestly, never claiming that a check ran, a test passed or something was approved unless it did.
 
 **You:**
@@ -510,10 +510,10 @@ You normally don't modify anything in SDD Kit to use it. Your project's configur
 - answer Discover questions and approve the brief, the requirements and the design;
 - make one-way-door choices, and settle disputes and non-converging reviews;
 - choose which skills, documents and practices the project uses, and install the skills you want;
-- review the pull request and the changes it contains, and merge it;
+- review the handover and the changes it contains, and accept it;
 - remain responsible for the software. The methodology makes the agent's work explicit and reviewable; it does not make the agent infallible.
 
-**Specific to the agent integration:** subagents, separate working copies, the `allowed-tools` frontmatter, `$ARGUMENTS` in the skills and the plugin manifest are Claude Code mechanisms. The methodology itself, meaning the principles, the phases, the files and the IDs, doesn't depend on them. Where a subagent isn't available, `sdd-review` and `sdd-research` say to run the review or research in a fresh session, and to state when independence was limited.
+**Specific to the agent integration:** subagents, separate task workspaces, the `allowed-tools` frontmatter, `$ARGUMENTS` in the skills and the plugin manifest are Claude Code mechanisms. The methodology itself, meaning the principles, the phases, the files and the IDs, doesn't depend on them. Where a subagent isn't available, `sdd-review` and `sdd-research` say to run the review or research in a fresh session, and to state when independence was limited.
 
 ---
 
@@ -522,8 +522,8 @@ You normally don't modify anything in SDD Kit to use it. Your project's configur
 ### Prerequisites
 
 - **[Claude Code](https://code.claude.com).** SDD Kit is a Claude Code plugin; no other agent is supported or tested today.
-- **A git repository** for your project.
-- **Optional:** a remote, and a way for the agent to push and open pull requests (for example the GitHub CLI). Without one, Release hands over the feature branch instead of a pull request.
+- **Version control** for your project, with any tool (git is the documented example) or by hand, described in your constitution's practices.
+- **Optional:** a place for the handover and a way for the agent to use it, for example a remote and the GitHub CLI for pull requests. Without one, Release hands over the feature workspace itself.
 - **Optional:** the skills and MCP servers you want the project to use, installed in Claude Code.
 
 ### Install
@@ -565,13 +565,13 @@ What to expect:
 - A short explanation of the process, and how the agent read your input.
 - **Greenfield:** questions about purpose, users, scope and constraints first, and technology only after that. Open technology choices come with a few realistic options, their trade-offs and a recommendation.
 - **Brownfield:** an inventory of the repository first, then a baseline summary of what is present, what is uncertain, what is missing and what may need improvement. The agent asks only what the repository can't answer, and keeps current state, intended state and debt apart.
-- Questions about principles and practices, including your branch and commit conventions.
+- Questions about principles and practices, including how your version control provides workspaces, saved versions, integration and the handover.
 - **Skills:** for each significant technology, pattern or practice, the agent proposes skills from the ones your session lists, and asks which ones you already use or want. You approve, reject or defer each one.
 - **Documents:** the agent asks which documents the company, a regulation, a contract or the team requires you to keep current, and whether each one must follow a template.
 - **Roadmap:** the planned capabilities sliced into small increments, the first ones refined until they are ready, and an order for you to decide.
 - A consolidated summary for you to correct, then the seven files in `.sdd/`, then a validation report with a READY / READY WITH CAVEATS / NOT READY verdict.
 
-Review the files and commit them to main yourself. The onboarding skill doesn't commit them, and every later phase works on feature branches and never commits to main, so features start from the main branch that holds your foundational files.
+Review the files and save them to your baseline yourself (with git, commit them to main). The onboarding skill doesn't save them there, and every later phase works in feature workspaces and never saves to the baseline, so features start from a baseline that holds your foundational files.
 
 ### 2. Define the first feature
 
@@ -585,7 +585,7 @@ or, with a request of your own:
 /sdd-define Agents should be able to see a one-paragraph summary of a long ticket thread
 ```
 
-The agent takes the first ready roadmap item, or checks your request against the roadmap, and proposes a split if it is too large to be one feature. It then opens the feature (number, name, branch, folder), asks question rounds, and then puts the brief and then the requirements to you for approval. Read the assumptions it lists. That is where silent guesses would otherwise hide.
+The agent takes the first ready roadmap item, or checks your request against the roadmap, and proposes a split if it is too large to be one feature. It then opens the feature (number, name, workspace, folder), asks question rounds, and then puts the brief and then the requirements to you for approval. Read the assumptions it lists. That is where silent guesses would otherwise hide.
 
 ### 3. Continue through the phases
 
@@ -597,7 +597,7 @@ The agent takes the first ready roadmap item, or checks your request against the
 /sdd-release
 ```
 
-Each phase reads the current feature from the checked-out branch and its `state.yaml`. You run the phases in order; nothing chains them automatically yet. At any time you can stop and come back later, in a new session: run the same phase skill again, and it resumes from the files. `state.yaml`'s `next` field always says what the next run must do.
+Each phase reads the current feature from the workspace you are in and its `state.yaml`. You run the phases in order; nothing chains them automatically yet. At any time you can stop and come back later, in a new session: run the same phase skill again, and it resumes from the files. `state.yaml`'s `next` field always says what the next run must do.
 
 ### An illustrative example
 
@@ -629,9 +629,9 @@ Then they run the feature:
 
 1. **Define:** `/sdd-define` asks, among other things, whether summaries must be stored or generated on demand, and recommends on demand. Answers go into `decisions.md`. The brief and requirements are approved, for example `REQ-01`: *"When an agent opens a ticket with more than 10 messages, the system shall show a summary of at most 120 words."*
 2. **Design:** `/sdd-design` loads both skills, because both list `design`. The choice of model provider costs money, so it is a one-way door: research compares the options, a fairness review checks the comparison, and the team chooses. The choice becomes `ADR-0003` and a `stack.yaml` entry. After an independent review, the team approves the design and its five tasks.
-3. **Build:** `T-02`'s plan entry lists `Skills: langchain-skills:langchain-fundamentals`. Its subagent loads that skill while implementing, and writes a test named for `F001:AC-01.2`. A separate reviewer subagent approves the change. It merges, and the full suite passes.
+3. **Build:** `T-02`'s plan entry lists `Skills: langchain-skills:langchain-fundamentals`. Its subagent loads that skill while implementing, and writes a test named for `F001:AC-01.2`. A separate reviewer subagent approves the change. It is integrated, and the full suite passes.
 4. **Verify:** the traceability matrix shows a passing test for every criterion. The latency quality can't be measured without production traffic, so the team accepts it as a recorded risk.
-5. **Document and Release:** the API reference is in `documentation.yaml`, with `update-when: ["a new or changed public API"]` and `format: acme-platform:api-standards`, so Document updates it in the company format. Release opens a draft pull request that lists the accepted latency risk. A human merges it.
+5. **Document and Release:** the API reference is in `documentation.yaml`, with `update-when: ["a new or changed public API"]` and `format: acme-platform:api-standards`, so Document updates it in the company format. Release hands it over with the latency risk listed as accepted. A human accepts it.
 
 The methodology supplied the process and the record. The two skills supplied knowledge SDD Kit doesn't have.
 
@@ -644,7 +644,7 @@ The methodology supplied the process and the record. The two skills supplied kno
 | To decide… | Put it in | Notes |
 |---|---|---|
 | Engineering principles, hard constraints, required practices | `constitution.md` (`PR-`, `NC-`, `EP-` entries) | Test-first, code-review rules, security and privacy rules belong here. Changed only deliberately, with the human. |
-| Branch names, commit messages, how work is merged and cleaned up | `constitution.md` practices | The method only requires a feature branch, a branch per task, nothing committed to main, and commits traceable to their feature and task. If the constitution is silent, the agent follows the repository's history, records that as an assumption, and recommends adding a practice. |
+| Your version-control tool and conventions: workspaces, saved versions, integration, handover, acceptance, clean-up | `constitution.md` practices | The method only requires a workspace per feature and per task, nothing saved directly to the baseline, only the human accepting into it, and saved versions traceable to their feature and task. The methodology's artifacts reference shows git as an example. If the constitution is silent, the agent follows the convention the project's record shows, records that as an assumption, and recommends adding a practice. |
 | How many tasks Build runs in parallel | `constitution.md` practices, or the `/sdd-build` input | Default 3. |
 | Technologies, and which ones are non-negotiable | `stack.yaml` `technologies:` | `fixed: true` entries are never changed without you. |
 | How to install, test, check, build and run the project | `stack.yaml` `commands:` | Build, Verify and Release run these. Never list production deploys or infrastructure applies. |
@@ -710,7 +710,7 @@ Document updates every `active` entry whose triggers match what the feature chan
 
 ### Conventions, not enforcement
 
-Every rule above is an instruction the agent follows: the fixed stack entries, approved skills only, nothing committed to main, the human merges. SDD Kit has no hook or script that blocks a violation. If you need hard guarantees, add them in your environment, for example with branch protection on main, CI checks, or your agent's permission settings.
+Every rule above is an instruction the agent follows: the fixed stack entries, approved skills only, nothing saved directly to the baseline, the human accepts. SDD Kit has no hook or script that blocks a violation. If you need hard guarantees, add them in your environment, for example with protection on your baseline (branch protection on main, with git), CI checks, or your agent's permission settings.
 
 ---
 
@@ -722,15 +722,15 @@ Every rule above is an instruction the agent follows: the fixed stack entries, a
 | Roadmap readiness and size signals | Each feature is one small, independently deliverable increment | Roadmap, Define, Design | Epics posing as features, layers instead of slices, deferred work that gets lost | Judgement by the agent against signals, not fixed limits; your order and your approvals decide |
 | Onboarding validation and readiness verdict | Consistency within and across the foundational files; brownfield evidence; constitution quality | End of Onboard | Contradictions, misplaced facts, debt disguised as a standard | Judgement by the agent; doesn't prove the files are complete |
 | Requirements checks | Coverage of the brief, one behaviour per requirement, unambiguous and observable wording, checkable criteria | Before the requirements reach you | Vague words, untestable criteria, scope drift | The agent can't know needs you never stated |
-| Human approvals | Brief, requirements, design, one-way doors, merge | Define, Design, Release | Misread intent, wrong approach | Only as good as the review you give them |
+| Human approvals | Brief, requirements, design, one-way doors, acceptance | Define, Design, Release | Misread intent, wrong approach | Only as good as the review you give them |
 | Independent reviews | Design, fairness, task, feature | Design, Build, Verify | Gaps, contradictions, defects, unsafe code, uneven comparisons | Independence relies on subagents receiving only paths; the reviewer is still an AI model |
 | Plan consistency check | Criterion coverage, complete task fields, no dependency cycles, no clashing parallel tasks | End of Design | Undelivered criteria, impossible orderings | Performed by the agent, not by a script |
 | Versions and `upstream` | Staleness of derived artifacts | Every change after a review or approval | Designs or plans built on outdated requirements | The agent must bump versions; nothing checks that it did |
 | Test-to-criterion naming and traceability matrix | Every acceptance criterion has a test that names it and passes | Build, Verify | Unproven criteria, failing tests | A test that names a criterion may still test it poorly; the task and feature reviews look for this |
-| Baseline and known failures | Tasks judged only on new failures | Build start, every merge, Verify, Release | Regressions | Depends on `stack.yaml` commands covering the project's real checks |
-| Merge undo on failure | Feature branch always green | Every task merge | Broken integrations | Only as strong as the test suite |
+| Baseline and known failures | Tasks judged only on new failures | Build start, every integration, Verify, Release | Regressions | Depends on `stack.yaml` commands covering the project's real checks |
+| Integration undo on failure | Feature workspace always green | Every task integration | Broken integrations | Only as strong as the test suite |
 | Evidence | What actually ran, with results and limits | Verify | Claims without proof; flaky tests counted as failures | Records what was observed; doesn't make up for missing tests |
-| Append-only decision record | Who decided what, when, in which words | Throughout | Lost or rewritten decisions | A convention; git history is the backstop |
+| Append-only decision record | Who decided what, when, in which words | Throughout | Lost or rewritten decisions | A convention; the record's version history is the backstop |
 
 Two distinctions matter:
 
@@ -747,8 +747,8 @@ Each benefit below rests on a concrete mechanism. How much of it you get depends
 |---|---|
 | Clarity before code | Discover rounds, an approved brief and requirements, and requirements that contain nothing technical |
 | Fewer silent decisions | Recorded assumptions, one-way doors put to you, "decided along the way" entries |
-| Continuity across sessions | `state.yaml` + `decisions.md`, a checkpoint and commit after every step, a fixed order for resuming |
-| Reviewable AI output | Small tasks, an independent review per task, a feature review, and a pull request description that states what merging accepts |
+| Continuity across sessions | `state.yaml` + `decisions.md`, a checkpoint and saved version after every step, a fixed order for resuming |
+| Reviewable AI output | Small tasks, an independent review per task, a feature review, and a handover description that states what accepting takes on |
 | Traceability | Stable IDs, `upstream` versions, tests that name the criteria they prove, the traceability matrix |
 | Scope control | A roadmap of ready, small increments; smallest valuable slice, non-goals, "reported, not done", scope-adding findings are minor |
 | Reusable project knowledge | Seven foundational files kept current by Document, and ADRs |
@@ -768,21 +768,21 @@ SDD Kit makes no measured claims about speed or defect rates. No empirical evalu
 - A roadmap of small, independently deliverable increments, kept at any time, from which every feature starts.
 - The full feature lifecycle: Define → Design → Build → Verify → Document → Release, with resumption at any step.
 - One-way doors, independent design, fairness, task and feature reviews, and independent research.
-- Parallel task builds with per-task branches and working copies, and merge-and-test after each task.
+- Parallel task builds with a workspace per task, and integrate-and-test after each task.
 - Fix tasks after Verify, and from pull-request checks or comments.
 - A skills catalogue and a documentation catalogue, both chosen by the human.
-- Projects with or without a remote.
+- Projects with or without a place for the handover, and with any version-control tool the constitution describes.
 
 ### Limitations
 
 - **One agent.** Only Claude Code is supported. The skills use the common `SKILL.md` format, but other agents haven't been tested, and the skills rely on Claude Code features (subagents, `allowed-tools`, `$ARGUMENTS`).
 - **No orchestrator.** You invoke each phase yourself. The plugin description says a phase can run "as part of the whole flow", but no skill drives the whole flow yet.
-- **No enforcement.** There are no hooks, scripts or validators; every rule is an instruction. Use branch protection and CI for hard guarantees.
+- **No enforcement.** There are no hooks, scripts or validators; every rule is an instruction. Use your tools' protections (such as branch protection) and CI for hard guarantees.
 - **One workflow.** Every change goes through the full feature lifecycle. There is no lighter path for bug fixes, small changes, refactoring or incidents.
 - **No automatic skill installation or discovery.** Candidates come from the skills your session already lists, or from you. Installing a skill is your job.
 - **No tool catalogue.** MCP servers and tools are usable, but no project file records which ones the project relies on.
-- **Release depends on your hosting platform.** The skill doesn't prescribe a tool for pushing or opening pull requests; the agent needs one available, such as the GitHub CLI, and permission to use it.
-- **Deployment is out of scope.** The method ends at the merge.
+- **Release depends on your handover tooling.** The skill doesn't prescribe a tool for the handover; the agent needs one available, such as the GitHub CLI for pull requests, and permission to use it.
+- **Deployment is out of scope.** The method ends at the human's acceptance.
 - **Not yet tested end to end in its current form.** The repository holds no tests, evaluations or example projects.
 
 ---
@@ -800,13 +800,13 @@ Each of these would reuse the existing records, IDs, reviews and Verify, and dif
 | **Bug fix** | A defect against behaviour that is already specified | Starts from a reproduction and the requirement it violates; a failing test first; a short root-cause note instead of a brief | A separate, lighter path that reuses Build, Verify and Release |
 | **Quick change** | Small, well-understood changes where the full lifecycle costs more than it saves | A combined brief and requirements, design limited to a task list, a lighter review | An optional path within the current lifecycle |
 | **Refactoring and technical debt** | Changing structure while keeping behaviour the same | The "contract" is current behaviour, captured as characterization tests; it would draw on the architecture's debt section | A separate workflow |
-| **Exploration and spikes** | Learning about an unfamiliar system or option before committing | Research notes and throwaway prototypes, with no merge to main | An extension of the research activity |
+| **Exploration and spikes** | Learning about an unfamiliar system or option before committing | Research notes and throwaway prototypes, never accepted into the baseline | An extension of the research activity |
 | **Incident remediation** | Production issues under time pressure | Mitigation first, then the fix through the normal path, then a follow-up to update the documentation | A separate workflow with its own record |
 
 ### Around the methodology
 
 - **Near term:** an orchestrating skill that runs the phases in sequence and stops at human decisions; contribution guidelines and issue templates; more plugins in sdd-marketplace that cover common stacks and practices; worked example projects; evaluations of each skill.
-- **Validation as code:** a script that checks IDs, `upstream` staleness, plan coverage and the traceability matrix; hooks that block commits to main or changes to `fixed` stack entries. These would turn some conventions into enforcement.
+- **Validation as code:** a script that checks IDs, `upstream` staleness, plan coverage and the traceability matrix; hooks that block saving to the baseline or changes to `fixed` stack entries. These would turn some conventions into enforcement.
 - **Ecosystem:** a tool and MCP catalogue alongside `skills.yaml`; better candidate suggestions at onboarding; support for other agents, with the methodology kept agent-neutral and the agent mechanics isolated.
 - **Integrations:** linking features to issue trackers; deployment hand-off after Release.
 
@@ -844,7 +844,7 @@ Conventions visible in the current skills, worth keeping:
 | **SDD** | Spec-driven development: building software from written, approved specifications |
 | **Foundational files** | The seven project-wide files in `.sdd/`, established at onboarding and kept current |
 | **Constitution** | The project's principles, non-negotiable constraints and practices |
-| **Feature** | One unit of work through the lifecycle, with its own number (`F003`), branch and folder; it delivers one roadmap item |
+| **Feature** | One unit of work through the lifecycle, with its own number (`F003`), workspace and folder; it delivers one roadmap item |
 | **Roadmap item** | One future feature (`RM-04`): a small increment with one observable outcome, `candidate` until refined, then `ready` |
 | **Walking skeleton** | The usual first item of a greenfield project: the thinnest end-to-end slice through the real system and release path |
 | **Contract** | The approved brief and requirements, against which everything later is checked |
@@ -856,7 +856,7 @@ Conventions visible in the current skills, worth keeping:
 | **Enabler** | A task that delivers no acceptance criterion itself but lays groundwork for others |
 | **Fix task** | A task added after Verify or Release to fix a failure or a blocking finding |
 | **Finding** | One problem recorded by a review, `blocking` or `minor` |
-| **Checkpoint** | Recording progress after a step: decisions appended, state overwritten, files committed |
+| **Checkpoint** | Recording progress after a step: decisions appended, state overwritten, a version saved |
 | **Stale** | Built from an older version of an artifact that has since changed |
 | **Evidence** | The record of a Verify run: what ran, the results, the traceability matrix |
 | **Known failures** | Tests or checks that already failed before Build started |

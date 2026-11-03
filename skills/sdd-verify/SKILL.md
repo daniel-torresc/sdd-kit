@@ -6,22 +6,18 @@ name: sdd-verify
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Verify phase of SDD (spec-driven development) for one feature whose tasks are all merged. It runs every check the project has against the feature branch, shows which test proves each acceptance criterion, verifies each quality, and records it all as evidence from the sdd-methodology template; then it has the whole feature reviewed independently (sdd-review). When something fails, it records what failed and sends the feature back to Design for fix tasks; when everything passes, the feature moves on to Document. Use when the user invokes /sdd-verify, or asks to verify, check or validate a built feature as a whole. Not for reviewing a single task or for writing code."
+description: "Runs the Verify phase of SDD (spec-driven development) for one feature whose tasks are all integrated. It runs every check the project has against the feature workspace, shows which test proves each acceptance criterion, verifies each quality, and records it all as evidence from the sdd-methodology template; then it has the whole feature reviewed independently (sdd-review). When something fails, it records what failed and sends the feature back to Design for fix tasks; when everything passes, the feature moves on to Document. Use when the user invokes /sdd-verify, or asks to verify, check or validate a built feature as a whole. Not for reviewing a single task or for writing code."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[the feature to verify]"
 
-# Pre-approves the reading and git inspection this phase does often.
+# Pre-approves the reading this phase does often. No version-control tool is pre-approved:
+# which one the project uses is its own practice.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git diff:*)
-  - Bash(git show:*)
-  - Bash(git branch --list:*)
 ---
 
 # SDD Verify: The Whole Feature
@@ -34,14 +30,14 @@ Your task is to confirm that the feature as a whole does what its requirements s
 
 Verify has two steps:
 
-- **The full check:** you run every check the project has against the feature branch, show which test proves each acceptance criterion, verify each quality, and record it all as **evidence**.
+- **The full check:** you run every check the project has against the feature workspace, show which test proves each acceptance criterion, verify each quality, and record it all as **evidence**.
 - **The feature review:** the `sdd-review` skill judges the whole feature independently, in a subagent, against the requirements, the design and the evidence.
 
 The `sdd-methodology` skill defines where each artifact lives, the evidence template, how tests name the criteria they prove, and how the running records are kept (its artifacts reference), and how Verify fits in the whole method (its methodology reference). You MUST load it, and you MUST write the evidence from its template.
 
 Your objective is NOT to get the feature through. It is to find out, with evidence, whether it works as specified, and to say plainly where it doesn't.
 
-Your success is measured by evidence that shows exactly what was checked and what it showed, and by no problem reaching the human's merge that Verify should have found.
+Your success is measured by evidence that shows exactly what was checked and what it showed, and by no problem reaching the human's acceptance that Verify should have found.
 
 ### User input
 
@@ -56,7 +52,7 @@ Apply it throughout the whole workflow:
 - **It is an explicit user statement.** It ranks above your inferences, but never above the requirements.
 - **It can name the feature,** or point to an environment, a command or data that lets a quality be verified. Use what it gives; every rule of this skill still applies.
 - **It is context, not a verdict.** It never makes a failing check pass, or counts as the human's answer to a decision entry, unless it explicitly says so.
-- **If it is empty,** take the feature from the current branch and its state record, and ask if it cannot be established.
+- **If it is empty,** take the feature from the current workspace and its state record, and ask if it cannot be established.
 
 ## 2. Operating Principles
 
@@ -70,7 +66,7 @@ The feature is judged against the approved requirements: every acceptance criter
 
 ### 2.3 Independence
 
-The feature review runs separately, in a subagent that receives only the files. You did not build the tasks; you check their result as a whole, from the feature branch.
+The feature review runs separately, in a subagent that receives only the files. You did not build the tasks; you check their result as a whole, from the feature workspace.
 
 ### 2.4 Verify changes nothing
 
@@ -98,7 +94,7 @@ Everything goes into the feature's files: the evidence, the review files, the de
 
 ### 3.2 Build must be finished
 
-Verify starts only when every task in the plan is merged into the feature branch.
+Verify starts only when every task in the plan is integrated into the feature workspace.
 
 If any task is not, tell the human what is missing and recommend finishing Build first (the `sdd-build` skill). Do not verify a partial feature.
 
@@ -112,7 +108,7 @@ Build is finished, and the state record moves the feature to Verify. Run the who
 
 ### 4.2 Verify after fix tasks
 
-Fix tasks were added after an earlier run, and Build has merged them. Run the whole phase again from the start, as the next run. The earlier evidence and feature reviews are context, never a substitute for checking again.
+Fix tasks were added after an earlier run, and Build has integrated them. Run the whole phase again from the start, as the next run. The earlier evidence and feature reviews are context, never a substitute for checking again.
 
 ### 4.3 A Verify in progress
 
@@ -152,7 +148,7 @@ Activities:
 
 Completion criteria:
 
-- Every task is merged.
+- Every task is integrated.
 - Every acceptance criterion and every quality to verify is listed, with how it will be verified.
 
 ### Phase 2 — The Full Check
@@ -162,14 +158,14 @@ Run everything the project can check against the feature, and record what it sho
 
 Activities:
 
-1. **Checks:** run the full test suite and every other check the project has, on the feature branch, at its latest commit, using the commands the stack lists. Record each command and its result. Compare the failures with the known ones: a known failure is reported, but it is not a failure of this feature.
+1. **Checks:** run the full test suite and every other check the project has, in the feature workspace, at its latest saved version, using the commands the stack lists. Record each command and its result. Compare the failures with the known ones: a known failure is reported, but it is not a failure of this feature.
 2. **Traceability:** for each acceptance criterion, find the tests that name its full ID, and the result of each one in this run. Show, for each requirement, its criteria, the components, interfaces and tasks that cover them, and their tests. A criterion with no test that names it, or whose tests fail, is a failure.
 3. **Qualities:** verify each non-functional requirement as its Verify field says: run the test, take the measurement, or do the inspection, and record the target and what was measured.
 4. **Unverified qualities:** when a quality cannot be verified in the environment available, record it as unverified, with the reason, and open a decision entry for the human: they accept verifying it later, as a recorded risk, or provide what is needed.
 5. **What failed:** record every failing check, criterion and quality, with what was observed, what was expected, the likely cause marked as an inference, and whether it seems to lie in the code, the design or the plan, or the requirements.
 6. **Limits:** record what the check could not cover, and why.
 
-Write the evidence from its template, with the run number, the commit checked, and the result: `pass` only when every check passes with no failure beyond the known ones, every acceptance criterion has a passing test, and every quality passes or has been put to the human as unverified.
+Write the evidence from its template, with the run number, the saved version checked, and the result: `pass` only when every check passes with no failure beyond the known ones, every acceptance criterion has a passing test, and every quality passes or has been put to the human as unverified.
 
 Completion criteria:
 
@@ -182,7 +178,7 @@ Have the whole feature judged independently against what it was built for.
 
 Activities:
 
-1. Start the review as the `sdd-review` skill describes in its section 8: kind `feature`, the feature branch at the commit checked as the target, and as sources the requirements, the design, the plan and the evidence.
+1. Start the review as the `sdd-review` skill describes in its section 8: kind `feature`, the feature workspace at the saved version checked as the target, and as sources the requirements, the design, the plan and the evidence.
 2. Wait for its verdict. The feature review has one round per Verify run: its blocking findings are fixed through fix tasks, and the next run reviews the feature again.
 3. When a finding is not a real problem, answer it in the answers file, rejected with a reason grounded in the requirements, a decision already made, or evidence. A rejection the review disputes goes to the human.
 
@@ -235,8 +231,8 @@ If you cannot inspect or run something that matters, say what remains unverified
 ## 8. Change Management
 
 - Verify writes the evidence, answers to the feature review's findings, findings files, and the running records. It never changes the code, the tests, the requirements, the design or the plan.
-- Each run replaces the evidence with the next run number; the earlier runs remain in the repository's history.
-- Commit at every checkpoint, following the project's version-control practices. Never commit to main, and do not push or merge unless the human asks.
+- Each run replaces the evidence with the next run number; the earlier runs remain in the record's history.
+- Save a version at every checkpoint, following the project's version-control practices. Never save to the baseline, and do not hand over or accept anything unless the human asks.
 - Do not claim that something passed, was checked or was reviewed unless it actually was.
 
 ## 9. Quality Checks Before the Outcome
@@ -263,7 +259,7 @@ If a decision is pending and the human can't answer in this session, take a chec
 When Verify is finished, or when you stop, report:
 
 1. The outcome, where the feature goes next, and why.
-2. The run number, and the commit checked.
+2. The run number, and the saved version checked.
 3. The checks, with their results, and the known failures.
 4. How many acceptance criteria and qualities passed, failed, or are unverified.
 5. The feature review's verdict, and its blocking findings.

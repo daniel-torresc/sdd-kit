@@ -11,16 +11,15 @@ description: "Answers one question that needs outside knowledge in SDD (spec-dri
 # in the "User input" subsection of section 1.
 argument-hint: "[the question, and the decision it informs]"
 
-# Pre-approves reading, web research and git inspection. Writing the research note is left to the
-# normal permission prompt on purpose: research writes one note and nothing else in the project.
+# Pre-approves reading and web research. No version-control tool is pre-approved: which one the
+# project uses is its own practice. Writing the research note is left to the normal permission
+# prompt on purpose: research writes one note and nothing else in the project.
 allowed-tools:
   - Read
   - Grep
   - Glob
   - WebSearch
   - WebFetch
-  - Bash(git log:*)
-  - Bash(git show:*)
 ---
 
 # SDD Research: Outside Knowledge, with Evidence

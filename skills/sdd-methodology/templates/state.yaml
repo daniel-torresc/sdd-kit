@@ -17,8 +17,8 @@ blocked-by: []                           # anything else that stops the work, wi
                                          # e.g. ["REQ-04 is untestable (reviews/findings-1.md)"]
 
 tasks: {}                                # filled in Design from plan.md, updated in Build,
-                                         # pending | in-progress | in-review | approved | merged | held
-                                         # e.g. { T-01: merged, T-02: in-review, T-03: held, T-04: pending }
+                                         # pending | in-progress | in-review | approved | integrated | held
+                                         # e.g. { T-01: integrated, T-02: in-review, T-03: held, T-04: pending }
 
 known-failures: []                       # tests or checks already failing when Build started,
                                          # e.g. ["tests/test_export.py::test_csv_encoding"]

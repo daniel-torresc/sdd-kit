@@ -11,16 +11,13 @@ description: "Runs one independent review round in SDD (spec-driven development)
 # in the "User input" subsection of section 1.
 argument-hint: "[kind and target, e.g. design, task T-03, feature, or fairness H-02]"
 
-# Pre-approves only reading and git inspection. Writing the review file is left to the normal
-# permission prompt on purpose: a review writes one file and nothing else.
+# Pre-approves only reading. No version-control tool is pre-approved: which one the project uses
+# is its own practice. Writing the review file is left to the normal permission prompt on purpose:
+# a review writes one file and nothing else.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git diff:*)
-  - Bash(git show:*)
 ---
 
 # SDD Review: Independent Judgement of the Work
@@ -103,7 +100,7 @@ If you can see that you produced the work yourself in this session, or the autho
 Before reading the work, establish:
 
 1. **The kind of review:** design, fairness, task, feature, or findings (a defect found outside a review).
-2. **The target and its version:** the file and its `version`, or the task branch and its commit, or the feature branch.
+2. **The target and its version:** the file and its `version`, or the task workspace and its last saved version, or the feature workspace.
 3. **The sources:** the files the target is judged against, at the versions the target was built from. The kind of review determines them (section 6); the target's `upstream` names them for an artifact.
 4. **The round:** 1 for a first review; otherwise the next number after the last review file of the same target.
 
@@ -188,7 +185,7 @@ The fairness review judges the write-up, not which option is best.
 
 ### 6.3 Task review
 
-**Target:** the change the task makes, on its branch, compared with the feature branch. **Sources:** the task in the plan, its acceptance criteria, the design, the constitution, the stack.
+**Target:** the change the task makes, in its workspace, compared with the feature workspace. **Sources:** the task in the plan, its acceptance criteria, the design, the constitution, the stack.
 
 - **Delivers:** each acceptance criterion the task delivers is met, and has a test that names it and actually checks it.
 - **Within the task:** the change does what the task asks and nothing more; files outside the task's list are changed only for a stated reason.
@@ -201,7 +198,7 @@ The fairness review judges the write-up, not which option is best.
 
 ### 6.4 Feature review
 
-**Target:** the whole feature: its full difference from main. **Sources:** the requirements, the design, the evidence.
+**Target:** the whole feature: all its changes against the baseline. **Sources:** the requirements, the design, the evidence.
 
 - Every acceptance criterion is shown to hold by the evidence, and the evidence matches the code.
 - Every non-functional requirement is verified as its requirement says.

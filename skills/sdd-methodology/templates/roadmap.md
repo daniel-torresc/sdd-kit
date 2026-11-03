@@ -56,7 +56,7 @@ The inbox has no order. Only the human places an item in the sequence, or drops 
 
 Items that are no longer planned, kept so their IDs and history stay traceable. Move an item here when it closes, with one of:
 
-- **Delivered:** [F<NNN>, and the date it was merged]
+- **Delivered:** [F<NNN>, and the date it was accepted]
 - **Split:** [into RM-nn, RM-nn, with the reason]
 - **Dropped:** [the reason, and the human's decision]
 
@@ -84,7 +84,7 @@ An item that is not ready is refined first, and split when it is too large. The 
 This document MUST stay aligned with the product description, with what has been delivered, and with the human's priorities.
 
 - The order of the sequence, placing an item from the inbox, and dropping an item are the human's decisions.
-- A feature that narrows or splits its item, or defers part of its scope, adds the remainder to the inbox, on its own branch.
+- A feature that narrows or splits its item, or defers part of its scope, adds the remainder to the inbox, in its own workspace.
 - The Document phase of every feature closes the item it delivered and adds the feature's follow-ups to the inbox.
 - Whether an item is in progress is not recorded here: it is the feature whose state record names it.
 - Bump `version` on every change.

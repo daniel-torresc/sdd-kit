@@ -12,15 +12,13 @@ description: "Onboards a project into SDD (spec-driven development). Through rep
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[what the project is, or which foundational files to review]"
 
-# Pre-approves only what the brownfield inventory (Phase 2) runs often. Writing the foundational
+# Pre-approves only the reading the brownfield inventory (Phase 2) does often. No version-control
+# tool is pre-approved: which one the project uses is its own practice. Writing the foundational
 # files is left to the normal permission prompt on purpose: section 9 keeps file changes controlled.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git ls-files:*)
-  - Bash(git log:*)
-  - Bash(git status:*)
 ---
 
 # SDD Project Onboarding and Foundation Setup
@@ -409,7 +407,7 @@ The project's work also relies on tools outside the code. Ask the user which one
 - Issue tracker, documentation or knowledge space, chat, design tool, CI provider, monitoring, and any other tool the work depends on.
 - For each one, where the project lives in it (workspace, team, project, URL) and what the project uses it for.
 - How it is reached: through a connector the session lists as available, a command-line tool, or only by the human. Never scan the machine for them.
-- Whether the user expects rules for using it (for example, one issue per feature, or linking issues in commits). Those rules are practices and belong in the constitution (Phase 5).
+- Whether the user expects rules for using it (for example, one issue per feature, or naming the issue in every saved version). Those rules are practices and belong in the constitution (Phase 5).
 
 Record each tool in the stack, from its template. A tool the user hasn't chosen yet is recorded as proposed, or left out if it doesn't matter yet.
 
@@ -451,7 +449,7 @@ Explore relevant topics such as:
 - Documentation and knowledge preservation.
 - Compatibility and migration safety.
 - Review, approval, and release practices.
-- Version control: how branches are named, how commit messages are written, and how work is merged. In a brownfield project, the repository's history usually shows the current convention; confirm it with the user rather than assume it.
+- Version control: whether the project uses a version-control tool and which one, and how it provides each capability the methodology relies on (its artifacts reference, "Version control"): the baseline, feature and task workspaces, saving a version, integrating, updating from the baseline, the handover, the acceptance and cleaning up, with how workspaces are named and how version messages are written. In a brownfield project, the project's record usually shows the current convention; confirm it with the user rather than assume it. A project without a tool still needs a practice that says how each capability is met by hand.
 - Governance and handling of exceptions.
 
 These are candidate topics, not mandatory principles. Do not create a principle merely because a category appears in this list, or because it sounds professionally desirable. Establish whether the expectation meaningfully applies to the project, and consider its rationale, scope, and practical implications before making it mandatory.

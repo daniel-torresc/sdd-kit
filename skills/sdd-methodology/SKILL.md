@@ -42,7 +42,7 @@ This skill explains the methodology: its principles, its phases, and the files a
       ▼
    DEFINE ──────► DESIGN ──────► BUILD ──────► VERIFY ──────► DOCUMENT ──────► RELEASE
    what & why     how, in tasks   task by task  the whole      docs match      the human
-                                                feature        what was built  merges
+                                                feature        what was built  accepts
    ✔ brief        [✔ one-way door] ▲             │
    ✔ requirements ✔ design         │             │ blocking problems
                                    └─ fix tasks ◄┘
@@ -65,7 +65,7 @@ After it, every feature goes through the phases in order, and each phase starts 
 | **Build**    | turn the plan into working code, one reviewed task at a time                                                          | code and tests, each task reviewed and integrated            | every task is reviewed and integrated, and the full test suite passes                       |
 | **Verify**   | confirm the whole feature does what the requirements say                                                              | the evidence and a feature review                            | all checks pass, every acceptance criterion has a passing test, no blocking findings        |
 | **Document** | bring the documentation in line with what was built, and close the roadmap item                                      | updated documentation and roadmap                            | the documentation, including every required document the feature affects, describes the feature as built |
-| **Release**  | hand the feature to the human, up to date with main, and close it once merged                                     | a draft pull request, then the closed feature                | the human merges it                                                                         |
+| **Release**  | hand the feature to the human, up to date with the baseline, and close it once accepted                              | the handover, then the closed feature                        | the human accepts it                                                                                     |
 
 There are only two ways back. Blocking problems found in Verify become fix tasks that go through Build again. An approved artifact that turns out to be wrong is corrected at any point, and everything built on it is re-checked.
 
@@ -131,4 +131,4 @@ Every file that has a template starts from it. Each brief, requirements, design 
 - **The documentation catalogue:** which documents the project must keep current, and when Document updates them.
 - **The roadmap file:** its items and statuses, and the rules for changing it.
 - **The running records:** how a feature is resumed, how a checkpoint is taken, and how decisions and approvals are recorded.
-- **Branches and commits:** what the method requires, and where the project defines its own conventions.
+- **Version control:** the capabilities the method relies on, what it requires of them, and where the project defines how its tools provide them.
