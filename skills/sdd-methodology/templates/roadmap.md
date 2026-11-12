@@ -7,8 +7,8 @@ owner: [responsible role or team]
 
 # Roadmap: <Product>
 
-> Describes how the product will grow: the small, independently deliverable increments that come next, in the order the human has chosen, and the ones already delivered, split or dropped.
-> Each item is a future feature: one increment, specified, built and released on its own. The roadmap is where the next feature is chosen from, and where work deferred by a feature goes so that it is not lost.
+> Describes how the product will grow: the small, independently deliverable items that come next, in the order the human has chosen, and the ones already delivered, split or dropped.
+> Each item is a future feature of one kind (a change or a decision), carried out and handed over on its own. The roadmap is where the next feature is chosen from, and where work deferred by a feature goes so that it is not lost.
 > It plans the order of change, not the product itself. It never restates the product description, the requirements or the design: it points to them by ID.
 
 ---
@@ -29,11 +29,12 @@ The items near the top MUST be `ready` (section 5). Items further down MAY be co
 
 For each item:
 
-### RM-01: [Short name of the increment]
+### RM-01: [Short name of the item]
 
 - **Status:** [candidate | ready]
-- **Outcome:** [One sentence: what a named user group can do or observe once it is delivered]
-- **Capability:** [CAP-nn from `product.md`, or "enabler" for groundwork with no user-visible outcome, with what it unblocks]
+- **Kind:** [change | decision, decided by the human; TBD while coarse]
+- **Outcome:** [One sentence. Change: what a named group (users, callers, developers or operators) can do or observe once it is delivered. Decision: the question it settles]
+- **Capability:** [CAP-nn from `product.md` it advances or serves, or "enabler" with what it unblocks]
 - **Why:** [The value it brings, or what it unblocks, and why it sits at this place in the order]
 - **Depends on:** [RM-nn items that must be delivered first, or none]
 - **Boundaries:** In: [what it covers] / Not in: [what is left to other items]
@@ -68,12 +69,15 @@ Never delete an item, and never reuse its ID.
 
 An item is `ready`, and can be picked as the next feature, when:
 
-- Its outcome is one sentence, for one user group, along one main flow, and can be shown working on its own.
-- The product still works, and could be released, if work stops after it.
-- It is a vertical slice through what users or callers observe, not a layer of the system.
+- Its kind is decided by the human.
+- Its outcome is one sentence, and someone can say how it will be shown done.
 - Every item it depends on is delivered.
-- It needs at most one hard-to-reverse choice (one-way door).
 - None of the size signals in the methodology applies, and it respects any sizing practice the constitution sets.
+
+And, for its kind:
+
+- **Change:** observed by one group (a user group, the callers of an interface, the developers or the operators), along one main flow, and shown working on its own; a slice through what that group observes, not a layer of the system; the product still works, and could be released, if work stops after it; at most one hard-to-reverse choice (one-way door).
+- **Decision:** one question, with the decision it settles and what "answered" means; settling it needs no code beyond throwaway experiments.
 
 An item that is not ready is refined first, and split when it is too large. The methodology reference describes the size signals and the ways to split an item.
 
@@ -83,7 +87,7 @@ An item that is not ready is refined first, and split when it is too large. The 
 
 This document MUST stay aligned with the product description, with what has been delivered, and with the human's priorities.
 
-- The order of the sequence, placing an item from the inbox, and dropping an item are the human's decisions.
+- The kind of an item, the order of the sequence, placing an item from the inbox, and dropping an item are the human's decisions.
 - A feature that narrows or splits its item, or defers part of its scope, adds the remainder to the inbox, in its own workspace.
 - The Document phase of every feature closes the item it delivered and adds the feature's follow-ups to the inbox.
 - Whether an item is in progress is not recorded here: it is the feature whose state record names it.
@@ -93,7 +97,7 @@ This document MUST stay aligned with the product description, with what has been
 
 - This document is the canonical reference for which increments come next, their order, and which are delivered, split or dropped.
 - `product.md` describes the product as a whole and its capabilities, current and planned. An item names the capability it advances; it does not describe it.
-- A feature's brief and requirements define what an item turns out to mean in detail, once it is picked.
+- A feature's approved specification (its brief and requirements, or its question) defines what an item turns out to mean in detail, once it is picked.
 - A feature's state record says whether its item is in progress.
 - `architecture.md` holds the known technical debt; an item that pays some of it off points to it.
 
