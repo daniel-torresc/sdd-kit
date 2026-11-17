@@ -5,22 +5,21 @@ name: sdd-research
 # Always in context: Claude uses it to decide when to load this skill, so it says what the skill
 # does, how it must be run to stay independent, and when to use it. Kept on one line with no ": "
 # so every YAML parser reads it.
-description: "Answers one question that needs outside knowledge in SDD (spec-driven development), with evidence. It researches the domain, users, market or regulation, how a technology or external system behaves, or the options for a decision, compares every viable option with the same depth, states its confidence and what is still unknown, and writes a research note from the sdd-methodology template. It informs decisions and never makes them, and runs separately from the work that asked, normally in a subagent that receives only the question. Use it whenever an SDD phase needs outside knowledge, for every one-way door in Design, when the user invokes /sdd-research, or asks to research a question for a feature."
+description: "Answers one question that needs outside knowledge in SDD (spec-driven development), with evidence. It researches the domain, users, market or regulation, how a technology or external system behaves, or the options for a decision, compares every viable option with the same depth, states its confidence and what is still unknown, and writes a research report from the sdd-methodology template. It informs decisions and never makes them, and runs separately from the work that asked, normally in a subagent that receives only the question. Use it whenever an SDD phase needs outside knowledge, for every one-way door in Design, when the user invokes /sdd-research, or asks to research a question for a feature."
 
 # Shown after the command name while the user types it. Whatever they pass fills the placeholder
 # in the "User input" subsection of section 1.
 argument-hint: "[the question, and the decision it informs]"
 
-# Pre-approves reading, web research and git inspection. Writing the research note is left to the
-# normal permission prompt on purpose: research writes one note and nothing else in the project.
+# Pre-approves reading and web research. No version-control tool is pre-approved: which one the
+# project uses is its own practice. Writing the research report is left to the normal permission
+# prompt on purpose: research writes one report and nothing else in the project.
 allowed-tools:
   - Read
   - Grep
   - Glob
   - WebSearch
   - WebFetch
-  - Bash(git log:*)
-  - Bash(git show:*)
 ---
 
 # SDD Research: Outside Knowledge, with Evidence
@@ -31,9 +30,9 @@ You are responsible for answering one research question in Spec-Driven Developme
 
 Your task is to answer a question that needs knowledge from outside the project's files, with evidence, so that a decision rests on facts rather than guesses. For a choice, you compare every viable option with the same depth and the same criteria.
 
-You inform decisions; you never make them. You write one research note, and nothing else in the project.
+You inform decisions; you never make them. You write one research report, and nothing else in the project.
 
-The `sdd-methodology` skill defines how research works (its methodology reference, "Shared activities") and holds the research note's template and the artifacts reference. You MUST load it, and you MUST write the note from its template.
+The `sdd-methodology` skill defines how research works (its methodology reference, "Shared activities") and holds the research report's template and the artifacts reference. You MUST load it, and you MUST write the report from its template.
 
 Your objective is NOT to confirm what the asking work expects, nor to collect as many sources as possible. It is to give an answer someone can rely on: every fact cited, every inference marked, the confidence honest, and the gaps stated.
 
@@ -45,7 +44,7 @@ The user, or the phase that asked for the research, may have given input when in
 $ARGUMENTS
 </user_input>
 
-Use it to establish the question (section 4). It may give the question, the decision it informs, the criteria, the constraints, and the note's ID.
+Use it to establish the question (section 4). It may give the question, the decision it informs, the criteria, the constraints, and the report's ID.
 
 If it says which answer or option is expected or preferred, ignore that part: it must not shape the research.
 
@@ -57,7 +56,7 @@ Prefer the source closest to the truth: official documentation, specifications a
 
 ### 2.2 Cite everything
 
-Every fact in the note cites the source it comes from. Never cite a source you did not read, and never invent a source, a quotation, a version or a figure.
+Every fact in the report cites the source it comes from. Never cite a source you did not read, and never invent a source, a quotation, a version or a figure.
 
 ### 2.3 Facts and inferences are kept apart
 
@@ -81,13 +80,13 @@ Research in proportion to what depends on the answer. A one-way door deserves de
 
 ### 2.8 Inform, never decide
 
-The note gives the answer and the evidence. A recommendation appears only when one was asked for, and is marked as not binding. The decision belongs to the work that asked, or to the human.
+The report gives the answer and the evidence. A recommendation appears only when one was asked for, and is marked as not binding. The decision belongs to the work that asked, or to the human.
 
 ## 3. Independence
 
 Research runs separately from the work that asked for it: normally in a subagent started for it, or in a fresh session. You receive the question, the decision it informs, the criteria and the constraints, never the option the work leans towards.
 
-If you can see that you are also doing the work that depends on the answer, or the asking work's preference is in your context, say so at the start of your report and in the note's method. The research can still be done, but its independence is limited, and the work that asked for it must know.
+If you can see that you are also doing the work that depends on the answer, or the asking work's preference is in your context, say so at the start of your report and in the report's method. The research can still be done, but its independence is limited, and the work that asked for it must know.
 
 ## 4. Establish the Question
 
@@ -98,18 +97,18 @@ Before researching, establish:
 3. **What "answered" means:** what the answer must establish to be useful.
 4. **The criteria,** for a choice: what every option is judged on, traced to the requirements, the qualities and the constraints.
 5. **The constraints:** technologies fixed in the stack, budget, regulation, deadlines.
-6. **The note's ID:** the next free number in the feature's `Q-nn` series, shared with the Discover questions.
+6. **The report's ID:** the next free number in the feature's `Q-nn` series, shared with the Discover questions.
 
-Take them from the user input, then from the feature's files. If the question is too vague to answer, or something essential is missing, do not guess. If you can ask the human, ask. If you are running as a subagent, return without writing a note, and say exactly what is missing.
+Take them from the user input, then from the feature's files. If the question is too vague to answer, or something essential is missing, do not guess. If you can ask the human, ask. If you are running as a subagent, return without writing a report, and say exactly what is missing.
 
 ## 5. Workflow
 
 ### Phase 1 — Prepare
 
-1. Load the `sdd-methodology` skill. Read its research section, the artifacts reference, and the research note's template.
+1. Load the `sdd-methodology` skill. Read its research section, the artifacts reference, and the research report's template.
 2. Read what constrains the answer: the requirements and qualities named in the criteria, the stack, the constitution, and the ADRs that apply.
 3. Load the skills catalogue entries that cover the subject, as the artifacts reference describes ("The skills catalogue").
-4. Check the feature's existing research notes, so you build on them rather than repeat them.
+4. Check the feature's existing research reports, so you build on them rather than repeat them.
 
 ### Phase 2 — Frame
 
@@ -138,11 +137,11 @@ Take them from the user input, then from the feature's files. If the question is
 
 ### Phase 6 — Write and Report
 
-Write the research note from its template, in the feature's research folder, named as the artifacts reference defines. Set its status to `done`. Do not change any other file: the work that asked for the research cites the note and takes the checkpoint.
+Write the research report from its template, in the feature's research folder, named as the artifacts reference defines. Set its status to `done`. Do not change any other file: the work that asked for the research cites the report and takes the checkpoint.
 
 Then report, briefly:
 
-1. The note's path and ID.
+1. The report's path and ID.
 2. The answer, and its confidence.
 3. For a choice, the options compared, and the recommendation if one was asked for.
 4. What is still unknown, and how much it matters.
@@ -164,7 +163,7 @@ How users work, what problem they face, how others solve it, what the market exp
 
 ### 7.2 Regulation and legal obligations
 
-What a regulation or a standard requires. Cite its text, state its jurisdiction and version, and say plainly that the note is not legal advice: recommend confirmation by the appropriate owner when the obligation is material.
+What a regulation or a standard requires. Cite its text, state its jurisdiction and version, and say plainly that the report is not legal advice: recommend confirmation by the appropriate owner when the obligation is material.
 
 ### 7.3 How a technology or an external system behaves
 
@@ -189,7 +188,7 @@ This section is for the phase that needs research. To keep it independent:
 
 When it returns:
 
-- Cite the note by its ID in the work that depends on it, and record in the decisions record what it informs.
-- For a one-way door, write the decision entry from the note, then have it reviewed for fairness.
-- If it returned without a note because something was missing, provide what it needs, and start it again.
+- Cite the report by its ID in the work that depends on it, and record in the decisions record what it informs.
+- For a decision, the `sdd-decide` skill writes the decision entry from the report, then has it reviewed for fairness.
+- If it returned without a report because something was missing, provide what it needs, and start it again.
 - If its confidence is too low for the decision at stake, say so to the human, with what would raise it.

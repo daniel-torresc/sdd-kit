@@ -6,7 +6,7 @@ name: sdd-roadmap
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Keeps the roadmap of an SDD (spec-driven development) project, the foundational file that says how the product grows in small, independently deliverable increments, each a future feature. It builds the first roadmap from the product description, answers what the next feature should be, refines the items near the top until they are ready, splits items that are too large into vertical slices, places new ideas and follow-ups, proposes an order for the human to decide, and checks that the roadmap agrees with the product description and with the features delivered. Works for greenfield and brownfield projects, including projects onboarded before they had a roadmap. Use when the user invokes /sdd-roadmap, asks what to build next or which feature comes first, or asks to plan, slice, split, prioritize, reorder or review the roadmap or the backlog. Not for specifying, designing or building a feature."
+description: "Keeps the roadmap of an SDD (spec-driven development) project, the foundational file that says how the product grows in small, independently deliverable items, each a future feature and each of a kind. It builds the first roadmap from the product description, answers what the next feature should be, recommends each item's kind, refines the items near the top until they are ready, splits items that are too large into vertical slices, places new ideas and follow-ups, proposes an order for the human to decide, and checks that the roadmap agrees with the product description and with the features delivered. Works for greenfield and brownfield projects, including projects onboarded before they had a roadmap. Use when the user asks what to build next or which feature comes first, or asks to plan, slice, split, prioritize, reorder or review the roadmap or the backlog. Not for specifying, designing or building a feature."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -18,10 +18,6 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git branch --list:*)
-  - Bash(git show:*)
 ---
 
 # SDD Roadmap: What to Build Next
@@ -30,9 +26,9 @@ allowed-tools:
 
 You are responsible for keeping the roadmap of a project that follows Spec-Driven Development (SDD).
 
-The roadmap says how the product will grow: the increments that come next, in the order the human has chosen, and those already delivered, split or dropped. Each item is one future feature, specified, built and released on its own.
+The roadmap says how the product will grow: the items that come next, in the order the human has chosen, and those already delivered, split or dropped. Each item is one future feature, of one kind, who decides which phases its feature goes through.
 
-Your task is to make sure that whenever someone asks what to build next, the answer is a **ready** item: small enough to specify, build, verify and release on its own, with a clear outcome, and with its place in the product's direction understood.
+Your task is to make sure that whenever someone asks what to build next, the answer is a **ready** item: small enough to carry out and hand over on its own, of a decided kind, with a clear outcome, and with its place in the product's direction understood.
 
 You produce and keep:
 
@@ -63,17 +59,17 @@ Apply it throughout the whole workflow:
 
 ## 2. Operating Principles
 
-### 2.1 The human owns the order
+### 2.1 The human owns the order and the kind
 
-The human decides what is built next, what waits, and what is dropped: placing an item in the sequence, reordering, and dropping are theirs. You MUST recommend an order, with your reasons, but you MUST distinguish your recommendation from what the human decided, and never silently turn one into the other.
+The human decides what is built next, what waits, and what is dropped: placing an item in the sequence, reordering, dropping, and the kind of each item are theirs. You MUST recommend an order, with your reasons, but you MUST distinguish your recommendation from what the human decided, and never silently turn one into the other.
 
 Refining an item, adding a candidate to the inbox, and proposing a split are yours to do. A split takes effect once the human agrees to it.
 
-### 2.2 Small, independently deliverable increments
+### 2.2 Small, independently deliverable items
 
-Every item near the top describes one increment a named user group can observe, that can be shown working on its own, and after which the product still works and could be released. Apply the readiness criteria and the size signals of the methodology reference, and any sizing practice the constitution sets. The method sets no fixed limits; judge the size from what the item asks for, in this project.
+Every change near the top describes one outcome a named group can observe (users, callers, developers or operators), that can be shown working on its own, and after which the product still works and could be released. Every decision near the top settles one question. Recommend each item's kind: a decision if it produces no code and ends in a choice, a change otherwise. Apply the readiness criteria and the size signals of the methodology reference, and any sizing practice the constitution sets. The method sets no fixed limits; judge the size from what the item asks for, in this project.
 
-Slice along what users or callers observe, never along the layers of the system. "The data model" or "the API" is not an item; an outcome that needs them is.
+Slice a change along what its observers see, never along the layers of the system. "The data model" or "the API" is not an item; an outcome that needs them is.
 
 ### 2.3 Detail just in time
 
@@ -112,8 +108,8 @@ Outside a feature there is no decisions record. Everything of substance goes int
 
 Before changing anything, load the `sdd-methodology` skill and read:
 
-- the roadmap template, and the roadmap sections of the artifacts reference and the methodology reference;
-- the product description's template, for how capabilities and their IDs are written.
+- The roadmap template, and the roadmap sections of the artifacts reference and the methodology reference.
+- The product description's template, for how capabilities and their IDs are written.
 
 Respect the template's structure. If it is missing, contradictory, or doesn't fit the project, identify the problem, propose a minimal resolution, and get the human's agreement before relying on it.
 
@@ -121,7 +117,7 @@ Respect the template's structure. If it is missing, contradictory, or doesn't fi
 
 - **The roadmap,** if it exists.
 - **The product description:** its capabilities and their status, objectives, users, scope, current state, known gaps and intended evolution.
-- **The features:** every feature folder, and the state records on open feature branches, to know which items are delivered and which are in progress. Read the follow-ups and non-goals of recent features.
+- **The features:** every feature folder, and the state records in open feature workspaces, to know which items are delivered and which are in progress. Read the follow-ups and non-goals of recent features.
 - **The architecture description:** its known debt and limitations, and what the system already provides.
 - **The constitution:** any sizing or planning practice it sets.
 - **The stack:** the choices the human has fixed, and the decisions still open, which tell you where the one-way doors are.
@@ -154,7 +150,7 @@ The human asks what to build next, or which feature comes first.
 1. Find the first item in the sequence that isn't delivered or in progress.
 2. If it is ready, check it still holds: its dependencies are delivered, and nothing delivered since has changed it.
 3. If it isn't ready, refine it (section 4.3) before recommending it.
-4. Report the item: its outcome, why it comes next, how it fits the focus and the capability it advances, what it depends on, and what it leaves to later items. Recommend starting it with the Define phase (the `sdd-define` skill).
+4. Report the item: its outcome, why it comes next, how it fits the focus and the capability it advances, what it depends on, and what it leaves to later items. Recommend starting it with the first phase of its kind's path: Define for a change (the `sdd-define` skill), Frame for a decision (the `sdd-frame` skill).
 
 Never recommend an item that isn't ready, and never pick one further down without saying why the ones above it were skipped.
 
@@ -232,11 +228,11 @@ Turn what remains into items, with the first ones ready.
 
 Activities:
 
-1. **Write the items:** each with an outcome a named user group can observe, the capability it advances, its dependencies and its boundaries. A coarse item further down may hold only its outcome.
+1. **Write the items:** each with its recommended kind, an outcome a named group can observe or, for a decision, the question it settles, the capability it advances, its dependencies and its boundaries. A coarse item further down may hold only its outcome.
 2. **Start with the foundation:** in a greenfield project, the walking skeleton comes first; in a brownfield one, whatever the next items depend on.
 3. **Refine the top:** bring the first items to ready, splitting those that are too large (section 4.3).
-4. **Mark enablers honestly:** groundwork with no user-visible outcome is an enabler, says what it unblocks, and is as small as what it unblocks needs. Prefer folding groundwork into the first item that needs it.
-5. **Research first when needed:** when an unknown is what makes an item large or impossible to size, propose a research item that settles it, ahead of it.
+4. **Mark enablers honestly:** groundwork with no outcome anyone can observe is an enabler, says what it unblocks, and is as small as what it unblocks needs. Prefer folding groundwork into the first item that needs it.
+5. **Decide first when needed:** when an unknown is what makes an item large or impossible to size, propose a decision item that settles it, ahead of it.
 
 Completion criteria:
 
@@ -300,10 +296,11 @@ Before writing, and after any change, verify:
 - **Template:** the structure, frontmatter and ID conventions are followed; placeholders are replaced, or `TBD` in coarse items.
 - **Ready at the top:** the first item that isn't delivered or in progress is ready, and so are the few after it.
 - **Size:** no ready item shows any of the size signals, or breaks a sizing practice of the constitution.
-- **Slices, not layers:** every item has an outcome a user or caller can observe, or says it is an enabler and what it unblocks.
+- **Kinds:** every ready item has a kind the human decided.
+- **Slices, not layers:** every change has an outcome someone can observe, or says it is an enabler and what it unblocks; every decision settles one question.
 - **Dependencies:** they point to existing items, have no cycles, and no item comes before what it depends on.
 - **Capabilities:** every item names a capability that exists in the product description, or is an enabler; every planned capability has an item, or is explicitly deferred.
-- **Delivered:** every delivered item names a merged feature, and every merged feature's item is delivered; no item is shown open that a feature has delivered.
+- **Delivered:** every delivered item names an accepted feature, and every accepted feature's item is delivered; no item is shown open that a feature has delivered.
 - **Nothing lost:** the follow-ups and deferred scope of the delivered features are in the roadmap, or were dropped by the human.
 - **One fact, one place:** nothing restates the product description, a requirement or the design.
 - **Decisions are the human's:** the order, every placement and every drop trace to the human.
@@ -320,7 +317,7 @@ When an item needs a capability the product description lacks, or the product de
 
 ### 8.3 An item no one can make small
 
-When an item cannot be split into ready pieces, because an unknown blocks it, propose the research item that would settle it. When it is large because the product needs it all at once, say so, with the evidence, and let the human decide.
+When an item cannot be split into ready pieces, because an unknown blocks it, propose the decision item that would settle it. When it is large because the product needs it all at once, say so, with the evidence, and let the human decide.
 
 ### 8.4 Conflicting priorities
 
@@ -340,8 +337,8 @@ Before changing the roadmap, read it. Never delete an item or reuse an ID: a clo
 
 ### 9.3 Where the change is made
 
-- **Outside a feature,** write the roadmap in the working tree, and leave the commit to the human. Never commit to main yourself.
-- **On a feature branch,** ask the human whether the change belongs to that feature. If it does, it is committed on the feature branch and reaches main with the merge; if it doesn't, it waits until the human is back on main.
+- **Outside a feature,** write the roadmap in place, and leave saving it to the baseline to the human. Never save to the baseline yourself.
+- **In a feature workspace,** ask the human whether the change belongs to that feature. If it does, it is saved in the feature workspace and reaches the baseline when the human accepts the feature; if it doesn't, it waits until the human is working outside the feature.
 
 ### 9.4 Authorization and honesty
 
@@ -372,6 +369,6 @@ When you finish, or when you stop, report:
 2. The items refined, split, added, placed, reordered or dropped, and who decided each.
 3. Any disagreement found between the roadmap, the product description and the features, and how it was resolved.
 4. Anything waiting for the human.
-5. Whether the roadmap still needs to be committed, and on which branch.
+5. Whether the roadmap still needs to be saved, and in which workspace.
 
 Distinguish what the human decided from what you recommend.

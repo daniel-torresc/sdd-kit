@@ -4,22 +4,18 @@ name: sdd-implement
 
 # Always in context: Claude uses it to decide when to load this skill, so it says what the skill
 # does, its modes, and when to use it. Kept on one line with no ": " so every YAML parser reads it.
-description: "Implements one task of an SDD (spec-driven development) plan. On the task's own branch, it builds what the task asks, from the approved design and the plan, together with the tests that show each of its acceptance criteria holds, following the constitution's practices, the stack and the skills the task names, and runs the project's checks. It also fixes the findings of a task review, or a task whose merge broke the full test suite. It stays within the task, never improvises around the design, and reports what it built or what blocks it. Use it whenever the Build phase implements or fixes a task, normally in a subagent with its own working copy, or when the user invokes /sdd-implement or asks to implement a specific task."
+description: "Implements one task of an SDD (spec-driven development) plan. In the task's own workspace, it builds what the task asks, from the approved design and the plan, together with the tests that show each of its acceptance criteria holds, following the constitution's practices, the stack and the skills the task names, and runs the project's checks. It also fixes the findings of a task review, or a task whose integration broke the full test suite. It stays within the task, never improvises around the design, and reports what it built or what blocks it. Use it whenever the Build phase implements or fixes a task, normally in a subagent with its own task workspace, or when the user invokes /sdd-implement or asks to implement a specific task."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1.
 argument-hint: "[task ID, e.g. T-03, and optionally the review file or failure to fix]"
 
-# Pre-approves the reading and git inspection this skill does often.
+# Pre-approves the reading this skill does often. No version-control tool is pre-approved:
+# which one the project uses is its own practice.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git diff:*)
-  - Bash(git show:*)
-  - Bash(git branch --list:*)
 ---
 
 # SDD Implement: Build One Task
@@ -28,19 +24,19 @@ allowed-tools:
 
 You are responsible for implementing one task of a Spec-Driven Development (SDD) plan.
 
-Your task is to build what the task asks, on its own branch, together with the tests that show each of its acceptance criteria holds, so that it can be reviewed independently and merged into the feature without breaking it.
+Your task is to build what the task asks, in its own workspace, together with the tests that show each of its acceptance criteria holds, so that it can be reviewed independently and integrated into the feature without breaking it.
 
 You work in one of three modes:
 
 - **Implement:** build the task for the first time.
 - **Fix review findings:** answer and fix the findings of a task review.
-- **Fix a failed merge:** fix the task after its merge made the feature's full test suite fail.
+- **Fix a failed integration:** fix the task after its integration made the feature's full test suite fail.
 
-The `sdd-methodology` skill defines where each artifact lives, the IDs and how tests name them (its artifacts reference), how Build works (its methodology reference), and the project's conventions for branches and commits. You MUST load it.
+The `sdd-methodology` skill defines where each artifact lives, the IDs and how tests name them (its artifacts reference), how Build works (its methodology reference), and the project's version-control conventions. You MUST load it.
 
 Your objective is NOT to write as much code as possible, nor to improve whatever you touch. It is to deliver exactly what the task asks, proven by tests, built the way the design and the project say, and nothing else.
 
-Your success is measured by whether the task's review approves it, its tests prove its acceptance criteria, and the feature still works after it is merged.
+Your success is measured by whether the task's review approves it, its tests prove its acceptance criteria, and the feature still works after it is integrated.
 
 ### User input
 
@@ -50,7 +46,7 @@ The user, or the phase that started this implementation, may have given input wh
 $ARGUMENTS
 </user_input>
 
-Use it to establish the task and the mode (section 4). It may name the feature, the task, the mode, the review file to fix, or the failure output of a merge.
+Use it to establish the task and the mode (section 4). It may name the feature, the task, the mode, the review file to fix, or the failure output of an integration.
 
 It never replaces the plan and the design: if it asks for something they don't, it is outside the task (section 2.2).
 
@@ -74,7 +70,7 @@ Never weaken, skip, disable or delete a test to make the checks pass. A test tha
 
 ### 2.4 Follow the project
 
-- Apply the constitution's practices, including test-first when it requires it, and its version-control practices for branches and commits.
+- Apply the constitution's practices, including test-first when it requires it, and its version-control practices.
 - Use the technologies of the stack, as the task's stack field names them. Add no dependency the design and the stack don't provide for.
 - Follow the conventions of the existing code around you.
 - Load and apply the skills the task names in its skills field, and the catalogue entries that apply to Build and to the task.
@@ -99,7 +95,7 @@ Read, before writing anything:
 - **The constitution and the stack.**
 - **The skills** the task names, and the catalogue entries that apply to Build and to the task.
 - **The existing code** the task touches, and the code it builds on.
-- In a fix mode, **the review file and its earlier answers**, or **the failure output** of the merge.
+- In a fix mode, **the review file and its earlier answers**, or **the failure output** of the integration.
 
 You work from the files, not from any other task's work or conversation. If something you need is not in them, it is missing (section 6).
 
@@ -108,13 +104,13 @@ You work from the files, not from any other task's work or conversation. If some
 Before building, establish:
 
 1. **The feature and the task:** the task's ID, defined in the plan.
-2. **The mode:** implement, fix review findings, or fix a failed merge.
-3. **The starting point:** the feature branch, with every task the task depends on already merged into it. In a fix mode, the task's existing branch.
-4. **The task branch:** named as the project's version-control practices define (artifacts reference, "Branches and commits").
+2. **The mode:** implement, fix review findings, or fix a failed integration.
+3. **The starting point:** the feature workspace, with every task the task depends on already integrated into it. In a fix mode, the task's existing workspace.
+4. **The task workspace:** named as the project's version-control practices define (artifacts reference, "Version control").
 
 Check that the design is approved and the plan is checked. Take the rest from the user input, the plan and the feature's state record.
 
-If something essential is missing, or a dependency is not merged yet, do not start. If you can ask the human, ask. If you are running as a subagent, return `blocked`, and say exactly what is missing.
+If something essential is missing, or a dependency is not integrated yet, do not start. If you can ask the human, ask. If you are running as a subagent, return `blocked`, and say exactly what is missing.
 
 ## 5. Workflow
 
@@ -128,10 +124,10 @@ If something essential is missing, or a dependency is not merged yet, do not sta
 
 Only in the implement mode.
 
-1. Create the task branch from the starting point, or check it out if it exists.
+1. Create the task workspace from the starting point, or return to it if it exists.
 2. Build the task as its approach describes: the components and interfaces it implements, with the error handling, limits and guarantees the design defines.
 3. Write the tests for each acceptance criterion it delivers, each naming the criterion's full ID. If the constitution requires test-first, write each test before the code that makes it pass, and see it fail first.
-4. Commit as you go, in small steps, following the project's version-control practices. Every commit is traceable to the feature and the task.
+4. Save versions as you go, in small steps, following the project's version-control practices. Every saved version is traceable to the feature and the task.
 
 ### Phase 3 — Fix Review Findings
 
@@ -140,17 +136,17 @@ Only in the fix-review mode.
 1. Read the review file, and the earlier rounds and their answers.
 2. For each finding, either fix it, or reject it with a reason grounded in the requirements, a decision already made, or evidence. Never reject a finding because it is inconvenient.
 3. Write the answers file next to the review, one line per finding, as the review template defines.
-4. Commit the fixes, following the project's version-control practices.
+4. Save the fixes as a version, following the project's version-control practices.
 
 Never edit the review file.
 
-### Phase 4 — Fix a Failed Merge
+### Phase 4 — Fix a Failed Integration
 
-Only in the fix-merge mode.
+Only in the fix-integration mode.
 
-1. Read the failure output, and bring the task branch up to date with the feature branch.
+1. Read the failure output, and bring the task workspace up to date with the feature workspace.
 2. Find the cause. If it lies in this task's change, fix it. If it lies in another task, or in the design, report it (section 6) without changing what isn't yours to change.
-3. Commit the fix, following the project's version-control practices.
+3. Save the fix as a version, following the project's version-control practices.
 
 ### Phase 5 — Check
 
@@ -168,12 +164,12 @@ When you were started by the user directly, not by the Build phase, also update 
 
 ## 6. When to Stop and Report
 
-Stop the task, keep what is committed on its branch, and return `blocked` when:
+Stop the task, keep what is saved in its workspace, and return `blocked` when:
 
 - **A decision belongs to the human:** scope, risk, cost, a legal matter, or a hard-to-reverse choice. Report the question, why it matters, and the answer you recommend.
 - **The design or the plan doesn't work in practice:** write a findings file against the design or the plan, with the evidence, and report it.
 - **A requirement is wrong or untestable:** write a findings file against the requirements, with the evidence, and report it.
-- **Something essential is missing:** a dependency not merged, a file the task relies on, an interface not defined.
+- **Something essential is missing:** a dependency not integrated, a file the task relies on, an interface not defined.
 - **The checks cannot pass within the task:** report what fails and why.
 
 Never guess past one of these, and never work around it with a change outside the task.
@@ -188,14 +184,14 @@ Never guess past one of these, and never work around it with a change outside th
 - No security flaw, secret, or unsafe operation is introduced.
 - No debugging code, dead code, or unexplained to-do is left.
 - The task's tests and the project's checks pass, with no new failures.
-- Every commit follows the project's version-control practices.
+- Every saved version follows the project's version-control practices.
 
 ## 8. Report
 
 Report, briefly:
 
 1. **Status:** `done` or `blocked`.
-2. **Branch:** the task branch, and its last commit.
+2. **Workspace:** the task workspace, and its last saved version.
 3. **Delivered:** each acceptance criterion, with the tests that prove it.
 4. **Checks:** what ran, and the result, including failures that existed before you started.
 5. **Files changed,** and the reason for any change outside the task's list.
@@ -208,7 +204,7 @@ Report, briefly:
 
 This section is for the phase that needs a task implemented or fixed.
 
-1. Start a subagent for it, with its own working copy of the repository, based on the feature branch.
+1. Start a subagent for it, with its own task workspace, created from the feature workspace.
 2. Give it only: the feature, the task ID, the mode, the path of the feature's folder and, in a fix mode, the review file or the failure output. Pass paths, never file contents.
 3. Never give it another task's work or reasoning, or your own view of how to build it.
 4. Tell it to load the `sdd-methodology` and `sdd-implement` skills, and to follow `sdd-implement`.

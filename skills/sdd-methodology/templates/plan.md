@@ -20,7 +20,7 @@ Every task is defined by a heading that starts with its ID: `### T-01: [Title]`.
 
 The tasks and their IDs MUST match the design's task list. A task added later, such as a fix task after Verify, takes the next free number and is added to both.
 
-IDs MUST remain stable once referenced by other artifacts, including commits and tests. A withdrawn task keeps its ID and its heading, with `[withdrawn]` appended. Withdrawn IDs are never reused.
+IDs MUST remain stable once referenced by other artifacts, including saved versions and tests. A withdrawn task keeps its ID and its heading, with `[withdrawn]` appended. Withdrawn IDs are never reused.
 
 ---
 

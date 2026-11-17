@@ -23,7 +23,7 @@ technologies:
     rationale: "<why>"
     adr: null                          # ADR-NNNN when the decision has one
     decision: null                     # decisions.md entry while proposed
-    research: null                     # research note(s) about this technology (options analysis, technology reference)
+    research: null                     # research report(s) about this technology (options analysis, technology reference)
 
   - concern: <concern>
     choice: null

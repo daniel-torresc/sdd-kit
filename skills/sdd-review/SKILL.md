@@ -5,22 +5,19 @@ name: sdd-review
 # Always in context: Claude uses it to decide when to load this skill, so it says what the skill
 # does, how it must be run to stay independent, and when to use it. Kept on one line with no ": "
 # so every YAML parser reads it.
-description: "Runs one independent review round in SDD (spec-driven development). It judges a piece of work (a design, the fairness of a one-way-door write-up, a task's change, or a whole feature) against the sources it was built from, never against its author's explanation, writes the findings and the verdict to a review file from the sdd-methodology template, and returns the verdict. It must run separately from whoever produced the work, normally in a subagent that receives only the files. Use it whenever an SDD phase needs a design review, a fairness review, a task review or a feature review, when the user invokes /sdd-review, or to record findings about an artifact outside a review."
+description: "Runs one independent review round in SDD (spec-driven development). It judges a piece of work (a design, the fairness of a decision's write-up, a task's change, or a whole feature) against the sources it was built from, never against its author's explanation, writes the findings and the verdict to a review file from the sdd-methodology template, and returns the verdict. It must run separately from whoever produced the work, normally in a subagent that receives only the files. Use it whenever an SDD phase needs a design review, a fairness review, a task review or a feature review, when the user invokes /sdd-review, or to record findings about an artifact outside a review."
 
 # Shown after the command name while the user types it. Whatever they pass fills the placeholder
 # in the "User input" subsection of section 1.
 argument-hint: "[kind and target, e.g. design, task T-03, feature, or fairness H-02]"
 
-# Pre-approves only reading and git inspection. Writing the review file is left to the normal
-# permission prompt on purpose: a review writes one file and nothing else.
+# Pre-approves only reading. No version-control tool is pre-approved: which one the project uses
+# is its own practice. Writing the review file is left to the normal permission prompt on purpose:
+# a review writes one file and nothing else.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git diff:*)
-  - Bash(git show:*)
 ---
 
 # SDD Review: Independent Judgement of the Work
@@ -103,7 +100,7 @@ If you can see that you produced the work yourself in this session, or the autho
 Before reading the work, establish:
 
 1. **The kind of review:** design, fairness, task, feature, or findings (a defect found outside a review).
-2. **The target and its version:** the file and its `version`, or the task branch and its commit, or the feature branch.
+2. **The target and its version:** the file and its `version`, or the task workspace and its last saved version, or the feature workspace.
 3. **The sources:** the files the target is judged against, at the versions the target was built from. The kind of review determines them (section 6); the target's `upstream` names them for an artifact.
 4. **The round:** 1 for a first review; otherwise the next number after the last review file of the same target.
 
@@ -160,7 +157,7 @@ Then report, briefly:
 
 ### 6.1 Design review
 
-**Target:** the design, with its task list. **Sources:** the brief, the requirements, the research notes, the decisions record, the foundational files, the ADRs that apply.
+**Target:** the design, with its task list. **Sources:** the brief, the requirements, the research reports, the decisions record, the foundational files, the ADRs that apply.
 
 - **Coverage:** every requirement and non-functional requirement is covered by a component or interface; every acceptance criterion is delivered by a task.
 - **Fidelity:** the design meets the requirements as written, without changing them, adding scope, or quietly dropping part of them.
@@ -175,7 +172,7 @@ Then report, briefly:
 
 ### 6.2 Fairness review
 
-**Target:** the write-up of a one-way door, in the decisions record. **Sources:** the research note, the requirements, the constraints, and the decision drivers.
+**Target:** the write-up of a decision, in the decisions record. **Sources:** the research report, the approved question for a decision item or the requirements for a one-way door, the constraints, and the decision drivers.
 
 - Every viable option is present; no obvious option is missing.
 - Every option is described with the same depth and judged on the same criteria.
@@ -188,7 +185,7 @@ The fairness review judges the write-up, not which option is best.
 
 ### 6.3 Task review
 
-**Target:** the change the task makes, on its branch, compared with the feature branch. **Sources:** the task in the plan, its acceptance criteria, the design, the constitution, the stack.
+**Target:** the change the task makes, in its workspace, compared with the feature workspace. **Sources:** the task in the plan, its acceptance criteria, the design, the constitution, the stack.
 
 - **Delivers:** each acceptance criterion the task delivers is met, and has a test that names it and actually checks it.
 - **Within the task:** the change does what the task asks and nothing more; files outside the task's list are changed only for a stated reason.
@@ -201,7 +198,7 @@ The fairness review judges the write-up, not which option is best.
 
 ### 6.4 Feature review
 
-**Target:** the whole feature: its full difference from main. **Sources:** the requirements, the design, the evidence.
+**Target:** the whole feature: all its changes against the baseline. **Sources:** the requirements, the design, the evidence.
 
 - Every acceptance criterion is shown to hold by the evidence, and the evidence matches the code.
 - Every non-functional requirement is verified as its requirement says.

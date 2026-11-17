@@ -2,7 +2,7 @@
 artifact: review
 feature: [feature ID]
 kind: [design | fairness | task | feature | findings]
-target: [file@version, or task branch@commit]
+target: [file@version, or the task workspace at its last saved version]
 sources: [file@version, the files the target is judged against]
 round: [n]
 verdict: [approve | changes-required]

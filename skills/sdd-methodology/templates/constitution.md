@@ -59,7 +59,7 @@ Define the practices that translate the principles and constraints into repeatab
 
 Examples: write the tests before the code; every public function documented; pair every migration with a rollback.
 
-Include the project's version-control practices: how branches are named, how commit messages are written, and how work is merged. Whatever the convention, a commit made for a task MUST be traceable to its feature and its task.
+Include the project's version-control practices: the tool it uses, and how it provides each capability the methodology relies on (the record, the baseline, feature and task workspaces, saving a version, integrating, updating from the baseline, the handover and the acceptance, and cleaning up), with how workspaces are named and how version messages are written. Whatever the convention, a version saved for a task MUST be traceable to its feature and its task.
 
 ### EP-001 — [Practice Name]
 

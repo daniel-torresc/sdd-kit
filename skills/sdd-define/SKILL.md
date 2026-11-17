@@ -6,21 +6,19 @@ name: sdd-define
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Define phase of SDD (spec-driven development) for one feature. Starting from the next ready roadmap item or the human's request, it makes sure the feature is one small, independently deliverable roadmap item, splitting it with the human when it is too large, opens the feature, resolves what must be known through rounds of questions with the human (Discover), then writes the brief and the requirements with their acceptance criteria and qualities from the sdd-methodology templates, and gets the human's approval of each. The approved brief and requirements become the contract every later phase is checked against. Works for a new request, for resuming a feature that is still in Define, and for revising an approved brief or requirements. Use when the user asks to start or specify a new feature, or to start the next one, or asks to write, revise or approve a feature's brief or requirements. Not for project onboarding or for designing how to build the feature."
+description: "Runs the Define phase of SDD (spec-driven development) for one feature. Starting from the next ready roadmap item or the human's request, it makes sure the feature is one small, independently deliverable roadmap item, splitting it with the human when it is too large, opens the feature, resolves what must be known through rounds of questions with the human (Discover), then writes the brief and the requirements with their acceptance criteria and qualities from the sdd-methodology templates, and gets the approval of each. The approved brief and requirements become the contract every later phase is checked against. Works for a new request, for resuming a feature that is still in Define, and for revising an approved brief or requirements. Use when the user asks to start or specify a new feature, or to start the next one, or asks to write, revise or approve a feature's brief or requirements. Not for decision items, which start in Frame, for project onboarding, or for designing how to build the feature."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[the feature request, or the feature to continue]"
 
-# Pre-approves only the reading this phase does often. Creating the feature's branch and writing
+# Pre-approves only the reading this phase does often. Creating the feature's workspace and writing
 # its files is left to the normal permission prompt on purpose: section 9 keeps changes controlled.
+# No version-control tool is pre-approved: which one the project uses is its own practice.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(git status:*)
-  - Bash(git log:*)
-  - Bash(git branch --list:*)
 ---
 
 # SDD Define: What to Build and Why
@@ -38,7 +36,7 @@ Define produces two artifacts:
 
 Once the human approves both, they are the **contract** of the spec: the rest of the phases are all checked against them.
 
-Every feature delivers exactly one item of the project's roadmap: a small increment that can be specified, built, verified and released on its own. Define starts by making sure the feature is that, and never opens a feature too large to be one.
+Every feature delivers exactly one item of the project's roadmap: a small change that can be specified, built, verified and released on its own. Define is the first phase of the path for items of kind change; a decision item starts in Frame instead. Define starts by making sure the feature is that, and never opens a feature too large to be one.
 
 The `sdd-methodology` skill defines where each artifact lives, its template, its IDs and its version rules (its artifacts reference), and how Define fits in the whole method. You MUST load it, and you MUST use its templates as the authoritative source of each artifact's structure and expected content.
 
@@ -119,7 +117,7 @@ The feature's two **running records** make that possible: its state record says 
 
 ### 3.1 Understand the templates first
 
-Before asking any question about the feature, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the brief, the requirements, the feature's decisions record, its state record, the roadmap, and, if research is needed, the research note. Read also the roadmap sections of the methodology reference: when an item is ready, the size signals, and how to split.
+Before asking any question about the feature, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the brief, the requirements, the feature's decisions record, its state record, the roadmap, and, if research is needed, the research report. Read also the roadmap sections of the methodology reference: when an item is ready, the size signals, and how to split.
 
 Establish for each:
 
@@ -196,7 +194,7 @@ Throughout the phase, keep a working model of the feature:
 
 The questions and answers, and every decision, go into the feature's decisions record as they happen, not at the end. Your working notes can stay internal, but nothing the brief or the requirements rely on may live only in the conversation.
 
-Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and commit the feature's files on the feature branch.
+Take a checkpoint, as the artifacts reference describes, after every step and before any stop: update the decisions record, overwrite the state record, and save a version of the feature's files in its workspace.
 
 When new information invalidates an earlier conclusion, update the model and revisit what depends on it, including drafts already written.
 
@@ -247,9 +245,10 @@ Activities:
 1. **Find the item.**
    - The human names an item, or asks for the next feature: take that item, or the first item in the roadmap's sequence that isn't delivered or in progress. In progress means an open feature's state record names it.
    - The human brings a request: match it to an item. If none matches, the request is a new item.
-2. **Check it** against the readiness criteria and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
-3. **If it is too large or not ready,** don't open the feature yet. Propose a split along one of the ways the methodology reference describes, recommend the piece to build first and why, and let the human choose. A request that isn't ready for another reason (its outcome is unclear, or what it depends on isn't delivered) is put to the human the same way.
-4. **If the roadmap is missing or has no ready item,** say so, and recommend refining it first (the `sdd-roadmap` skill). Continue only if the human chooses to, with the request checked as above.
+2. **Check its kind.** If it is a decision, it doesn't belong in Define: say so, and recommend the Frame phase (the `sdd-frame` skill). If its kind isn't decided, recommend one and let the human decide; only the human decides an item's kind.
+3. **Check it** against the readiness criteria for a change and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
+4. **If it is too large or not ready,** don't open the feature yet. Propose a split along one of the ways the methodology reference describes, recommend the piece to build first and why, and let the human choose. A request that isn't ready for another reason (its outcome is unclear, or what it depends on isn't delivered) is put to the human the same way.
+5. **If the roadmap is missing or has no ready item,** say so, and recommend refining it first (the `sdd-roadmap` skill). Continue only if the human chooses to, with the request checked as above.
 
 Completion criteria:
 
@@ -265,19 +264,19 @@ Give the feature its identity and its place in the project, so that everything t
 
 Activities:
 
-1. Give the feature the next free number. Check the existing feature folders and the open feature branches, so the number is not taken.
+1. Give the feature the next free number. Check the existing feature folders and the open feature workspaces, so the number is not taken.
 2. Give it a short, descriptive name of a few words.
-3. Create its branch from the latest main, named as the constitution's version-control practices define. If the repository has no commits yet, ask the human to make the first one; never commit to main yourself.
-4. Create the feature's folder with its state record and its decisions record, from their templates. The state record shows the feature in Define, and names the roadmap item it delivers.
-5. Update the roadmap on the feature branch, if Phase 2 changed it: a new item for a request that had none, or the split item closed as split, with each piece as an item and the remainder in the inbox. Record the human's choice in the decisions record.
-6. Take the first checkpoint, so the feature exists in the repository before any question is asked.
+3. Create its workspace from the latest baseline, as the constitution's version-control practices define. If there is no baseline yet, ask the human to establish the first one; never save anything to the baseline yourself.
+4. Create the feature's folder with its state record and its decisions record, from their templates. The state record shows the feature in Define, and names the roadmap item it delivers and its kind.
+5. Update the roadmap in the feature workspace, if Phase 2 changed it: a new item for a request that had none, or the split item closed as split, with each piece as an item and the remainder in the inbox. Record the human's choice in the decisions record.
+6. Take the first checkpoint, so the feature exists in the project's record before any question is asked.
 
-Tell the human the feature's number, name, branch and roadmap item.
+Tell the human the feature's number, name, workspace and roadmap item.
 
 Completion criteria:
 
 - The feature has a unique number and a name.
-- Its branch exists and is checked out.
+- Its workspace exists, and the work happens in it.
 - Its state and decisions records exist and follow their templates, and the state record names its roadmap item.
 
 ### Phase 4 — Discover
@@ -303,7 +302,7 @@ These are discovery topics, not a mandatory questionnaire.
 For each unknown, decide how it is resolved:
 
 1. **The project's files or the existing product answer it.** Look it up; don't ask.
-2. **It needs outside knowledge.** Research it as the `sdd-research` skill describes in its section 8, and cite the research note it writes.
+2. **It needs outside knowledge.** Research it as the `sdd-research` skill describes in its section 8, and cite the research report it writes.
 3. **It isn't the human's decision.** Choose a default and record it as an assumption (section 2.4).
 4. **Only the human can answer it.** It becomes a question.
 
@@ -459,7 +458,7 @@ When the request or the answers grow beyond the smallest valuable slice:
 - Name the growth explicitly.
 - Recommend what stays in scope and what becomes a non-goal or a later feature.
 - Let the human decide, and record the decision.
-- What becomes a later feature is added to the roadmap's inbox as a candidate, on the feature branch, with this feature as its origin.
+- What becomes a later feature is added to the roadmap's inbox as a candidate, in the feature workspace, with this feature as its origin.
 - If what stays in scope no longer fits one item (the size signals of the methodology reference), the feature is too large: propose splitting it, as in Phase 2.
 
 Widening the feature beyond its roadmap item is a change to the roadmap, and the human's decision.
@@ -491,10 +490,10 @@ Before modifying an existing artifact, read it, preserve its valid content, and 
 
 ### 9.4 Authorization and honesty
 
-- Create the feature's branch and files when the human has asked for the feature; don't ask permission for every edit within the phase.
-- Change the roadmap only on the feature branch, and only to add the feature's item, record a split the human agreed to, or add candidates to the inbox. Never reorder it or drop an item.
+- Create the feature's workspace and files when the human has asked for the feature; don't ask permission for every edit within the phase.
+- Change the roadmap only in the feature workspace, and only to add the feature's item, record a split the human agreed to, or add candidates to the inbox. Never reorder it or drop an item.
 - Ask before anything destructive, or outside this feature.
-- Commit the feature's files on the feature branch at every checkpoint (section 5), following the constitution's version-control practices. Never commit to main, and do not push or merge unless the human asks.
+- Save a version of the feature's files in its workspace at every checkpoint (section 5), following the constitution's version-control practices. Never save to the baseline, and do not hand over or accept anything unless the human asks.
 - Do not claim that something was written, recorded or approved unless it actually was.
 
 ## 10. Requirements Quality Checks
