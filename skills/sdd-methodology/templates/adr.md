@@ -37,7 +37,7 @@ List the forces, constraints, and quality attributes the decision must satisfy.
 
 ## 3. Considered Options
 
-Describe every viable option with the same depth. Reference the research note that compares them, where there is one.
+Describe every viable option with the same depth. Reference the research report that compares them, where there is one.
 
 ### Option A: [Name]
 
@@ -78,7 +78,7 @@ Describe how compliance with this decision will be verified: a review checklist 
 
 ## 7. More Information
 
-Reference the related ADRs, the research notes, and the evidence behind the decision.
+Reference the related ADRs, the research reports, and the evidence behind the decision.
 
 State when, or under which conditions, this decision should be revisited.
 

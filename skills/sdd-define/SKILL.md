@@ -6,7 +6,7 @@ name: sdd-define
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Define phase of SDD (spec-driven development) for one feature. Starting from the next ready roadmap item or the human's request, it makes sure the feature is one small, independently deliverable roadmap item, splitting it with the human when it is too large, opens the feature, resolves what must be known through rounds of questions with the human (Discover), then writes the brief and the requirements with their acceptance criteria and qualities from the sdd-methodology templates, and gets the human's approval of each. The approved brief and requirements become the contract every later phase is checked against. Works for a new request, for resuming a feature that is still in Define, and for revising an approved brief or requirements. Use when the user asks to start or specify a new feature, or to start the next one, or asks to write, revise or approve a feature's brief or requirements. Not for project onboarding or for designing how to build the feature."
+description: "Runs the Define phase of SDD (spec-driven development) for one feature. Starting from the next ready roadmap item or the human's request, it makes sure the feature is one small, independently deliverable roadmap item, splitting it with the human when it is too large, opens the feature, resolves what must be known through rounds of questions with the human (Discover), then writes the brief and the requirements with their acceptance criteria and qualities from the sdd-methodology templates, and gets the approval of each. The approved brief and requirements become the contract every later phase is checked against. Works for a new request, for resuming a feature that is still in Define, and for revising an approved brief or requirements. Use when the user asks to start or specify a new feature, or to start the next one, or asks to write, revise or approve a feature's brief or requirements. Not for decision items, which start in Frame, for project onboarding, or for designing how to build the feature."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -36,7 +36,7 @@ Define produces two artifacts:
 
 Once the human approves both, they are the **contract** of the spec: the rest of the phases are all checked against them.
 
-Every feature delivers exactly one item of the project's roadmap: a small increment that can be specified, built, verified and released on its own. Define starts by making sure the feature is that, and never opens a feature too large to be one.
+Every feature delivers exactly one item of the project's roadmap: a small change that can be specified, built, verified and released on its own. Define is the first phase of the path for items of kind change; a decision item starts in Frame instead. Define starts by making sure the feature is that, and never opens a feature too large to be one.
 
 The `sdd-methodology` skill defines where each artifact lives, its template, its IDs and its version rules (its artifacts reference), and how Define fits in the whole method. You MUST load it, and you MUST use its templates as the authoritative source of each artifact's structure and expected content.
 
@@ -117,7 +117,7 @@ The feature's two **running records** make that possible: its state record says 
 
 ### 3.1 Understand the templates first
 
-Before asking any question about the feature, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the brief, the requirements, the feature's decisions record, its state record, the roadmap, and, if research is needed, the research note. Read also the roadmap sections of the methodology reference: when an item is ready, the size signals, and how to split.
+Before asking any question about the feature, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the brief, the requirements, the feature's decisions record, its state record, the roadmap, and, if research is needed, the research report. Read also the roadmap sections of the methodology reference: when an item is ready, the size signals, and how to split.
 
 Establish for each:
 
@@ -245,9 +245,10 @@ Activities:
 1. **Find the item.**
    - The human names an item, or asks for the next feature: take that item, or the first item in the roadmap's sequence that isn't delivered or in progress. In progress means an open feature's state record names it.
    - The human brings a request: match it to an item. If none matches, the request is a new item.
-2. **Check it** against the readiness criteria and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
-3. **If it is too large or not ready,** don't open the feature yet. Propose a split along one of the ways the methodology reference describes, recommend the piece to build first and why, and let the human choose. A request that isn't ready for another reason (its outcome is unclear, or what it depends on isn't delivered) is put to the human the same way.
-4. **If the roadmap is missing or has no ready item,** say so, and recommend refining it first (the `sdd-roadmap` skill). Continue only if the human chooses to, with the request checked as above.
+2. **Check its kind.** If it is a decision, it doesn't belong in Define: say so, and recommend the Frame phase (the `sdd-frame` skill). If its kind isn't decided, recommend one and let the human decide; only the human decides an item's kind.
+3. **Check it** against the readiness criteria for a change and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
+4. **If it is too large or not ready,** don't open the feature yet. Propose a split along one of the ways the methodology reference describes, recommend the piece to build first and why, and let the human choose. A request that isn't ready for another reason (its outcome is unclear, or what it depends on isn't delivered) is put to the human the same way.
+5. **If the roadmap is missing or has no ready item,** say so, and recommend refining it first (the `sdd-roadmap` skill). Continue only if the human chooses to, with the request checked as above.
 
 Completion criteria:
 
@@ -266,7 +267,7 @@ Activities:
 1. Give the feature the next free number. Check the existing feature folders and the open feature workspaces, so the number is not taken.
 2. Give it a short, descriptive name of a few words.
 3. Create its workspace from the latest baseline, as the constitution's version-control practices define. If there is no baseline yet, ask the human to establish the first one; never save anything to the baseline yourself.
-4. Create the feature's folder with its state record and its decisions record, from their templates. The state record shows the feature in Define, and names the roadmap item it delivers.
+4. Create the feature's folder with its state record and its decisions record, from their templates. The state record shows the feature in Define, and names the roadmap item it delivers and its kind.
 5. Update the roadmap in the feature workspace, if Phase 2 changed it: a new item for a request that had none, or the split item closed as split, with each piece as an item and the remainder in the inbox. Record the human's choice in the decisions record.
 6. Take the first checkpoint, so the feature exists in the project's record before any question is asked.
 
@@ -301,7 +302,7 @@ These are discovery topics, not a mandatory questionnaire.
 For each unknown, decide how it is resolved:
 
 1. **The project's files or the existing product answer it.** Look it up; don't ask.
-2. **It needs outside knowledge.** Research it as the `sdd-research` skill describes in its section 8, and cite the research note it writes.
+2. **It needs outside knowledge.** Research it as the `sdd-research` skill describes in its section 8, and cite the research report it writes.
 3. **It isn't the human's decision.** Choose a default and record it as an assumption (section 2.4).
 4. **Only the human can answer it.** It becomes a question.
 

@@ -239,12 +239,14 @@ Onboarding can be run again at any time to review or update the foundational fil
 
 ### Roadmap: what to build next
 
-**Skill:** `sdd-roadmap` · **Purpose:** make sure the next feature is always a small, independently deliverable increment, and that nothing a feature leaves for later is lost.
+**Skill:** `sdd-roadmap` · **Purpose:** make sure the next feature is always a small, independently deliverable item of a decided kind, and that nothing a feature leaves for later is lost.
+
+- **Kinds:** every item is a **change** (something built, observed by users, callers, developers or operators) or a **decision** (a question settled in the project's files, with no code). You decide the kind. A change goes Define → Design → Build → Verify → Document → Release; a decision goes Frame → Decide → Document → Release. A phase always runs the same way, whichever path it is on.
 
 - **Inputs:** the product description and its capabilities (`CAP-nn`), the roadmap, the features delivered and in progress, the architecture's known debt, and your priorities.
 - **Activities:** builds the first roadmap (at onboarding, or for a project onboarded before roadmaps existed); answers "what's next?" with the first ready item; refines the items near the top until they are **ready**; splits items that are too large into vertical slices; places new ideas and follow-ups; proposes an order for you to decide; and checks the roadmap against the product description and the delivered features.
-- **Ready means:** one outcome, for one user group, along one main flow, that can be shown working on its own; the product still works and could be released after it; a slice through what users observe, not a layer; its dependencies delivered; at most one one-way door. The method sets no size limits: it gives signals that an item is too large (an outcome that needs an "and", parts that could ship without the others, several one-way doors, a layer instead of an outcome), and your constitution can add limits of its own.
-- **Rules worth knowing:** only the first few items are detailed; the rest stay coarse until they come near the top. In a greenfield project, the first item is usually a **walking skeleton**. The order, placing and dropping are your decisions. Whether an item is in progress isn't stored in the roadmap: it is the open feature whose `state.yaml` names it. Outside a feature, the skill writes the roadmap and you commit it.
+- **Ready means,** for a change: one outcome, for one group of observers, along one main flow, that can be shown working on its own; the product still works and could be released after it; a slice through what users observe, not a layer; its dependencies delivered; at most one one-way door. For a decision: one question, with the decision it settles and what "answered" means. The method sets no size limits: it gives signals that an item is too large (an outcome that needs an "and", parts that could ship without the others, several one-way doors, a layer instead of an outcome), and your constitution can add limits of its own.
+- **Rules worth knowing:** only the first few items are detailed; the rest stay coarse until they come near the top. In a greenfield project, the first item is usually a **walking skeleton**. The kind, order, placing and dropping are your decisions. Whether an item is in progress isn't stored in the roadmap: it is the open feature whose `state.yaml` names it. Outside a feature, the skill writes the roadmap and you commit it.
 
 ### Define: what and why
 
@@ -312,10 +314,19 @@ Onboarding can be run again at any time to review or update the foundational fil
 - **Activities:**
   1. Bring the feature up to date from the baseline, then re-run the suite and the checks. Conflicts and new failures become fix tasks; Release never fixes code itself.
   2. Do the release chores your practices or catalogue require, such as a version bump, a changelog entry or release notes. The method itself requires none.
-  3. Hand the feature over as your practices say, as a draft where your tools allow it (with git, push the branch and open a **draft pull request**). Its description says what the feature does, links the specification and the evidence, lists your decisions and the ADRs, states **what you take on by accepting it** (assumptions, open risks, unverified qualities, known failures), names the documentation updated and the roadmap item delivered with the follow-ups added, and explains how to try it. With no place to hand it over, the feature workspace itself is the handover.
-  4. While the handover is open, failing checks become fix tasks. Your comments are recorded and routed: a fix within the approved approach becomes a fix task, a change to the requirements goes back to Define, a request to leave something for later goes to the roadmap, and a question is answered.
+  3. Hand the feature over as your practices say, as a draft where your tools allow it (with git, push the branch and open a **draft pull request**). Its description says what the feature does or decided, links the specification and the evidence, lists your decisions and the ADRs, states **what you take on by accepting it** (assumptions, open risks, unverified qualities, known failures), names the documentation updated and the roadmap item delivered with the follow-ups added, and explains how to try it, when there is something to try. With no place to hand it over, the feature workspace itself is the handover.
+  4. While the handover is open, failing checks become fix tasks. Your comments are recorded and routed: a fix within the approved approach becomes a fix task, a change to what you approved goes back to the phase that approved it, a request to leave something for later goes to the roadmap, and a question is answered.
   5. Once you accept it, the feature is closed and its workspace is cleaned up as your practices say. Its roadmap item and **follow-ups** were updated in the feature workspace, so they reach the baseline with the feature and you see them in the handover.
 - **Rules worth knowing:** Release never accepts the feature into the baseline and never saves anything to it. Deployment is your own process, after the acceptance, and is outside the method.
+
+### Decisions: Frame and Decide
+
+**Skills:** `sdd-frame`, `sdd-decide` · **Purpose:** settle a question that needs no code, such as how subscriptions are sold or which conventions the code follows, with a fair comparison of every option and your choice on record.
+
+- **Frame:** opens the feature for one decision item, asks rounds of questions, then writes `question.md`: the question and the decision it settles, what waits for it, what "answered" means, the criteria (`CR-nn`) and constraints every option is judged on, and the options known so far, favouring none. **You approve it.**
+- **Decide:** has every viable option researched independently, writes the choice up with a non-binding recommendation, has the write-up reviewed for fairness, and puts it to you. **You choose.** Your choice gets an ADR, and the stack for a technology.
+- Then **Document** brings the decision into the foundational files it affects, and adds any work it calls for to the roadmap, and **Release** hands it over for your acceptance.
+- **Rules worth knowing:** Design uses the same decision procedure (`sdd-decide`) for a one-way door. A decision builds nothing; work it calls for becomes a new change item.
 
 ---
 
@@ -460,16 +471,18 @@ sdd-kit/
 │   │   ├── references/
 │   │   │   ├── methodology.md     the method in full: every phase and step
 │   │   │   └── artifacts.md       every file, template rule, version, ID, record, catalogue
-│   │   └── templates/             17 templates for project and feature files
+│   │   └── templates/             18 templates for project and feature files
 │   ├── sdd-onboarding/SKILL.md    Onboard
 │   ├── sdd-roadmap/SKILL.md       the roadmap: what to build next, at any time
 │   ├── sdd-define/SKILL.md        Define
-│   ├── sdd-design/SKILL.md        Design
+│   ├── sdd-design/SKILL.md        Design (one-way doors through sdd-decide)
 │   ├── sdd-build/SKILL.md         Build (coordinator)
 │   ├── sdd-implement/SKILL.md     one task: implement, fix review findings, fix a failed integration
 │   ├── sdd-review/SKILL.md        one independent review round
 │   ├── sdd-research/SKILL.md      one independent research question
 │   ├── sdd-verify/SKILL.md        Verify
+│   ├── sdd-frame/SKILL.md         Frame: a decision's question
+│   ├── sdd-decide/SKILL.md        Decide, and every decision a phase needs settled
 │   ├── sdd-document/SKILL.md      Document
 │   └── sdd-release/SKILL.md       Release
 ├── docs/brand/                    brand files: logo lockups, marks, icons, social preview

@@ -137,7 +137,7 @@ List the decisions this design rests on:
 
 - **ADRs:** the ADRs written for this feature, and the existing ADRs it relies on.
 - **Human decisions:** the one-way doors decided by the human, by their entry in the decisions record (`H-nn`).
-- **Research:** the research notes the design relies on (`Q-nn`).
+- **Research:** the research reports the design relies on (`Q-nn`).
 
 ### 9.1 Alternatives Considered
 

@@ -6,7 +6,7 @@ name: sdd-design
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Design phase of SDD (spec-driven development) for one feature whose brief and requirements are approved. It designs how the feature will be built (components, interfaces, data, technologies, qualities, failure modes and the task list), puts hard-to-reverse choices to the human as one-way doors backed by research and a fairness review, has the design reviewed independently, gets the human's approval, and then writes the detailed plan for every task and checks it for consistency. It records ADRs and stack changes, from the sdd-methodology templates. Works for a feature ready for Design, for resuming a design in progress, for revising an approved design, and for adding fix tasks after Verify. Use when the user invokes /sdd-design, or asks to design a feature, decide how to build it, or write or revise its design or plan. Not for defining requirements or for building code."
+description: "Runs the Design phase of SDD (spec-driven development) for one feature whose brief and requirements are approved. It designs how the feature will be built (components, interfaces, data, technologies, qualities, failure modes and the task list), settles hard-to-reverse choices as one-way doors through the sdd-decide skill, has the design reviewed independently, gets the human's approval, and then writes the detailed plan for every task and checks it for consistency. It records ADRs and stack changes, from the sdd-methodology templates. Works for a feature ready for Design, for resuming a design in progress, for revising an approved design, and for adding fix tasks after Verify. Use when the user invokes /sdd-design, or asks to design a feature, decide how to build it, or write or revise its design or plan. Not for defining requirements or for building code."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -78,7 +78,7 @@ Prefer the simplest approach that meets the requirements and their qualities. Re
 
 You decide the reversible choices within the approved scope and the project's stack: structure, interfaces, libraries, implementation approaches. Record the notable ones.
 
-Choices that are hard to reverse are **one-way doors** (section 7). They belong to the human, who decides them from a fair comparison of the options. The human also approves the design as a whole.
+Choices that are hard to reverse are **one-way doors** (section 7.1). They belong to the human, who decides them from a fair comparison of the options, settled as a decision (Phase 4). The human also approves the design as a whole.
 
 ### 2.4 Evidence before choices
 
@@ -107,7 +107,7 @@ The feature's two **running records** make that possible: its state record says 
 
 ### 3.1 Understand the templates first
 
-Before designing anything, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the design, the plan, the ADR, the stack, the decisions record, the state record, and the research note.
+Before designing anything, load the `sdd-methodology` skill and read the templates for every artifact this phase creates or updates: the design, the plan, the ADR, the stack, the decisions record, the state record, and the research report.
 
 Establish for each:
 
@@ -130,7 +130,7 @@ Read what the design must rest on, before designing:
 - **The product description,** for the domain language and the business rules.
 - **The skills catalogue:** load the approved skills that apply to Design and to this feature, as the artifacts reference describes ("The skills catalogue"). If a skill would help and isn't in the catalogue, propose it to the human through a decision entry; don't wait for it to continue.
 - **The existing code** the feature touches, in proportion to the change: enough to know what exists and what the design must fit into.
-- **The research notes** already written for the feature.
+- **The research reports** already written for the feature.
 
 ### 3.3 Define must be finished
 
@@ -277,19 +277,15 @@ Completion criteria:
 Only when the design reaches a hard-to-reverse choice (section 7.1).
 
 Objective:
-Put the choice to the human with a fair comparison of every viable option, and continue the design on what they decide.
+Have the choice settled by the human, and continue the design on what they decide.
 
-Activities:
+Settle it as a decision, as the `sdd-decide` skill describes in its section 6: with the choice, what it blocks, the requirements and qualities it must meet, the design's drivers and the constraints as its starting point. It researches every viable option independently, writes the choice up, has the write-up reviewed for fairness, puts it to the human, and records their choice in an ADR and, for a technology, in the stack.
 
-1. **Research** the options (section 7.3): every viable option compared with the same depth and the same criteria, in a research note.
-2. **Write it up** as a decision entry in the decisions record: what is being decided, what it blocks, every option with its pros, cons, fit and cost of reversal, and a recommendation marked as not binding. Point to the research note for the full comparison.
-3. **Have the write-up reviewed for fairness**, as the `sdd-review` skill describes in its section 8 (kind `fairness`, target the decision entry). Answer the findings and revise until it approves.
-4. **Put it to the human.** Take a checkpoint: the entry is open, and the state record lists it as waiting. Work that doesn't depend on the answer can continue.
-5. **Record the outcome** when the human chooses: their words as the answer, an ADR with `decided-by: human` that links to the entry, and the stack entry for the chosen technology. Continue the design on that basis.
+While it is waiting for the human, take a checkpoint with the entry listed as waiting, and continue any part of the design that doesn't depend on it.
 
 Completion criteria:
 
-- The human has chosen, and the choice is recorded in the decisions record, an ADR and the stack.
+- The human has chosen, and the choice is recorded in the decisions record, an ADR and, for a technology, the stack.
 
 ### Phase 5 — The Design Review
 
@@ -298,7 +294,7 @@ Have the complete design judged independently against everything it was built fr
 
 Activities:
 
-1. Start the review as the `sdd-review` skill describes in its section 8: kind `design`, the design at its current version as the target, and as sources the brief, the requirements, the research notes, the decisions record, the foundational files and the ADRs that apply.
+1. Start the review as the `sdd-review` skill describes in its section 8: kind `design`, the design at its current version as the target, and as sources the brief, the requirements, the research reports, the decisions record, the foundational files and the ADRs that apply.
 2. **Approve:** answer any minor findings, fixed or rejected with a reason, and continue to Phase 6.
 3. **Changes required:** answer every finding in the answers file, fixed or rejected with a reason grounded in the requirements, a decision already made, or evidence. Revise the design, bump its version, and start the next round.
 4. **Not converging, or a rejection still disputed:** open a decision entry for the human, take a checkpoint, and wait for their answer.
@@ -385,18 +381,7 @@ Completion criteria:
 
 ### 7.1 What is a one-way door
 
-A choice is a one-way door when reversing it later would be expensive or disruptive. For example:
-
-- the stack: a language, a framework, a runtime;
-- the main datastore, or the shape of data that will be hard to migrate;
-- hosting, deployment and infrastructure;
-- identity, authentication and authorization;
-- an external interface others will depend on;
-- anything whose reversal would mean a rewrite;
-- anything that costs money, or adds an external dependency with legal or contractual terms;
-- anything the constitution or the human says must be decided by them.
-
-When in doubt, treat it as a one-way door. A choice the human already made, in the stack or an ADR, is not reopened without new evidence.
+A choice is a one-way door when reversing it later would be expensive or disruptive: the stack, the main datastore, hosting, identity, an external interface others depend on, anything whose reversal would mean a rewrite, or that costs money. The `sdd-decide` skill lists what counts in full (its section 3). When in doubt, treat it as a one-way door. A choice the human already made, in the stack or an ADR, is not reopened without new evidence.
 
 ### 7.2 Decisions that are yours
 
@@ -408,9 +393,9 @@ Within the approved scope and the stack, you decide the rest: how to structure c
 
 ### 7.3 Research
 
-When the design depends on outside knowledge (how a technology behaves, how an external system works, the options for a choice), research it as the methodology reference describes ("Shared activities"), and record the result as a research note from its template.
+When the design depends on outside knowledge (how a technology behaves, how an external system works, the options for a choice), research it as the methodology reference describes ("Shared activities"), and record the result as a research report from its template.
 
-Start it as the `sdd-research` skill describes in its section 8: in a subagent that receives only the question, the decision it informs, what "answered" means, the criteria and the constraints, never the option you lean towards. Only if that is not possible, do the research yourself, following the same skill's rules, and say in the note that it was not independent.
+Start it as the `sdd-research` skill describes in its section 8: in a subagent that receives only the question, the decision it informs, what "answered" means, the criteria and the constraints, never the option you lean towards. Only if that is not possible, do the research yourself, following the same skill's rules, and say in the report that it was not independent.
 
 Research informs a decision; it never makes one.
 
@@ -435,7 +420,7 @@ Never resolve a conflict by weakening a requirement, a constraint, or an obligat
 
 ### 8.3 A fixed technology that doesn't fit
 
-If a technology the human fixed in the stack cannot meet a requirement or a quality, show the evidence and put it to the human as a decision. Never change a fixed entry yourself.
+If a technology the human fixed in the stack cannot meet a requirement or a quality, show the evidence and put it to the human, settled as a decision (Phase 4). Never change a fixed entry yourself.
 
 ### 8.4 Scope creep
 

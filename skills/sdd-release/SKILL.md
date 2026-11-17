@@ -90,7 +90,7 @@ Everything goes into the feature's files, saved as a version at every checkpoint
 ### 3.1 What Release reads
 
 - **The state record and the decisions record:** where the feature stands, every decision the human made, and anything still open.
-- **The brief, the requirements, the design, the ADRs, and the evidence:** for the handover's description.
+- **What the feature was specified and carried out from:** its brief and requirements or its question, its design, research reports, ADRs and evidence, as it has them, for the handover's description.
 - **The roadmap:** the item the feature delivers, closed by Document, and the follow-ups it added.
 - **The constitution:** its version-control practices (updating from the baseline, the handover, the acceptance, cleaning up) and its release practices.
 - **The documentation catalogue:** documents to update on every release, such as a changelog or release notes.
@@ -99,9 +99,9 @@ Everything goes into the feature's files, saved as a version at every checkpoint
 
 ### 3.2 Document must be finished
 
-Release starts only when Verify has passed, Document is finished, and nothing in the decisions record is waiting for the human.
+Release starts only when Document is finished, and nothing in the decisions record is waiting for the human.
 
-If not, tell the human what is missing and recommend the phase that finishes it (the `sdd-verify` or `sdd-document` skill). Never hand over an unfinished feature.
+If not, tell the human what is missing and recommend the phase that finishes it (usually the `sdd-document` skill). Never hand over an unfinished feature.
 
 ## 4. Establish the Starting Point
 
@@ -151,7 +151,7 @@ Know that the feature is ready to hand over, and what the project requires for a
 Activities:
 
 1. Load the `sdd-methodology` skill, and read the artifacts reference and the Release section of the methodology reference.
-2. Check that Verify has passed, Document is finished, and nothing is waiting for the human (section 3.2).
+2. Check that Document is finished, and nothing is waiting for the human (section 3.2).
 3. Read the context, and load the skills that apply (section 3.1).
 4. Determine the starting point (section 4).
 
@@ -202,12 +202,12 @@ Activities:
 
 1. Hand the feature over as the project's version-control practices say, as a **draft** where its tools allow it. Its description gives, briefly:
    - **What it does:** the feature in a few lines, in the product's language.
-   - **The specification:** links to the brief, the requirements, the design, and the evidence.
+   - **The specification:** links to what the feature was specified and carried out from: its brief and requirements or its question, and its design, research reports and evidence, as it has them.
    - **The decisions:** the decisions the human made during the feature, and the ADRs.
    - **What accepting it takes on:** the assumptions still standing, the open risks, the qualities left unverified, and the known failures.
    - **The documentation updated.**
    - **The roadmap:** the item it delivers, the follow-ups added as candidates, and any later item flagged as changed by this feature.
-   - **How to try it.**
+   - **How to try it,** when there is something to try.
 2. Open the decision entry for the acceptance, with a link to the handover.
 3. Take a checkpoint: the state record shows the feature in Release, waiting for the human, with the handover and the decision entry.
 
@@ -226,7 +226,7 @@ Act on what happens to the handover, without accepting it.
 - **A check on the handover fails:** read its output. A failure in the feature becomes a fix task, as in Verify: take a checkpoint that moves the feature back to Design, with the failure in `blocked-by`.
 - **The human comments:** record each comment in the decisions record, in their words, and route it:
   - a fix within the approved approach becomes a fix task, through Design, Build and Verify;
-  - a change to the requirements goes back to Define, with the human's approval;
+  - a change to what the human approved goes back to the phase that approved it (Define for the brief or the requirements, Frame for the question), with the human's approval;
   - a request to leave something for later becomes a candidate in the roadmap's inbox, in the feature workspace, with the human's words and this feature as its origin;
   - a question is answered, on the handover and in the decisions record.
 - **The fix tasks are done:** bring the feature up to date (Phase 2), update the handover and its description, and wait for the human again.

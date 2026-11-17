@@ -169,7 +169,7 @@ Examples include:
 - Stakeholder input or business documentation.
 - Existing behavior observed in the repository.
 - User research, incidents, or operational evidence.
-- Related product documentation, specifications, or research notes.
+- Related product documentation, specifications, or research reports.
 - Relevant policies or external dependencies.
 
 ### REF-01: [Source or reference]

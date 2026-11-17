@@ -5,7 +5,7 @@ name: sdd-review
 # Always in context: Claude uses it to decide when to load this skill, so it says what the skill
 # does, how it must be run to stay independent, and when to use it. Kept on one line with no ": "
 # so every YAML parser reads it.
-description: "Runs one independent review round in SDD (spec-driven development). It judges a piece of work (a design, the fairness of a one-way-door write-up, a task's change, or a whole feature) against the sources it was built from, never against its author's explanation, writes the findings and the verdict to a review file from the sdd-methodology template, and returns the verdict. It must run separately from whoever produced the work, normally in a subagent that receives only the files. Use it whenever an SDD phase needs a design review, a fairness review, a task review or a feature review, when the user invokes /sdd-review, or to record findings about an artifact outside a review."
+description: "Runs one independent review round in SDD (spec-driven development). It judges a piece of work (a design, the fairness of a decision's write-up, a task's change, or a whole feature) against the sources it was built from, never against its author's explanation, writes the findings and the verdict to a review file from the sdd-methodology template, and returns the verdict. It must run separately from whoever produced the work, normally in a subagent that receives only the files. Use it whenever an SDD phase needs a design review, a fairness review, a task review or a feature review, when the user invokes /sdd-review, or to record findings about an artifact outside a review."
 
 # Shown after the command name while the user types it. Whatever they pass fills the placeholder
 # in the "User input" subsection of section 1.
@@ -157,7 +157,7 @@ Then report, briefly:
 
 ### 6.1 Design review
 
-**Target:** the design, with its task list. **Sources:** the brief, the requirements, the research notes, the decisions record, the foundational files, the ADRs that apply.
+**Target:** the design, with its task list. **Sources:** the brief, the requirements, the research reports, the decisions record, the foundational files, the ADRs that apply.
 
 - **Coverage:** every requirement and non-functional requirement is covered by a component or interface; every acceptance criterion is delivered by a task.
 - **Fidelity:** the design meets the requirements as written, without changing them, adding scope, or quietly dropping part of them.
@@ -172,7 +172,7 @@ Then report, briefly:
 
 ### 6.2 Fairness review
 
-**Target:** the write-up of a one-way door, in the decisions record. **Sources:** the research note, the requirements, the constraints, and the decision drivers.
+**Target:** the write-up of a decision, in the decisions record. **Sources:** the research report, the approved question for a decision item or the requirements for a one-way door, the constraints, and the decision drivers.
 
 - Every viable option is present; no obvious option is missing.
 - Every option is described with the same depth and judged on the same criteria.

@@ -6,7 +6,7 @@ name: sdd-onboarding
 # produces and when to use it. It names no file on purpose: the set of foundational files is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Onboards a project into SDD (spec-driven development). Through repository analysis and an interactive interview with the human, it establishes the project's foundational files, the project-wide context every later SDD activity builds on, from the templates in the sdd-methodology skill, validates them as a set, and reports whether the project is READY, READY WITH CAVEATS or NOT READY for SDD. Works for greenfield, brownfield and partially established projects, and for reviewing or updating foundational files that already exist. Use when the user invokes /sdd-onboarding, or asks to set up, adopt or onboard SDD in a project, or to create, review or update its foundational SDD files. Not for feature work."
+description: "Onboards a project into SDD (spec-driven development). Through repository analysis and an interactive interview with the human, it establishes the project's foundational files, the project-wide context every later SDD activity builds on, from the templates in the sdd-methodology skill, validates them as a set, and reports whether the project is READY, READY WITH CAVEATS or NOT READY for SDD. Works for greenfield, brownfield and partially established projects, and for reviewing or updating foundational files that already exist. Use when the user asks to set up, adopt or onboard SDD in a project, or to create, review or update its foundational SDD files. Not for feature work."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -492,7 +492,7 @@ Identify every document the project must keep current beyond the foundational fi
 
 Once the planned capabilities (Phase 3) and the stack decisions still open (Phase 4) are known, build the first roadmap with the user: the small, independently deliverable increments the product will grow by, in the order they decide. The roadmap is required, like every foundational file; its order is the user's choice.
 
-Build it as the `sdd-roadmap` skill describes for a first roadmap (its sections 4.1 and 5): the planned capabilities, given stable IDs, sliced into items, the first ones refined until they are ready, and an order recommended for the user to decide. In a greenfield project, the first item is usually a walking skeleton. In a brownfield project, the items come from the gaps between current and planned capabilities, from debt with an observable outcome, and from any backlog the user points to.
+Build it as the `sdd-roadmap` skill describes for a first roadmap (its sections 4.1 and 5): the planned capabilities, given stable IDs, sliced into items, each with the kind the user decides, the first ones refined until they are ready, and an order recommended for the user to decide. In a greenfield project, the first item is usually a walking skeleton. In a brownfield project, the items come from the gaps between current and planned capabilities, from debt with an observable outcome, and from any backlog the user points to.
 
 Do not detail the whole roadmap. Refine only the first few items; leave the rest coarse.
 
@@ -505,7 +505,7 @@ Completion criteria:
 - Significant gaps between current practice and intended standards are understood.
 - The skills that support the stack, the architecture, and the practices have been identified, and the user has decided on each candidate.
 - The documents the project must keep current are identified, with why and when each one is updated.
-- The first roadmap is built: every planned capability has an item or is explicitly deferred, the first item is ready, and the user has decided the order.
+- The first roadmap is built: every planned capability has an item or is explicitly deferred, the first item is ready, and the user has decided the kinds and the order.
 
 ### Phase 6 — Consolidation and Decision Review
 
@@ -858,7 +858,7 @@ Present a concise final report containing:
 5. Significant technical debt or transition concerns, where applicable.
 6. Any limitations of the analysis or validation.
 7. The SDD readiness classification and its justification.
-8. The recommended next step: usually Define for the first ready roadmap item, named with its outcome.
+8. The recommended next step: the first phase of the first ready roadmap item's path, named with its outcome.
 
 Distinguish checks that actually passed from checks that were not performed or could not be performed.
 

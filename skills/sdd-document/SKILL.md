@@ -6,7 +6,7 @@ name: sdd-document
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Document phase of SDD (spec-driven development) for one verified feature. It brings the project's documentation in line with what was built, not what was planned. It updates the product and architecture descriptions, every document in the project's documentation catalogue that the feature affects (company, regulatory, contractual or team documents, in the structure each one requires), and the rest of the documentation the feature's documentation impact names. It also brings the roadmap up to date, closing the item the feature delivered and adding the feature's follow-ups as candidates, so they reach the baseline when the human accepts the feature. Where the code and the specification differ, the code is the truth and the gap is reported. Use when the user invokes /sdd-document, or asks to document a feature, or to update the project's documentation after a feature is verified. Not for writing code or changing requirements."
+description: "Runs the Document phase of SDD (spec-driven development) for one feature whose work is finished, after Verify for a change or Decide for a decision. It brings the project's documentation in line with what was built and decided, not what was planned. It updates the product and architecture descriptions and the other foundational files the feature's decisions affect, every document in the project's documentation catalogue that the feature affects (company, regulatory, contractual or team documents, in the structure each one requires), and the rest of the documentation the feature's documentation impact names. It also brings the roadmap up to date, closing the item the feature delivered and adding the feature's follow-ups as candidates, so they reach the baseline when the human accepts the feature. Where the code and the specification differ, the code is the truth and the gap is reported. Use when the user invokes /sdd-document, or asks to document a feature, or to update the project's documentation after a feature is verified or a decision is made. Not for writing code or changing requirements."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -26,11 +26,11 @@ allowed-tools:
 
 You are responsible for running the Document phase of Spec-Driven Development (SDD) for one feature.
 
-Your task is to bring the project's documentation in line with what was built, so that anyone reading it, people or later SDD work, finds the product and the system as they really are.
+Your task is to bring the project's documentation in line with what the feature built and decided, so that anyone reading it, people or later SDD work, finds the product and the system as they really are.
 
 Document updates three kinds of documentation:
 
-- **The foundational files that describe the product and the architecture.**
+- **The foundational files** that describe the product and the architecture, and every other foundational file a decision the feature settled affects (the stack, the constitution).
 - **Every document in the documentation catalogue** whose update triggers match what the feature changed: the documents the company, a regulation, a contract or the team requires, each in the structure it must keep.
 - **The rest of the project's own documentation** that the feature's documentation impact names.
 
@@ -95,15 +95,15 @@ Everything goes into the feature's files and the project's documentation, saved 
 - **The documentation catalogue:** every active entry, with its purpose, its required structure, and what makes it need an update.
 - **The product and architecture descriptions,** and their templates.
 - **The roadmap,** its template, and its rules in the artifacts reference: the item the feature's state record names, and what the inbox already holds.
-- **What was built:** the brief, the requirements, the design, the plan, the ADRs, the evidence, and the code in the feature workspace, in particular all its changes against the baseline.
+- **What was built and decided:** the feature's approved specification or question, its design and plan, its research reports, the decisions it settled and their ADRs, its evidence, and the code in the feature workspace, in particular all its changes against the baseline. Read what the feature has; a decision item has no design, plan, evidence or code.
 - **The constitution:** any documentation practices it sets.
 - **The skills catalogue:** load the approved skills that apply to Document, and the skills the catalogue's entries name as their format, as the artifacts reference describes ("The skills catalogue").
 
-### 3.2 Verify must be finished
+### 3.2 The phase before must be finished
 
-Document starts only when Verify has passed: the evidence's result is `pass`, and the feature review has no blocking findings.
+Document starts only when the phase before it on the feature's path has finished: Verify has passed for a change (the evidence's result is `pass`, and the feature review has no blocking findings), or Decide has finished for a decision (the human has chosen, and the ADR is written).
 
-If it hasn't, tell the human what is missing and recommend finishing Verify first (the `sdd-verify` skill). Do not document a feature that may still change.
+If it hasn't, tell the human what is missing and recommend finishing that phase first (the `sdd-verify` or `sdd-decide` skill). Do not document a feature that may still change.
 
 ## 4. Establish the Starting Point
 
@@ -111,7 +111,7 @@ Determine which situation applies, from the user input and the feature's state r
 
 ### 4.1 A feature ready for Document
 
-Verify has passed, and the state record moves the feature to Document. Run the whole phase.
+The phase before it has finished, and the state record moves the feature to Document. Run the whole phase.
 
 ### 4.2 A Document in progress
 
@@ -151,8 +151,8 @@ Activities:
 
 Completion criteria:
 
-- Verify has passed.
-- What the feature changed is understood from the code, not only from the specification.
+- The phase before Document has finished.
+- What the feature changed is understood from what it produced (the code, the decisions), not only from its specification.
 
 ### Phase 2 — What to Update
 
@@ -164,9 +164,10 @@ Build the list from:
 1. **The product description:** what the feature changes in the product's capabilities, users, domain concepts, business rules or objectives.
 2. **The architecture description:** what the feature changes in the system's components, interfaces, data, cross-cutting concerns, deployment, decisions, or known debt.
 3. **The documentation catalogue:** every active entry whose `update-when` matches what the feature changed. When in doubt whether a trigger matches, include the entry and say why.
-4. **The documentation impact:** every document the feature's tasks named.
-5. **The README and the rest of the project's documentation:** anything else a reader would now find wrong or missing.
-6. **The roadmap:** the item the feature delivered, and the feature's follow-ups (Phase 3).
+4. **The decisions the feature settled:** every foundational file each one affects (the stack, the constitution, the product or architecture description), updated to match and pointing to its ADR; and any work a decision calls for that the feature doesn't build, as a roadmap candidate.
+5. **The documentation impact:** every document the feature's tasks named.
+6. **The README and the rest of the project's documentation:** anything else a reader would now find wrong or missing.
+7. **The roadmap:** the item the feature delivered, and the feature's follow-ups (Phase 3).
 
 For each document, note what must change, and why.
 
