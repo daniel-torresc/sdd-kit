@@ -29,7 +29,7 @@ This skill explains the methodology: its principles, its phases, and the files a
 7. **Review is independent.** Work is judged against its sources, never against its author's explanation of it.
 8. **Changes propagate.** When something changes, everything derived from it is checked again. A change to intent, scope or the approved approach goes back to the human.
 9. **The record outlives the work session.** All state lives in versioned artifacts, not in memory or conversation, so work can pause, resume or change hands at any point.
-10. **Small, verifiable steps.** The product grows one small item at a time, chosen from the roadmap: a change or a decision, each delivered on its own. What is built is split into tasks small enough to build, review and verify one at a time, and the system keeps working after each one.
+10. **Small, verifiable steps.** The product grows one small item at a time, chosen from the roadmap. What is built is split into tasks small enough to build, review and verify one at a time, and the system keeps working after each one.
 
 ## The phases
 
@@ -114,6 +114,7 @@ Three activities are not phases: phases call on them, and they follow the same r
 ├── docs/
 │   ├── adr/ADR-NNNN-<slug>.md     one architecture decision each
 │   └── …                          the project's own documentation
+├── skills-lock.json              the exact version of every installed skill
 ├── README.md
 └── specs/
     └── NNN-<slug>/                one folder per feature (feature ID F<NNN>)

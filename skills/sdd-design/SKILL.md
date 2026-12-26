@@ -321,7 +321,7 @@ Open a decision entry for the approval, then put the design to the human with a 
 
 They may approve it, ask for changes, or rethink the approach.
 
-- **Approved:** record the approval as the answer to its decision entry, with the date, the version approved and the human's words, and set the design's status to approved (artifacts reference, "Approvals"). Set the ADRs written for the design to `accepted`, and the stack entries it proposed to `decided`.
+- **Approved:** record the approval as the answer to its decision entry, with the date and the version approved, and set the design's status to approved (artifacts reference, "Approvals"). Set the ADRs written for the design to `accepted`, and the stack entries it proposed to `decided`.
 - **Changes requested:** revise the design and bump its version. If the change alters the approach, review it again (Phase 5) before putting it to them again.
 - **Rethink:** stop and ask the human how to proceed.
 

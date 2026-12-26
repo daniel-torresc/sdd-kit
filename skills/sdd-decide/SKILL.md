@@ -78,7 +78,7 @@ A choice the human already made, in the stack or an ADR, is not reopened without
 
 ### 2.6 The record outlives the session
 
-Everything goes into the feature's files: the research report, the write-up and its review, the human's words, the ADR, and where the work stands. The `sdd-methodology` skill's artifacts reference ("Running records") defines how they are resumed from, how a checkpoint is taken, how decisions are written, and how approvals are recorded. You MUST follow it.
+Everything goes into the feature's files: the research report, the write-up and its review, the human's choice, the ADR, and where the work stands. The `sdd-methodology` skill's artifacts reference ("Running records") defines how they are resumed from, how a checkpoint is taken, how decisions are written, and how approvals are recorded. You MUST follow it.
 
 ## 3. What Is a Decision
 
@@ -171,7 +171,7 @@ Put the reviewed write-up to the human interactively, with the options to choose
 2. Present each option with its consequences, in terms the human can weigh, including the cost of reversing it.
 3. Give your recommendation, marked as not binding.
 
-Record their answer, verbatim, in the decision entry. If they ask for more research, a different option or a reframed question, that is their decision: record it, and go back to the phase it calls for.
+Record their answer in the decision entry. If they ask for more research, a different option or a reframed question, that is their decision: record it, and go back to the phase it calls for.
 
 If the human can't answer in this session, take a checkpoint with the entry open and listed as waiting, and stop at a clean point.
 
@@ -179,7 +179,8 @@ If the human can't answer in this session, take a checkpoint with the entry open
 
 1. Write the ADR from its template, with `decided-by: human`, linking to the decision entry and the research report.
 2. For a technology, record the choice in the stack, pointing to the ADR. Never change an entry the human fixed without their explicit choice.
-3. Take a checkpoint.
+3. When the choice adopts or replaces a technology or a practice, look for skills that support it, as the artifacts reference describes ("The skills catalogue"), and propose the strongest through a new decision entry. Install and record the ones the human approves. Where none is good enough, say so. Don't hold the decision open for this.
+4. Take a checkpoint.
 
 The other foundational files the decision affects are updated in Document, not here.
 
@@ -205,7 +206,7 @@ This section is for the phase that reaches a hard-to-reverse choice, such as Des
 
 ## 8. Change Management
 
-- A decision writes the research report (through research), its write-up and corrections in the decisions record, the review answers, the ADR, the stack entry for a technology, and the running records. Nothing else.
+- A decision writes the research report (through research), its write-up and corrections in the decisions record, the review answers, the ADR, the stack entry for a technology, the skills the human approves for it (their catalogue entries, the lock and the installed files), and the running records. Nothing else.
 - An accepted ADR is never rewritten: a changed decision is a new ADR that supersedes it.
 - Save a version of the feature's files in its workspace at every checkpoint, following the constitution's version-control practices. Never save to the baseline.
 - Do not claim that something was researched, reviewed, chosen or recorded unless it actually was.
@@ -217,7 +218,7 @@ When the decision is settled, or when you stop, report:
 1. What was decided, and where the feature or the design stands next.
 2. The options compared, and the research report.
 3. The fairness review rounds, and how their findings were resolved.
-4. The human's choice, in their words, and the ADR and stack entry written.
+4. The human's choice, and the ADR and stack entry written.
 5. What the decision leaves for Document: the foundational files it affects, and any work it calls for.
 6. Anything waiting for the human, and anything you couldn't verify.
 

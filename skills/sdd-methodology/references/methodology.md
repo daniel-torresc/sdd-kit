@@ -2,7 +2,7 @@
 
 This document explains how a project is onboarded to SDD, and then how each piece of work travels through it, from the request to the human's acceptance: the phases, what each one aims for, what it starts from, what happens in it, what it produces, and when it is finished.
 
-It describes the methodology, not how it is run. It doesn't say who carries out a phase, how the work is coordinated, or how a person is asked a question. Where each file lives, what it holds and how it is versioned is described in [artifacts.md](artifacts.md); the templates are in this skill's `templates/` folder.
+Where each file lives, what it holds and how it is versioned is described in [artifacts.md](artifacts.md); the templates are in this skill's `templates/` folder.
 
 ## 1. Core concepts
 
@@ -32,7 +32,7 @@ When information is missing and the decision isn't the human's, the work doesn't
 
 Everything of substance lives in files: the artifacts, the reviews, the questions and decisions, and where the feature stands. Nothing depends on a conversation being remembered, so the work can stop at any point and resume from the files.
 
-Each feature keeps two running records next to its artifacts: its **state** (the phase, the step, what is waiting, what comes next, the tasks) and its **decisions** (every question, answer and decision about the feature, append-only). They are updated at every checkpoint, and saved as a version in the feature's workspace. How they are kept is described in [artifacts.md](artifacts.md) (section 7).
+Each feature keeps two running records next to its artifacts: its **state** and its **decisions**. They are updated at every checkpoint, and saved as a version in the feature's workspace. How they are kept is described in [artifacts.md](artifacts.md) (section 7).
 
 ### Traceability
 
@@ -49,10 +49,6 @@ So at any point you can ask: is every requirement designed for, is every accepta
 ### Versions and staleness
 
 The brief, the requirements, the design and the plan each carry a version and list the versions of the artifacts they were built from. When an artifact changes after it was reviewed or approved, its version goes up, and every artifact built on the older version becomes **stale**: it must be checked again, and either confirmed or revised in turn.
-
-### Independent review
-
-Every review judges the work against the sources it was built from (the requirements, the design, the decisions already made, the constitution), never against its author's explanation of it, and never edits what it reviews. Review and research are shared activities that any phase can call on; section 13 describes how they work.
 
 ## 2. Onboard: before the first feature
 
@@ -112,10 +108,10 @@ Every item has a **kind**, which decides the path its feature takes through the 
 
 | Kind | What it delivers | For example |
 |---|---|---|
-| **Change** | something built: behaviour that users or callers observe, or a change to how the product is built, run or worked on that its developers or operators observe | a learner signs in; the checks run locally; settings are validated in one place |
-| **Decision** | a settled question, recorded in the project's files, with no code | how subscriptions are sold; which conventions the code follows |
+| **Change** | something built: behaviour that users or callers observe, or a change to how the product is built, run or worked on that its developers or operators observe | a learner signs in; a user opens an account |
+| **Decision** | a settled question, recorded in the project's files, with no code | which database the product uses; which language the backend is written in |
 
-The kind is the human's decision, made when the item is placed or refined, with a recommendation. If the item produces no code and ends in a choice, it is a decision. A decision whose answer needs building is followed by a new change item that builds it; the decision itself builds nothing. Only the human changes an item's kind; a feature whose kind changes is closed, and the item starts again on its new path.
+The kind is the human's decision, made when the item is placed or refined, with a recommendation. Only the human changes an item's kind.
 
 ### From coarse to ready
 
@@ -128,14 +124,9 @@ An item is **ready**, and can become the next feature, when:
 - Every item it depends on is delivered.
 - None of the size signals below applies.
 
-And, for its kind:
-
-- **Change:** the outcome is observed by one group (a user group, the callers of an interface, the developers or the operators), along one main flow, and can be shown working on its own. It is a slice through what that group observes, not a layer of the system. The product still works, and could be released, if work stops after it. It needs at most one one-way door.
-- **Decision:** it is one question, with the decision it settles and what "answered" means. Settling it needs no code beyond throwaway experiments.
-
 ### Size signals
 
-The method sets no fixed limits: how large a feature can be depends on the project, its team and its risk. A project that wants limits sets them as a practice in its constitution. Whatever the limits, an item is too large to be one feature when:
+The method sets no fixed limits: how large a feature can be depends on the project, its team and its risk. A project that wants limits sets them as a practice in its constitution. Whatever the limits, an item is not ready to be one feature when:
 
 - Its outcome needs an "and": it delivers two things that would be valued separately.
 - Parts of it could be delivered and used without the others.
@@ -214,7 +205,7 @@ Onboarding runs once per project (section 2), before its first feature. After it
 
 ### Paths by kind
 
-The kind of the roadmap item (section 3) decides which phases its feature goes through. This table is the only place that says so.
+The kind of the roadmap item decides which phases its feature goes through. This table is the only place that says so.
 
 | Phase | Change | Decision |
 |---|---|---|
@@ -231,7 +222,7 @@ A kind that needs something no phase does gets a phase of its own, never a varia
 
 ### Starting a feature
 
-A feature starts from a ready roadmap item of either kind, usually the first in the order: the human picks it, or brings a request that is checked against the roadmap first (section 5). It gets the next free number and a short name, its own workspace from the latest baseline, and its own folder holding its state and decisions records, which name the item and its kind. Then it enters the first phase of its path: Define for a change, Frame for a decision.
+A feature starts from a ready roadmap item, usually the first in the order: the human picks it, or brings a request that is checked against the roadmap first (section 5). It gets the next free number and a short name, its own workspace from the latest baseline, and its own folder holding its state and decisions records, which name the item and its kind. Then it enters the first phase of its path.
 
 ## 5. Define: what to build and why
 
@@ -287,8 +278,6 @@ The design covers the components and interfaces, the data, the technology choice
 
 A requirement that can't be met, or that contradicts another, is not worked around: it is a problem in the requirements (section 14).
 
-A feature that turns out too large to build as one, by the size signals of section 3, is not designed as one: the split is put to the human, the requirements are narrowed in Define, and what is taken out goes to the roadmap as candidates.
-
 ### One-way doors
 
 Some choices are hard to reverse: the stack, the main datastore, hosting, identity, anything whose reversal would mean a rewrite, or that costs money. These are the human's to make. When the design reaches one, it is settled as a decision (section 13): researched, written up, reviewed for fairness, chosen by the human and recorded in an ADR, and in the stack for a technology. The design continues on that basis.
@@ -325,7 +314,7 @@ The plan has no review and no human approval of its own: it is the approved desi
 
 Each task goes through three steps:
 
-1. **Implement.** In its own workspace, created from the feature workspace, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. A criterion that no test can reasonably check, such as following written instructions on a fresh setup, is left to a recorded inspection in Verify, and the task says so. The task is done when its tests and the project's checks pass. It stays within the task: work the task doesn't ask for is reported, not done. Documentation the change affects is noted for Document.
+1. **Implement.** In its own workspace, created from the feature workspace, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. A criterion that no test can reasonably check, such as following written instructions on a fresh setup, is left to a recorded inspection in Verify, and the task says so. The task is done when its tests and the project's checks pass. Documentation the change affects is noted for Document.
 2. **Review.** The change is reviewed independently (section 13) against the task, its acceptance criteria, the design and the constitution. Blocking findings are fixed and the change is reviewed again, until it is approved. If the plan turns out to be what's wrong, the task goes back to the plan.
 3. **Integrate.** The approved task is integrated into the feature workspace, and the full test suite runs. If anything fails, the integration is undone and the task goes back to be fixed.
 
@@ -344,7 +333,7 @@ If the design or the plan turns out not to work in practice, the build doesn't i
 1. **Full check.** Every check the project has runs against the feature workspace. The results are recorded as evidence, together with the traceability matrix showing which test proves each acceptance criterion. A criterion that no test can reasonably check is shown by a recorded inspection: what was done, and what was observed.
 2. **Feature review.** The whole feature, all its changes against the baseline, is reviewed independently (section 13) against the requirements, the design and the evidence.
 
-If the full check fails or the review finds blocking problems, each becomes a **fix task**, added to the task list and the plan. Fix tasks go through Build like any other task, and then Verify runs again from the start. A problem that lies in the requirements, not the code, is a problem in the requirements (section 14).
+If the full check fails or the review finds blocking problems, each becomes a **fix task**, added to the task list and the plan. Fix tasks go through Build like any other task, and then Verify runs again. A problem that lies in the requirements, not the code, is a problem in the requirements (section 14).
 
 A quality that cannot be verified in the environment available is recorded as unverified, with the reason, and put to the human: they accept verifying it later, as a recorded risk, or provide what is needed. It never passes silently.
 
@@ -400,11 +389,11 @@ Deploying is the project's own process, after the acceptance; it is not part of 
 
 ### Choosing the item
 
-As in Define (section 5): the feature delivers exactly one ready roadmap item, and a request is matched to an item or checked against the readiness criteria first. A request that holds more than one question is split first.
+As in Define, the feature delivers exactly one ready roadmap item, and a request is matched to an item or checked against the readiness criteria first. A request that holds more than one question is split first.
 
 ### Discover
 
-The same question loop as Define (section 5), aimed at what the question needs: why it must be settled now, what it blocks, what the answer must establish, what every option will be judged on, and what limits the choice.
+The same question loop as Define, aimed at what the question needs: why it must be settled now, what it blocks, what the answer must establish, what every option will be judged on, and what limits the choice.
 
 ### The question
 
@@ -429,7 +418,7 @@ It says nothing about which option is better. The human approves it the same way
 
 **Starts from** the approved question, the foundational files and the ADRs.
 
-The question is settled as a decision (section 13), with the approved question as its starting point: its criteria are the ones the research and the write-up use, and the fairness review judges the write-up against it.
+The question is settled as a decision, with the approved question as its starting point: its criteria are the ones the research and the write-up use, and the fairness review judges the write-up against it.
 
 If the research shows the question can't be settled as asked (it rests on a wrong premise, or depends on another open question), it goes back to Frame, and the human approves the change.
 
@@ -439,7 +428,7 @@ If the research shows the question can't be settled as asked (it rests on a wron
 
 ## 13. Shared activities: review, research and decisions
 
-Review, research and decisions are not phases of their own. Phases call on them, and they follow the same rules wherever they happen. Review and research are carried out independently of the work they serve: separately from whoever produced it, and from the files alone.
+Review, research and decisions are not phases of their own. Phases call on them, and they follow the same rules wherever they happen.
 
 ### Review
 
@@ -503,7 +492,7 @@ Review, research and decisions are not phases of their own. Phases call on them,
 1. **Research** compares every viable option with the same depth and on the same criteria: the requirements and qualities in Design, the approved question's criteria in Decide.
 2. **The write-up**, as an entry in the decisions record: what is being decided, what it blocks, every option with its pros, cons, fit and cost of reversal, and a recommendation marked as not binding.
 3. **A fairness review** of the write-up: every viable option present, all judged evenly, the cost of reversal stated honestly, and the recommendation following from the evidence.
-4. **The human chooses,** and their words are recorded as the answer.
+4. **The human chooses,** and their choice is recorded as the answer.
 5. **The record:** the choice gets an ADR, and a technology choice is recorded in the stack.
 
 **Produces** a research report, the reviewed write-up, the human's choice, and an ADR.
@@ -514,7 +503,7 @@ Review, research and decisions are not phases of their own. Phases call on them,
 
 ### A problem in an artifact
 
-A defect found in an artifact, in a review or during other work, is recorded as a finding in a review file (section 13), and the work goes on if it can. The artifact is then corrected, or the finding is rejected with a reason, one answer per finding. If the disagreement survives, the human decides.
+A defect found in an artifact, in a review or during other work, is recorded as a finding in a review file, and the work goes on if it can. The artifact is then corrected, or the finding is rejected with a reason, one answer per finding. If the disagreement survives, the human decides.
 
 ### A change to an approved artifact
 
@@ -529,7 +518,7 @@ Any question needing outside knowledge (the market, regulation, the domain, how 
 
 ### A question only the human can answer
 
-Any decision that belongs to the human (section 1) is put to them with a recommended answer, and their answer is recorded in the decisions record. Work that doesn't depend on the answer can go on in the meantime.
+Any decision that belongs to the human is put to them with a recommended answer, and their answer is recorded in the decisions record. Work that doesn't depend on the answer can go on in the meantime.
 
 ## 15. Reference
 

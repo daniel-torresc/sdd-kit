@@ -224,10 +224,10 @@ Objective:
 Act on what happens to the handover, without accepting it.
 
 - **A check on the handover fails:** read its output. A failure in the feature becomes a fix task, as in Verify: take a checkpoint that moves the feature back to Design, with the failure in `blocked-by`.
-- **The human comments:** record each comment in the decisions record, in their words, and route it:
+- **The human comments:** record each comment in the decisions record, and route it:
   - a fix within the approved approach becomes a fix task, through Design, Build and Verify;
   - a change to what the human approved goes back to the phase that approved it (Define for the brief or the requirements, Frame for the question), with the human's approval;
-  - a request to leave something for later becomes a candidate in the roadmap's inbox, in the feature workspace, with the human's words and this feature as its origin;
+  - a request to leave something for later becomes a candidate in the roadmap's inbox, in the feature workspace, with this feature as its origin;
   - a question is answered, on the handover and in the decisions record.
 - **The fix tasks are done:** bring the feature up to date (Phase 2), update the handover and its description, and wait for the human again.
 

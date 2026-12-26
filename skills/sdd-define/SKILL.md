@@ -246,7 +246,7 @@ Activities:
    - The human names an item, or asks for the next feature: take that item, or the first item in the roadmap's sequence that isn't delivered or in progress. In progress means an open feature's state record names it.
    - The human brings a request: match it to an item. If none matches, the request is a new item.
 2. **Check its kind.** If it is a decision, it doesn't belong in Define: say so, and recommend the Frame phase (the `sdd-frame` skill). If its kind isn't decided, recommend one and let the human decide; only the human decides an item's kind.
-3. **Check it** against the readiness criteria for a change and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
+3. **Check it** against the readiness criteria for a change (the roadmap's template) and the size signals of the methodology reference, and any sizing practice the constitution sets. For a new item, check also that it fits the product's scope, and say where it would sit in the roadmap's order.
 4. **If it is too large or not ready,** don't open the feature yet. Propose a split along one of the ways the methodology reference describes, recommend the piece to build first and why, and let the human choose. A request that isn't ready for another reason (its outcome is unclear, or what it depends on isn't delivered) is put to the human the same way.
 5. **If the roadmap is missing or has no ready item,** say so, and recommend refining it first (the `sdd-roadmap` skill). Continue only if the human chooses to, with the request checked as above.
 
@@ -348,7 +348,7 @@ Before putting it to the human, check it:
 
 Open a decision entry for the approval in the decisions record, then put the brief to the human, with a short summary of what it says, the assumptions they should check, and the open questions it carries. They may approve it, ask for changes, or rethink the request.
 
-- **Approved:** record the approval as the answer to its decision entry, with the date, the version approved and the human's words, and set the brief's status to approved (artifacts reference, "Approvals").
+- **Approved:** record the approval as the answer to its decision entry, with the date and the version approved, and set the brief's status to approved (artifacts reference, "Approvals").
 - **Changes requested:** revise it, bump its version as the contract requires, and put it to them again.
 - **Rethink:** stop and ask the human how to proceed.
 

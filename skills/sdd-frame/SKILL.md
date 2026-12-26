@@ -160,7 +160,7 @@ Completion criteria: the templates are understood, the starting point is establi
 Only for a new decision.
 
 1. **Find the item.** The human names one or asks for the next item: take it, or the first item in the sequence that isn't delivered or in progress. The human brings a request: match it to an item; if none matches, the request is a new item.
-2. **Check it** against the readiness criteria for a decision and the size signals of the methodology reference: one question, with the decision it settles and what "answered" means, needing no code beyond throwaway experiments.
+2. **Check it** against the readiness criteria for a decision (the roadmap's template) and the size signals of the methodology reference: one question, with the decision it settles and what "answered" means, needing no code beyond throwaway experiments.
 3. **If it holds more than one question, or isn't ready,** don't open the feature yet. Propose a split, one question per item, recommend which comes first and why, and let the human choose.
 4. **If its kind isn't decided,** recommend one and let the human decide.
 
@@ -204,7 +204,7 @@ Write the question from its template, using the item and the answers. Before put
 
 Open a decision entry for the approval, then put the question to the human, with a short summary, the assumptions they should check, and anything still open. They may approve it, ask for changes, or rethink the request.
 
-- **Approved:** record the approval as the answer to its decision entry, with the date, the version and the human's words, and set the question's status to approved.
+- **Approved:** record the approval as the answer to its decision entry, with the date and the version approved, and set the question's status to approved.
 - **Changes requested:** revise it, bump its version, and put it to them again.
 - **Rethink:** stop and ask the human how to proceed.
 

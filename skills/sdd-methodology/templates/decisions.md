@@ -26,7 +26,7 @@ Create the entry when the decision is put to the human, with its status `Open`. 
 - **Options:** [For a choice: each option with its pros, cons, fit, and cost of reversing it. For an approval: approve, approve with changes, or rethink]
 - **Recommendation (not binding):** [The recommended option and why]
 - **Status:** [Open | Decided]
-- **Answer:** [The human's words, verbatim]
+- **Answer:** [The human's answer]
 - **Decided on:** [YYYY-MM-DD]
 
 Repeat for each decision.
@@ -35,11 +35,11 @@ Repeat for each decision.
 
 ## 2. Discover Questions
 
-Record the Define phase's questions, in the rounds in which they were asked, with the human's answers verbatim.
+Record the Define phase's questions, in the rounds in which they were asked, with the human's answers.
 
 Each round only follows up on what earlier answers opened or left unclear. A question that was answered is never asked again.
 
-When the human accepts the recommended answers, record their words as the answer of each question they cover.
+When the human accepts the recommended answers, record them as the answer of each question they cover.
 
 ### Round 1
 
@@ -47,7 +47,7 @@ When the human accepts the recommended answers, record their words as the answer
 
 - **Why it matters:** [What the answer changes in the brief or the requirements]
 - **Recommended:** [The recommended answer and why]
-- **Answer:** [The human's words, verbatim]
+- **Answer:** [The human's answer]
 - **Answered on:** [YYYY-MM-DD]
 
 Repeat for each question, and for each round.
@@ -83,7 +83,7 @@ This document is append-only.
 - Add entries at the end of their section. Never rewrite or delete an earlier entry.
 - The only change allowed to an existing entry is filling in its answer fields once, when the human answers.
 - To correct an entry, add a new one that names the entry it corrects and why.
-- Record the human's answers verbatim. A summary or an interpretation is never recorded as their answer.
+- Record what the human answered.
 - Date every entry, and name the IDs and versions it concerns.
 
 ### Source of Truth

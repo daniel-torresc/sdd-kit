@@ -137,13 +137,13 @@ A few examples show how the layers fit together:
 
 ### How skills are connected to the methodology
 
-Skills are not bundled with SDD Kit and are not discovered automatically. The connection is a file in your project, the **skills catalogue** (`.sdd/skills.yaml`):
+Skills are not bundled with SDD Kit. The connection is a file in your project, the **skills catalogue** (`.sdd/skills.yaml`):
 
-1. **At onboarding,** the agent works out which technologies, patterns, principles and practices matter to the project. It proposes skills that support them, drawn from the skills your session already lists as available, and it asks which skills you already use or want to install. It never scans your machine for them.
-2. **You decide.** For each candidate you approve, reject or defer it. Approved skills are recorded with what they cover and the phases they apply to. A skill you want but haven't installed is recorded with how to get it. Installing it is up to you.
+1. **At onboarding,** the agent works out which technologies, patterns, principles and practices matter to the project. It searches public registries, vendors' and community repositories and the web for skills that support them, asks which ones you already use or want, reads and evaluates each candidate, and proposes the strongest. It never scans your machine for them.
+2. **You decide.** For each candidate you approve, reject or defer it. Approved skills are recorded with what they cover and the phases they apply to. They are installed in the project and pinned in `skills-lock.json`, saved with it, so that everyone who downloads the project restores the same skills and versions with `npx skills install --frozen-lockfile -a claude-code`. Nothing is installed without your approval.
 3. **In every phase,** the agent loads the approved entries whose `use-when` includes the current phase and whose `covers` touches the work. In Build, each task in the plan also names the skills to load for it.
 4. **The project's files win.** If a skill's advice conflicts with your constitution, architecture or requirements, your file applies, and the conflict is recorded.
-5. **A missing skill doesn't block.** If a listed skill isn't available in the session, the agent reports it and carries on without it.
+5. **A missing skill doesn't block.** If a listed skill isn't available, the agent restores it from the lock; if that fails, it reports it and carries on without it.
 6. **New skills need your approval.** Any phase may propose a skill through a decision entry. It is added only once you agree.
 
 Any skill your agent can load can be listed, including ones from other repositories or private ones. SDD Kit can't guarantee how good, or how compatible, a third-party skill is.
@@ -380,6 +380,7 @@ All artifacts live in your project, not in SDD Kit. Each starts from a template 
 │   └── roadmap.md                 the coming increments, in your order, and those delivered
 ├── docs/
 │   └── adr/ADR-NNNN-<slug>.md     one architecture decision each
+├── skills-lock.json              the exact version of every installed skill
 └── specs/
     └── NNN-<slug>/                one folder per feature (feature ID F<NNN>)
         ├── state.yaml             where the feature stands
@@ -579,7 +580,7 @@ What to expect:
 - **Greenfield:** questions about purpose, users, scope and constraints first, and technology only after that. Open technology choices come with a few realistic options, their trade-offs and a recommendation.
 - **Brownfield:** an inventory of the repository first, then a baseline summary of what is present, what is uncertain, what is missing and what may need improvement. The agent asks only what the repository can't answer, and keeps current state, intended state and debt apart.
 - Questions about principles and practices, including how your version control provides workspaces, saved versions, integration and the handover.
-- **Skills:** for each significant technology, pattern or practice, the agent proposes skills from the ones your session lists, and asks which ones you already use or want. You approve, reject or defer each one.
+- **Skills:** for each significant technology, pattern or practice, the agent searches the wider ecosystem, evaluates what it finds, proposes the strongest candidates, and asks which ones you already use or want. You approve, reject or defer each one.
 - **Documents:** the agent asks which documents the company, a regulation, a contract or the team requires you to keep current, and whether each one must follow a template.
 - **Roadmap:** the planned capabilities sliced into small increments, the first ones refined until they are ready, and an order for you to decide.
 - A consolidated summary for you to correct, then the seven files in `.sdd/`, then a validation report with a READY / READY WITH CAVEATS / NOT READY verdict.
@@ -627,7 +628,7 @@ skills:
     covers: [llm-framework]              # the stack.yaml concern it supports
     use-when: [design, build, verify]
     why: "Current LangChain agent and tool APIs; the team's model calls go through it"
-    source: "community plugin: claude plugin install langchain-skills@<its marketplace>"
+    source: "community plugin: claude plugin install langchain-skills@<its marketplace>, version <x.y.z>"
     status: approved
 
   - skill: acme-platform:api-standards    # a private, company-maintained skill
@@ -703,7 +704,7 @@ tools:
 
 ### `skills.yaml`
 
-Each entry has `skill` (the exact name your session lists), `covers` (stack concerns, constitution IDs, architecture sections or named patterns), `use-when` (`onboard`, `define`, `design`, `build`, `verify`, `document`, `release`), `why`, `source` (where the skill comes from and how to install it, for example `claude plugin install <plugin>@sdd-marketplace`), and `status` (`approved`, `proposed` or `retired`; a `proposed` entry points to its `decision`). Not every practice needs a skill. A practice can live in the constitution on its own, and a skill only adds guidance on how to apply it.
+Each entry has `skill` (the exact name your session lists), `covers` (stack concerns, constitution IDs, architecture sections or named patterns), `use-when` (`onboard`, `define`, `design`, `build`, `verify`, `frame`, `decide`, `document`, `release`), `why`, `source` (its repository, author and licence; for a skill `skills-lock.json` can't hold, such as a plugin's, also how to install it and which version), and `status` (`approved`, `proposed` or `retired`; a `proposed` entry points to its `decision`). Not every practice needs a skill. A practice can live in the constitution on its own, and a skill only adds guidance on how to apply it.
 
 ### `documentation.yaml`
 
@@ -820,7 +821,7 @@ Each of these would reuse the existing records, IDs, reviews and Verify, and dif
 
 - **Near term:** an orchestrating skill that runs the phases in sequence and stops at human decisions; contribution guidelines and issue templates; more plugins in sdd-marketplace that cover common stacks and practices; worked example projects; evaluations of each skill.
 - **Validation as code:** a script that checks IDs, `upstream` staleness, plan coverage and the traceability matrix; hooks that block saving to the baseline or changes to `fixed` stack entries. These would turn some conventions into enforcement.
-- **Ecosystem:** a tool and MCP catalogue alongside `skills.yaml`; better candidate suggestions at onboarding; support for other agents, with the methodology kept agent-neutral and the agent mechanics isolated.
+- **Ecosystem:** a tool and MCP catalogue alongside `skills.yaml`; support for other agents, with the methodology kept agent-neutral and the agent mechanics isolated.
 - **Integrations:** linking features to issue trackers; deployment hand-off after Release.
 
 ---

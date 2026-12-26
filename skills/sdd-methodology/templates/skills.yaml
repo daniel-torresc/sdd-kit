@@ -3,7 +3,8 @@
 #
 # Where its entries come from:
 #   - Onboarding: the skills that support the stack, the architecture and the constitution,
-#     proposed from the skills the session lists as available, or named by the human.
+#     found by searching the wider ecosystem (registries, vendors, community repositories) or
+#     named by the human, and evaluated before they are proposed.
 #   - Any phase, later: a skill that would help is proposed through the feature's decisions record,
 #     and added once the human approves it.
 #
@@ -12,7 +13,16 @@
 #     `covers` touches the work are loaded, and their guidance applied.
 #   - The project's own files win: when a skill's guidance conflicts with the constitution, the
 #     architecture or the requirements, the project's file applies and the conflict is reported.
-#   - A listed skill that is not available in the session is reported; the work goes on without it.
+#   - A listed skill that is not available is restored from the lock; if that fails, it is reported
+#     and the work goes on without it.
+#
+# How they are installed:
+#   - In the project, pinned in `skills-lock.json` at the project's root and saved with it, so that
+#     everyone gets the same skills and versions. With the `skills` CLI (1.9 or later):
+#       add:      npx skills add <owner/repo> --skill <name> -a claude-code
+#       restore:  npx skills install --frozen-lockfile -a claude-code
+#   - The lock holds the exact version; this file never repeats it. For a skill the lock can't hold
+#     (built into the agent, or delivered by a plugin), `source` says how to get it and which version.
 
 version: [version]
 
@@ -20,9 +30,9 @@ skills:
   - skill: <exact skill name>          # as the session lists it, e.g. plugin-name:skill-name
     covers: [<concern or reference>]   # stack.yaml concerns, constitution IDs (PR-001, EP-002),
                                        # architecture sections, or patterns and practices by name
-    use-when: [<phase>]                # onboard | define | design | build | verify | document | release
+    use-when: [<phase>]                # onboard | define | design | build | verify | frame | decide | document | release
     why: "<what it brings to this project>"
-    source: "<where it comes from: official, community, the project's own, and how to install it>"
+    source: "<official, community or the project's own; its repository, author and licence>"
     status: approved                   # approved | proposed | retired
 
   - skill: <exact skill name>

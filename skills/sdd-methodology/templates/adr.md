@@ -56,7 +56,7 @@ Repeat for each option.
 
 Chosen option: "[Option X]", because [justification].
 
-When the human made the decision, record their reasons in their own words and reference their entry in the decisions record.
+When the human made the decision, record their reasons and reference their entry in the decisions record.
 
 ---
 

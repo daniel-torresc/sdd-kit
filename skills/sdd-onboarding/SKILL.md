@@ -12,13 +12,16 @@ description: "Onboards a project into SDD (spec-driven development). Through rep
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
 argument-hint: "[what the project is, or which foundational files to review]"
 
-# Pre-approves only the reading the brownfield inventory (Phase 2) does often. No version-control
+# Pre-approves only the reading the brownfield inventory (Phase 2) does often, and the web search
+# for skills that support the project (Phase 5). No version-control
 # tool is pre-approved: which one the project uses is its own practice. Writing the foundational
 # files is left to the normal permission prompt on purpose: section 9 keeps file changes controlled.
 allowed-tools:
   - Read
   - Grep
   - Glob
+  - WebSearch
+  - WebFetch
 ---
 
 # SDD Project Onboarding and Foundation Setup
@@ -474,9 +477,10 @@ If the constitution requires a standard that the current system does not satisfy
 Once the technologies (Phase 4) and the principles, patterns, and practices (this phase) are known, identify the skills that carry established guidance for them. The skills catalogue is required, like every foundational file; its entries are the user's choice.
 
 - For each significant technology, architectural pattern, principle, or practice, establish whether a skill supports it.
-- Propose candidates from the skills the session lists as available, and ask the user which skills they already use or want to install. Never scan the machine for skills.
-- For each candidate, explain what it covers, in which phases it helps, and why. The user approves, rejects, or defers it.
-- Record the approved skills in the catalogue, linked to what they cover. Record a wanted skill that isn't installed yet with how to obtain it.
+- Search the wider ecosystem for candidates: public registries (for example with `npx skills find <topic>`), the technologies' vendors, community repositories and the web. Ask the user which skills they already use or want, and evaluate those the same way. Never scan the machine for skills.
+- Evaluate each candidate as the artifacts reference describes ("The skills catalogue"), reading all its files before proposing it. Propose the strongest one or two for each need, not everything found.
+- For each candidate, explain what it covers, in which phases it helps, why it was preferred, where it comes from, and any concern. The user approves, rejects, or defers it.
+- Install the approved skills in the project, pinned in `skills-lock.json`, and check that they can be restored from it. If you can't install one, give the user the command. Record them in the catalogue, linked to what they cover.
 - Where no skill supports an important technology or practice, say so: it is a gap the user may want to fill.
 
 #### Documents the project must keep
@@ -504,6 +508,7 @@ Completion criteria:
 - The constitution's content is consistent with the project context and intended stack.
 - Significant gaps between current practice and intended standards are understood.
 - The skills that support the stack, the architecture, and the practices have been identified, and the user has decided on each candidate.
+- The approved skills are installed in the project and pinned in the lock, or the user knows what is left to install.
 - The documents the project must keep current are identified, with why and when each one is updated.
 - The first roadmap is built: every planned capability has an item or is explicitly deferred, the first item is ready, and the user has decided the kinds and the order.
 
