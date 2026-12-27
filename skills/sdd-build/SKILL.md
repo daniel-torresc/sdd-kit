@@ -44,9 +44,7 @@ Your success is measured by a feature workspace where every task is integrated, 
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

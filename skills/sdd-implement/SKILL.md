@@ -42,9 +42,7 @@ Your success is measured by whether the task's review approves it, its tests pro
 
 The user, or the phase that started this implementation, may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Use it to establish the task and the mode (section 4). It may name the feature, the task, the mode, the review file to fix, or the failure output of an integration.
 

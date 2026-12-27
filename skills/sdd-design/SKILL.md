@@ -48,9 +48,7 @@ Your success is measured by how well the feature can be built from the design an
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

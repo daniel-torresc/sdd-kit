@@ -45,9 +45,7 @@ Your success is measured by how reliably the next feature turns out small, indep
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

@@ -41,9 +41,7 @@ Your success is measured by how little the Decide phase has to reinterpret the q
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

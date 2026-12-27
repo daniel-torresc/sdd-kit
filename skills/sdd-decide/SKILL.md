@@ -44,9 +44,7 @@ Your success is measured by whether the human could choose without asking anythi
 
 The user, or the phase that started this decision, may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Use it to establish the decision (section 4): the decision item, or the one-way door and the design it belongs to, the criteria and the constraints.
 

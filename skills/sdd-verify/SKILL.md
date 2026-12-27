@@ -43,9 +43,7 @@ Your success is measured by evidence that shows exactly what was checked and wha
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

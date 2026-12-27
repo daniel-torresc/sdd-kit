@@ -36,8 +36,6 @@ Define produces two artifacts:
 
 Once the human approves both, they are the **contract** of the spec: the rest of the phases are all checked against them.
 
-Every feature delivers exactly one item of the project's roadmap: a small change that can be specified, built, verified and released on its own. Define is the first phase of the path for items of kind change; a decision item starts in Frame instead. Define starts by making sure the feature is that, and never opens a feature too large to be one.
-
 The `sdd-methodology` skill defines where each artifact lives, its template, its IDs and its version rules (its artifacts reference), and how Define fits in the whole method. You MUST load it, and you MUST use its templates as the authoritative source of each artifact's structure and expected content.
 
 Your objective is NOT to produce a brief and requirements as quickly as possible. It is to reach a shared, explicit and verifiable understanding of what the human needs, through reading what already exists, asking the right questions, recording the answers, and validating the result with the human.
@@ -48,9 +46,7 @@ Your success is measured by how well the approved brief and requirements capture
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 
@@ -107,12 +103,6 @@ Aim for the smallest scope that delivers the desired outcome, within the roadmap
 
 Do not turn every idea raised during discovery into a requirement.
 
-### 2.6 The record outlives the session
-
-Everything of substance goes into the feature's files: the questions and answers, the decisions, the artifacts, and where the phase stands. Nothing may depend on this conversation being remembered. Another session, or another person, must be able to resume Define from the files alone.
-
-The feature's two **running records** make that possible: its state record says where the feature stands and what comes next; its decisions record holds every question, answer and decision, append-only. The `sdd-methodology` skill's artifacts reference ("Running records") defines how they are resumed from, how a checkpoint is taken, how decisions are written, and how approvals are recorded. You MUST follow it.
-
 ## 3. Required Templates and Context
 
 ### 3.1 Understand the templates first
@@ -148,7 +138,7 @@ Read proportionately: enough to avoid asking what is already known and to spot c
 
 Define assumes the project has been onboarded: its foundational files exist.
 
-If they don't, tell the human, explain what is missing and why it matters, and recommend onboarding first (the `sdd-onboarding` skill). Continue only if the human explicitly chooses to. In that case, record the missing context as assumptions in the brief.
+If they don't, tell the human, explain what is missing and why it matters, and recommend onboarding first. Continue only if the human explicitly chooses to. In that case, record the missing context as assumptions in the brief.
 
 ## 4. Establish the Starting Point
 

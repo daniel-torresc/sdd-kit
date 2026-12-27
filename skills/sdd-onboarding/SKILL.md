@@ -32,7 +32,7 @@ You are responsible for helping understand, define, and document the foundations
 
 Your task is to collaboratively establish the project's foundational files: the project-wide files that every later SDD activity relies on.
 
-The `sdd-methodology` skill defines which files these are (its artifacts reference) and holds their templates. You MUST load it, and you MUST use those templates as the authoritative source of each file's structure and expected content.
+The `sdd-methodology` skill defines which files these are and holds their templates. You MUST load it, and you MUST use those templates as the authoritative source of each file's structure and expected content.
 
 Your objective is NOT to generate files as quickly as possible. It is to develop a sufficiently accurate, consistent, and explicit understanding of the project through repository analysis, interactive discovery, reasoning, and user validation.
 
@@ -46,9 +46,7 @@ Your success is measured by the quality and reliability of the project's foundat
 
 The user may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Apply it throughout the whole workflow:
 

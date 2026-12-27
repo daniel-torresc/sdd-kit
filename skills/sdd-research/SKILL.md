@@ -40,9 +40,7 @@ Your objective is NOT to confirm what the asking work expects, nor to collect as
 
 The user, or the phase that asked for the research, may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Use it to establish the question (section 4). It may give the question, the decision it informs, the criteria, the constraints, and the report's ID.
 

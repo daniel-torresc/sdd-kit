@@ -38,9 +38,7 @@ Your objective is NOT to find as many problems as possible, nor to approve quick
 
 The user, or the phase that started this review, may have given input when invoking this skill:
 
-<user_input>
-$ARGUMENTS
-</user_input>
+<user_input>$ARGUMENTS</user_input>
 
 Use it to establish what to review (section 4). It may name the kind of review, the target and its version, the sources, and the round.
 
