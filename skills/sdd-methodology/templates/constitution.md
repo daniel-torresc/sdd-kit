@@ -87,7 +87,7 @@ Establish cross-cutting expectations for software quality and the evidence requi
 - Engineering judgment MAY be required when a principle cannot be assessed mechanically.
 - Material verification gaps MUST be resolved or handled through an explicitly authorized exception, where permitted.
 
-[Add only project-wide quality expectations that are not already expressed by the principles or constraints above.]
+[Add only project-wide quality expectations that are not already expressed by the principles or constraints above. The methodology already defines which checks each moment needs; add a rule here only to ask for more, or to change how many tasks may be integrated between full runs.]
 
 Detailed quality targets, feature-specific acceptance criteria, and verification procedures MUST be defined in their respective SDD artifacts rather than duplicated here.
 

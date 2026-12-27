@@ -343,9 +343,10 @@ For each task in the design's task list:
 - **Its stack, skills and files:** the stack concerns it involves, the skills catalogue entries to load for it, and the files it creates or changes.
 - **Its approach:** what to build and in what order.
 - **How it is checked:** the tests that will show each acceptance criterion holds, and any other check.
+- **What else it could affect:** the existing areas whose tests must run with it, beyond its own.
 - **Its technical requirements and risks.**
 
-Write no code. Group the tasks by the order their dependencies impose.
+Write no code. Group the tasks by the order their dependencies impose. Then place the planned full runs, as the methodology reference describes ("Checks and evidence"): right after the tasks whose failure would be costly or far-reaching, and otherwise after at most four tasks, or the number the constitution sets.
 
 Then check the plan's consistency (section 10.2), and set its status to `checked` when it passes.
 
@@ -484,6 +485,7 @@ Before modifying an existing artifact, read it and preserve its valid content. N
 - Every task names what it delivers, its stack and its files, and implements components or interfaces from the design, or is an enabler.
 - The dependencies have no cycles.
 - Tasks that can run in parallel don't change the same files, or the overlap is intended and stated.
+- Every task says what else it could affect, and the planned full runs are placed as the method and the constitution ask.
 
 Record the result in the plan's consistency section.
 

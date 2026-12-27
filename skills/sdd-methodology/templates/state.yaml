@@ -22,8 +22,12 @@ tasks: {}                                # filled in Design from plan.md, update
                                          # pending | in-progress | in-review | approved | integrated | held
                                          # e.g. { T-01: integrated, T-02: in-review, T-03: held, T-04: pending }
 
-known-failures: []                       # tests or checks already failing when Build started,
+known-failures: []                       # tests or checks that fail without this feature's changes,
                                          # e.g. ["tests/test_export.py::test_csv_encoding"]
+
+evidence: []                             # the latest run of each level of checks (artifacts reference, 7.6),
+                                         # e.g. [{ level: full, version: 3f2a91c, date: 2026-10-20, result: pass,
+                                         #         took: 12m, environment: "local", output: "<where it is>" }]
 
 stale: []                                # files to check again because a file they were built from changed,
                                          # e.g. ["design.md: built from requirements.md@2, now @3"]

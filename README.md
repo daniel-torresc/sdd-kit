@@ -152,7 +152,7 @@ Any skill your agent can load can be listed, including ones from other repositor
 
 The methodology doesn't reference, configure or record MCP servers or other tools, and the plugin's own `.mcp.json` is empty. Tools you configure in your agent stay available during every phase, and the agent uses them as it normally would. Two places in your project's files do touch tooling:
 
-- `stack.yaml` lists the **commands** used to install, test, check, build and run the project. Build, Verify and Release run those commands.
+- `stack.yaml` lists the **commands** used to install, test, check, build and run the project. Build, Verify and Release run those commands. An optional `quick` command leaves out the slow checks, for finishing and integrating each task.
 - The constitution's **practices** can state how a tool must be used, for example "every handover is opened as a pull request with the GitHub CLI".
 
 No foundational file catalogues tools the way `skills.yaml` catalogues skills (see [Future work](#future-work)).
@@ -279,25 +279,26 @@ Onboarding can be run again at any time to review or update the foundational fil
 
 ### Build: one task at a time
 
-**Skills:** `sdd-build` coordinates, `sdd-implement` builds each task, `sdd-review` reviews it. · **Purpose:** turn the plan into working code, keeping the feature workspace working after every integration.
+**Skills:** `sdd-build` coordinates, `sdd-implement` builds each task, `sdd-review` reviews it. · **Purpose:** turn the plan into working code, never integrating a known breakage.
 
 - **Inputs:** the approved design, the checked plan, the constitution, and the `stack.yaml` commands.
 - **Activities:**
-  1. **Baseline:** the full test suite and checks run first, and pre-existing failures are recorded as `known-failures`, so a task is judged only on what it changes.
+  1. **Baseline:** Build starts from full evidence for the baseline. If the last accepted feature left evidence that still holds, it is used; otherwise every check runs once. Pre-existing failures are recorded as `known-failures`, so a task is judged only on what it changes.
   2. **Task loop:** a task starts when every task it depends on is integrated. By default up to three tasks run in parallel; your constitution or your input can change that limit. Each task is implemented in its **own subagent and task workspace**. It is built with tests that name the acceptance criteria they prove (`F003:AC-02.1`), following the constitution, the stack and the skills the task names. Work outside the task is reported, not done.
   3. **Task review:** a separate subagent reviews the change against the task, its criteria, the design and the constitution. Blocking findings are fixed and reviewed again.
-  4. **Integrate:** approved tasks are integrated into the feature workspace one at a time, and the full suite runs after each one. If anything fails, the integration is undone and the task goes back to be fixed.
+  4. **Integrate:** approved tasks are integrated into the feature workspace one at a time, with the **quick** level of checks passing on the integrated code. If the content is exactly what the task was checked on, nothing runs again. If the task broke something, the integration is undone and the task goes back to be fixed.
+  5. **Planned full runs:** where the plan sets them (after risky tasks, and at most every four tasks by default), every check runs on what is integrated so far, while other tasks go on.
 - **Rules worth knowing:** Build never changes the requirements, the design or the plan. A blocked task holds only itself and the tasks that depend on it, and everything else keeps going.
-- **Done when:** every task is integrated, every acceptance criterion has a test that names it, and the full suite passes with no failures beyond the known ones.
+- **Done when:** every task is integrated, every acceptance criterion has a test that names it, and no planned full run is pending or has a failure still open.
 
 ### Verify: the whole feature
 
 **Skill:** `sdd-verify` · **Purpose:** confirm that the feature as a whole does what the requirements say, independently of how each task was built.
 
 - **Activities:**
-  1. **Full check:** every project check runs in the feature workspace. A **traceability matrix** links each acceptance criterion to the tests that name it and their results. Each quality is verified as its requirement says. Everything is recorded in `evidence/README.md`.
+  1. **Full check:** the finished feature must have passed every project check. A full run on exactly the same content is used; otherwise everything runs. A **traceability matrix** links each acceptance criterion to the tests that name it and their results. Each quality is verified as its requirement says. Everything is recorded in `evidence/README.md`.
   2. **Feature review:** an independent review of all the feature's changes against the baseline, against the requirements, the design and the evidence.
-- **Rules worth knowing:** only results from checks that actually ran count. A flaky test counts as a failure. A quality that can't be verified in the available environment goes to you, never passes silently. Verify changes no code.
+- **Rules worth knowing:** only results from checks that actually ran count. A flaky test counts as a failure, unless it is shown to be flaky without the feature's changes. A quality that can't be verified in the available environment goes to you, never passes silently. Verify changes no code.
 - **Outcome:** if everything passes, the feature moves to Document. If something fails, Design adds fix tasks, Build builds them, and Verify runs again from the start.
 
 ### Document: the docs match what was built
@@ -312,8 +313,8 @@ Onboarding can be run again at any time to review or update the foundational fil
 **Skill:** `sdd-release` · **Purpose:** hand the feature to you with everything you need to decide, and close it once accepted.
 
 - **Activities:**
-  1. Bring the feature up to date from the baseline, then re-run the suite and the checks. Conflicts and new failures become fix tasks; Release never fixes code itself.
-  2. Do the release chores your practices or catalogue require, such as a version bump, a changelog entry or release notes. The method itself requires none.
+  1. Bring the feature up to date from the baseline. Conflicts and new failures become fix tasks; Release never fixes code itself.
+  2. Do the release chores your practices or catalogue require, such as a version bump, a changelog entry or release notes. The method itself requires none. Then every check must have passed on exactly what is handed over, so whatever the update or a chore made stale runs again.
   3. Hand the feature over as your practices say, as a draft where your tools allow it (with git, push the branch and open a **draft pull request**). Its description says what the feature does or decided, links the specification and the evidence, lists your decisions and the ADRs, states **what you take on by accepting it** (assumptions, open risks, unverified qualities, known failures), names the documentation updated and the roadmap item delivered with the follow-ups added, and explains how to try it, when there is something to try. With no place to hand it over, the feature workspace itself is the handover.
   4. While the handover is open, failing checks become fix tasks. Your comments are recorded and routed: a fix within the approved approach becomes a fix task, a change to what you approved goes back to the phase that approved it, a request to leave something for later goes to the roadmap, and a question is answered.
   5. Once you accept it, the feature is closed and its workspace is cleaned up as your practices say. Its roadmap item and **follow-ups** were updated in the feature workspace, so they reach the baseline with the feature and you see them in the handover.
@@ -413,7 +414,7 @@ All seven foundational files are required. Each holds one kind of knowledge, and
 
 | File | Purpose | Created in | Built from |
 |---|---|---|---|
-| `state.yaml` | Phase, step, status, next action, what is waiting, task statuses, known failures, stale files, history | Feature start; overwritten at every checkpoint | — |
+| `state.yaml` | Phase, step, status, next action, what is waiting, task statuses, known failures, evidence of the checks run, stale files, history | Feature start; overwritten at every checkpoint | — |
 | `decisions.md` | Human decisions (`H-nn`), Discover questions (`Q-nn`), choices made along the way, documentation impact | Feature start; append-only | — |
 | `brief.md` | The problem and the intended outcome | Define | the request and the answers |
 | `requirements.md` | Observable behaviour and how to check it | Define | `brief.md` |
@@ -643,7 +644,7 @@ Then they run the feature:
 
 1. **Define:** `/sdd-define` asks, among other things, whether summaries must be stored or generated on demand, and recommends on demand. Answers go into `decisions.md`. The brief and requirements are approved, for example `REQ-01`: *"When an agent opens a ticket with more than 10 messages, the system shall show a summary of at most 120 words."*
 2. **Design:** `/sdd-design` loads both skills, because both list `design`. The choice of model provider costs money, so it is a one-way door: research compares the options, a fairness review checks the comparison, and the team chooses. The choice becomes `ADR-0003` and a `stack.yaml` entry. After an independent review, the team approves the design and its five tasks.
-3. **Build:** `T-02`'s plan entry lists `Skills: langchain-skills:langchain-fundamentals`. Its subagent loads that skill while implementing, and writes a test named for `F001:AC-01.2`. A separate reviewer subagent approves the change. It is integrated, and the full suite passes.
+3. **Build:** `T-02`'s plan entry lists `Skills: langchain-skills:langchain-fundamentals`. Its subagent loads that skill while implementing, and writes a test named for `F001:AC-01.2`. A separate reviewer subagent approves the change. It is integrated, and the quick checks pass.
 4. **Verify:** the traceability matrix shows a passing test for every criterion. The latency quality can't be measured without production traffic, so the team accepts it as a recorded risk.
 5. **Document and Release:** the API reference is in `documentation.yaml`, with `update-when: ["a new or changed public API"]` and `format: acme-platform:api-standards`, so Document updates it in the company format. Release hands it over with the latency risk listed as accepted. A human accepts it.
 
@@ -661,7 +662,7 @@ The methodology supplied the process and the record. The two skills supplied kno
 | Your version-control tool and conventions: workspaces, saved versions, integration, handover, acceptance, clean-up | `constitution.md` practices | The method only requires a workspace per feature and per task, nothing saved directly to the baseline, only the human accepting into it, and saved versions traceable to their feature and task. The methodology's artifacts reference shows git as an example. If the constitution is silent, the agent follows the convention the project's record shows, records that as an assumption, and recommends adding a practice. |
 | How many tasks Build runs in parallel | `constitution.md` practices, or the `/sdd-build` input | Default 3. |
 | Technologies, and which ones are non-negotiable | `stack.yaml` `technologies:` | `fixed: true` entries are never changed without you. |
-| How to install, test, check, build and run the project | `stack.yaml` `commands:` | Build, Verify and Release run these. Never list production deploys or infrastructure applies. |
+| How to install, test, check, build and run the project | `stack.yaml` `commands:` | Build, Verify and Release run these. `test` and `check` together are the full level; an optional `quick` leaves out the slow checks. Never list production deploys or infrastructure applies. |
 | Which tools the work relies on (issue tracker, docs space, chat, CI) | `stack.yaml` `tools:` | Every phase reads them as context. Rules for using a tool are constitution practices. |
 | Which skills apply, and when | `skills.yaml` | See below. |
 | Which documents must stay current, and in what format | `documentation.yaml` | See below. |
@@ -741,8 +742,10 @@ Every rule above is an instruction the agent follows: the fixed stack entries, a
 | Plan consistency check | Criterion coverage, complete task fields, no dependency cycles, no clashing parallel tasks | End of Design | Undelivered criteria, impossible orderings | Performed by the agent, not by a script |
 | Versions and `upstream` | Staleness of derived artifacts | Every change after a review or approval | Designs or plans built on outdated requirements | The agent must bump versions; nothing checks that it did |
 | Test-to-criterion naming and traceability matrix | Every acceptance criterion has a test that names it and passes | Build, Verify | Unproven criteria, failing tests | A test that names a criterion may still test it poorly; the task and feature reviews look for this |
-| Baseline and known failures | Tasks judged only on new failures | Build start, every integration, Verify, Release | Regressions | Depends on `stack.yaml` commands covering the project's real checks |
-| Integration undo on failure | Feature workspace always green | Every task integration | Broken integrations | Only as strong as the test suite |
+| Baseline and known failures | Tasks judged only on new failures | Every run of the checks | Regressions | Depends on `stack.yaml` commands covering the project's real checks |
+| Integration undo on failure | No known breakage integrated | Every task integration | Broken integrations | Only as strong as the quick level; a breakage only slow checks see shows at the next full run |
+| Planned full runs | The feature proved as a whole during Build | Where the plan sets them | Breakages the quick level can't see | A breakage can stay unseen for a few tasks, never in the handover |
+| Evidence that holds or goes stale | Each check runs when something it reads changed, and not otherwise | Build, Verify, Release | Code handed over unchecked; repeated runs that prove nothing | The agent judges whether the content is the same; when in doubt, it runs the checks |
 | Evidence | What actually ran, with results and limits | Verify | Claims without proof; flaky tests counted as failures | Records what was observed; doesn't make up for missing tests |
 | Append-only decision record | Who decided what, when, in which words | Throughout | Lost or rewritten decisions | A convention; the record's version history is the backstop |
 
@@ -872,8 +875,10 @@ Conventions visible in the current skills, worth keeping:
 | **Finding** | One problem recorded by a review, `blocking` or `minor` |
 | **Checkpoint** | Recording progress after a step: decisions appended, state overwritten, a version saved |
 | **Stale** | Built from an older version of an artifact that has since changed |
-| **Evidence** | The record of a Verify run: what ran, the results, the traceability matrix |
-| **Known failures** | Tests or checks that already failed before Build started |
+| **Evidence** | What the checks showed on a given version of the code; it holds until the code, the checks or the environment change. Verify records it in full, with the traceability matrix |
+| **Quick / full level** | Every check except the slow ones / every check the project has |
+| **Planned full run** | A full run during Build, where the plan sets it, on the tasks integrated so far |
+| **Known failures** | Tests or checks that fail without the feature's changes, usually found when Build starts |
 | **Readiness verdict** | Onboarding's conclusion: READY, READY WITH CAVEATS or NOT READY |
 | **Skills catalogue** | `.sdd/skills.yaml`: the external skills a project relies on, and when each applies |
 | **Documentation catalogue** | `.sdd/documentation.yaml`: the documents a project must keep current, and when |

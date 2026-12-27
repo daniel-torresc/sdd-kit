@@ -44,6 +44,8 @@ Each task MUST state what it delivers, what it depends on, the technologies and 
 
 **How it is checked:** [The tests that will show each acceptance criterion holds, and any other check]
 
+**Could also affect:** [The existing areas whose tests must run with this task, beyond its own, or None]
+
 **Technical requirements:** [Constraints from the design: error handling, limits, compatibility, security]
 
 **Risks:** [What could go wrong, and what to watch for]
@@ -61,6 +63,16 @@ Summarize the order the dependencies impose. Tasks in the same group don't depen
 | 1 | [T-01, T-02] | None |
 | 2 | [T-03] | [Group 1] |
 
+### 2.1 Planned Full Runs
+
+Say when every check runs on the tasks integrated so far: right after a task whose failure would be costly or far-reaching, and otherwise after at most four tasks, unless the constitution sets another number. None is needed after the last task: Verify covers the finished feature.
+
+| After | Why |
+|---|---|
+| [T-02] | [A migration that later tasks build on / Four tasks since the last full run] |
+
+If the feature needs none, say so.
+
 ---
 
 ## 3. Consistency Check
@@ -73,6 +85,7 @@ Before Build starts, verify that:
 - Every task implements components or interfaces from the design, or is an enabler.
 - The dependencies have no cycles.
 - Tasks that can run in parallel don't change the same files, or the overlap is intended and stated.
+- Every task says what else it could affect, and the planned full runs are placed.
 
 Record the result:
 

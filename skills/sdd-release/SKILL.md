@@ -6,7 +6,7 @@ name: sdd-release
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Release phase of SDD (spec-driven development) for one verified and documented feature. It brings the feature up to date with the baseline and checks it again, does the release chores the project requires (a version bump, a changelog, release notes), and hands the feature over to the human with a description that gives them everything needed to decide, including what they take on by accepting it. While the handover is open, it routes failing checks and the human's comments; once the human accepts the feature, it closes it, and its roadmap item and follow-ups reach the baseline with it. It never accepts the feature into the baseline itself. Use when the user invokes /sdd-release, or asks to release a feature, hand it over or open its pull request, or close it after it is accepted or merged."
+description: "Runs the Release phase of SDD (spec-driven development) for one verified and documented feature. It brings the feature up to date with the baseline, does the release chores the project requires (a version bump, a changelog, release notes), makes sure that exactly what is handed over has passed every check, and hands the feature over to the human with a description that gives them everything needed to decide, including what they take on by accepting it. While the handover is open, it routes failing checks and the human's comments; once the human accepts the feature, it closes it, and its roadmap item and follow-ups reach the baseline with it. It never accepts the feature into the baseline itself. Use when the user invokes /sdd-release, or asks to release a feature, hand it over or open its pull request, or close it after it is accepted or merged."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -30,15 +30,15 @@ Your task is to hand the finished feature to the human for acceptance, up to dat
 
 Release covers the feature's last steps:
 
-- **Bring it up to date** with the baseline, and check it again.
-- **Do the release chores** the project requires.
+- **Bring it up to date** with the baseline.
+- **Do the release chores** the project requires, and make sure the result is fully checked.
 - **Hand it over** to the human, with a description they can decide from.
 - **Handle what happens while it is open:** failing checks, and the human's comments.
 - **Close the feature** once it is accepted.
 
 Accepting a feature into the baseline is always the human's act. You never accept it, and never save anything to the baseline.
 
-The `sdd-methodology` skill defines where each artifact lives, how the running records are kept, and the project's version-control conventions (its artifacts reference), and how Release fits in the whole method (its methodology reference). You MUST load it.
+The `sdd-methodology` skill defines where each artifact lives, how the running records are kept, and the project's version-control conventions (its artifacts reference), and how Release fits in the whole method and when evidence holds (its methodology reference, "Checks and evidence"). You MUST load it.
 
 Your objective is NOT to get the feature accepted. It is to give the human an accurate, complete and honest basis for deciding whether to accept it, and to leave nothing open once they have.
 
@@ -65,7 +65,7 @@ Release prepares the acceptance; it never performs it. The handover is made as a
 
 ### 2.2 Up to date and checked
 
-The feature is handed over only from a workspace that includes the latest baseline and still passes the full test suite and the checks. What was verified on an older baseline is checked again.
+The feature is handed over only from a workspace that includes the latest baseline, with full evidence for exactly that content. What the update or a release chore changed is checked again; what didn't change is not.
 
 ### 2.3 Honest handover
 
@@ -92,7 +92,7 @@ Everything goes into the feature's files, saved as a version at every checkpoint
 - **The roadmap:** the item the feature delivers, closed by Document, and the follow-ups it added.
 - **The constitution:** its version-control practices (updating from the baseline, the handover, the acceptance, cleaning up) and its release practices.
 - **The documentation catalogue:** documents to update on every release, such as a changelog or release notes.
-- **The stack:** the commands that run the tests and the checks.
+- **The stack:** the commands of the full level.
 - **The skills catalogue:** load the approved skills that apply to Release, as the artifacts reference describes ("The skills catalogue").
 
 ### 3.2 Document must be finished
@@ -120,7 +120,7 @@ The state record shows the handover open and waiting for the human. Check its st
 
 ### 4.3 Fix tasks from the handover
 
-Fix tasks raised while the handover was open have been built and verified again. Bring the feature up to date (Phase 2), update the handover and its description, and wait for the human again.
+Fix tasks raised while the handover was open have been built and verified again. Bring the feature up to date and check it (Phases 2 and 3), update the handover and its description, and wait for the human again.
 
 ## 5. Records and Checkpoints
 
@@ -161,23 +161,21 @@ Completion criteria:
 ### Phase 2 — Bring the Feature Up to Date
 
 Objective:
-Make sure the feature still works on top of the latest baseline.
+Bring the feature on top of the latest baseline, so that what is checked is what the human would accept.
 
 Activities:
 
 1. Update the feature workspace from the latest baseline, as the project's version-control practices say.
 2. If the update conflicts, stop it without resolving the conflicts by hand. The conflicts become fix tasks: take a checkpoint that moves the feature back to Design, with the conflicts in `blocked-by`, and report.
-3. Run the full test suite and every check the project has. Compare the failures with the known ones.
-4. If something new fails, it becomes a fix task the same way.
 
 Completion criteria:
 
-- The feature workspace includes the latest baseline, and the full suite and the checks pass with no failure beyond the known ones.
+- The feature workspace includes the latest baseline, with no conflict left.
 
-### Phase 3 — Release Chores
+### Phase 3 — Release Chores and Final Check
 
 Objective:
-Do what the project requires for a release, and nothing else.
+Do what the project requires for a release, and nothing else, and leave exactly what will be handed over fully checked.
 
 Activities:
 
@@ -185,10 +183,19 @@ Activities:
 2. Do each one, following its required format, and save it as a version following the project's version-control practices.
 3. If a chore needs information only the human has, put it to them, and continue with the rest.
 
-If the project requires no release chore, there is nothing to do in this phase.
+If the project requires no release chore, go straight to the final check.
+
+**The final check,** once the chores are done: establish full evidence for the feature workspace as it will be handed over.
+
+- If Verify's evidence, or the baseline's for a feature that changes nothing a check reads, still holds, use it and run nothing.
+- Otherwise run the full level and record it. If only some checks read what changed, run those.
+- Compare the failures with the known ones. A new failure becomes a fix task, like a conflict in Phase 2. An environment that failed is put right and the run repeated.
+
+A chore still waiting for the human is checked once it is done, before the handover is accepted.
 
 Completion criteria:
 
+- What will be handed over has full evidence, with no failure beyond the known ones.
 - Every release chore the project requires is done, or waiting for the human with what is missing.
 
 ### Phase 4 — The Handover
@@ -227,7 +234,7 @@ Act on what happens to the handover, without accepting it.
   - a change to what the human approved goes back to the phase that approved it (Define for the brief or the requirements, Frame for the question), with the human's approval;
   - a request to leave something for later becomes a candidate in the roadmap's inbox, in the feature workspace, with this feature as its origin;
   - a question is answered, on the handover and in the decisions record.
-- **The fix tasks are done:** bring the feature up to date (Phase 2), update the handover and its description, and wait for the human again.
+- **The fix tasks are done:** bring the feature up to date and check it (Phases 2 and 3), update the handover and its description, and wait for the human again.
 
 Completion criteria:
 
@@ -257,7 +264,7 @@ Completion criteria:
 
 ### 7.1 The baseline moved again
 
-If the baseline moves again while the handover is open, bring the feature up to date again before the human accepts it, when the project's practices or the handover's checks require it.
+If the baseline moves again while the handover is open, bring the feature up to date and check it again (Phases 2 and 3) before the human accepts it, when the project's practices or the handover's checks require it.
 
 ### 7.2 A failure Release cannot route
 

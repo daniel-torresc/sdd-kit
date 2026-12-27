@@ -18,11 +18,11 @@ upstream: [requirements.md@version, design.md@version, plan.md@version]
 
 ## 1. Checks
 
-Record every check the project has, run against the feature workspace at the saved version in the frontmatter, using the commands the stack lists.
+Record every check the project has, using the commands the stack lists, for the feature workspace at the saved version in the frontmatter. When a result comes from an earlier run that still holds, name the saved version it ran on, and what shows that nothing it checks has changed since.
 
-| Check | Command | Result | Notes |
-|---|---|---|---|
-| [Test suite, linter, type checker, build, …] | [Command] | [Pass / Fail] | [Failures, or None] |
+| Check | Command | Ran on | Took | Result | Notes |
+|---|---|---|---|---|---|
+| [Test suite, linter, type checker, build, …] | [Command] | [Saved version] | [Duration] | [Pass / Fail] | [Failures, or None] |
 
 ### 1.1 Known Failures
 

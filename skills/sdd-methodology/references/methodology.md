@@ -292,7 +292,7 @@ The human approves the design and its task list. They may approve it, ask for ch
 
 ### The detailed plan
 
-Once the design is approved, the plan says, for each task in the task list, how to approach it: what it delivers, the tasks it depends on, its technologies, the files and interfaces it touches, how it will be tested, and its risks. It contains no code.
+Once the design is approved, the plan says, for each task in the task list, how to approach it: what it delivers, the tasks it depends on, its technologies, the files and interfaces it touches, how it will be tested, what else it could affect, and its risks. It also says where the planned full runs go (section 13, "Checks and evidence"). It contains no code.
 
 The plan is then checked for consistency:
 
@@ -308,21 +308,23 @@ The plan has no review and no human approval of its own: it is the approved desi
 
 ## 7. Build: one task at a time
 
-**Aim.** To turn the plan into working code, one task at a time, each reviewed before it joins the feature, so the feature workspace is always in a working state.
+**Aim.** To turn the plan into working code, one task at a time, each reviewed before it joins the feature, so that no known breakage is ever integrated and the feature is proved as a whole while it is being built.
 
 **Starts from** the approved design and the plan. A task can start once every task it depends on is integrated. Independent tasks can run in parallel.
 
 Each task goes through three steps:
 
-1. **Implement.** In its own workspace, created from the feature workspace, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. A criterion that no test can reasonably check, such as following written instructions on a fresh setup, is left to a recorded inspection in Verify, and the task says so. The task is done when its tests and the project's checks pass. Documentation the change affects is noted for Document.
+1. **Implement.** In its own workspace, created from the feature workspace, the task is built together with the tests that show its acceptance criteria hold, following the constitution's practices and the stack. Each test names the acceptance criterion it proves. A criterion that no test can reasonably check, such as following written instructions on a fresh setup, is left to a recorded inspection in Verify, and the task says so. The task is done when its targeted tests and the quick level pass (section 13, "Checks and evidence"). Documentation the change affects is noted for Document.
 2. **Review.** The change is reviewed independently (section 13) against the task, its acceptance criteria, the design and the constitution. Blocking findings are fixed and the change is reviewed again, until it is approved. If the plan turns out to be what's wrong, the task goes back to the plan.
-3. **Integrate.** The approved task is integrated into the feature workspace, and the full test suite runs. If anything fails, the integration is undone and the task goes back to be fixed.
+3. **Integrate.** The approved task is integrated into the feature workspace, with quick evidence for the integrated code. If the task broke something, the integration is undone and the task goes back to be fixed.
+
+At the points the plan sets, a **planned full run** checks everything integrated so far, while other tasks go on.
 
 If the design or the plan turns out not to work in practice, the build doesn't improvise: the task waits while the design or plan is corrected (section 14). A requirement that turns out wrong or untestable is a problem in the requirements.
 
 **Produces** code and tests, integrated task by task into the feature workspace, and notes on the documentation affected.
 
-**Finished when** every task is reviewed and integrated into the feature workspace, and the full test suite passes.
+**Finished when** every task is reviewed and integrated into the feature workspace, and no planned full run is pending or has a failure still open. The full proof of the finished feature belongs to Verify.
 
 ## 8. Verify: the whole feature
 
@@ -330,7 +332,7 @@ If the design or the plan turns out not to work in practice, the build doesn't i
 
 **Starts from** the feature workspace with every task integrated.
 
-1. **Full check.** Every check the project has runs against the feature workspace. The results are recorded as evidence, together with the traceability matrix showing which test proves each acceptance criterion. A criterion that no test can reasonably check is shown by a recorded inspection: what was done, and what was observed.
+1. **Full check.** The finished feature has full evidence (section 13, "Checks and evidence"): evidence that holds is used, and otherwise every check the project has runs against the feature workspace. The results are recorded as evidence, together with the traceability matrix showing which test proves each acceptance criterion. A criterion that no test can reasonably check is shown by a recorded inspection: what was done, and what was observed.
 2. **Feature review.** The whole feature, all its changes against the baseline, is reviewed independently (section 13) against the requirements, the design and the evidence.
 
 If the full check fails or the review finds blocking problems, each becomes a **fix task**, added to the task list and the plan. Fix tasks go through Build like any other task, and then Verify runs again. A problem that lies in the requirements, not the code, is a problem in the requirements (section 14).
@@ -369,8 +371,8 @@ A required document that cannot be updated with the information available is put
 
 **Starts from** a feature that has finished Document, with nothing waiting for the human.
 
-1. **Bring the feature up to date.** The feature workspace is updated from the latest baseline, as the project's version-control practices say, and the full test suite and the checks run again. Conflicts or failures go back to Build as fix tasks; Release never fixes code.
-2. **Release chores.** Whatever the project's practices or its documentation catalogue require for a release, such as a version bump, a changelog entry or release notes, is done. The method itself requires none.
+1. **Bring the feature up to date.** The feature workspace is updated from the latest baseline, as the project's version-control practices say, so that it is checked on top of what is accepted now. Conflicts or failures go back to Build as fix tasks; Release never fixes code.
+2. **Release chores.** Whatever the project's practices or its documentation catalogue require for a release, such as a version bump, a changelog entry or release notes, is done. The method itself requires none. Then what is handed over must have full evidence (section 13, "Checks and evidence"): if the update or the chores changed anything a check reads, the checks run again.
 3. **The handover.** The feature is handed over to the human as the project's version-control practices say ([artifacts.md](artifacts.md), section 9). Its description says what the feature does or decided; links to what it was specified and carried out from (its brief and requirements or its question, and its design, research reports and evidence, as it has them); lists the decisions the human made and the ADRs; states what the human takes on by accepting it (assumptions, open risks, unverified qualities, known failures); names the documentation updated and the roadmap item it delivers, with the follow-ups added; and says how to try it, when there is something to try.
 4. **While it is open.** A check that fails on the handover goes back for fix tasks, as in Verify. The human's comments on it are their input: a fix within the approved approach becomes a fix task, a change to what the human approved goes back to the phase that approved it, a request to defer something becomes a roadmap candidate, and a question is answered.
 5. **Closing.** Once the human accepts it, the feature is done, and its roadmap item, closed in the feature workspace, is delivered in the baseline. Its workspace is cleaned up as the project's practices say.
@@ -426,9 +428,9 @@ If the research shows the question can't be settled as asked (it rests on a wron
 
 **Finished when** the human has chosen and the ADR is written. The decision reaches the foundational files in Document.
 
-## 13. Shared activities: review, research and decisions
+## 13. Shared activities: review, research, decisions, and checks and evidence
 
-Review, research and decisions are not phases of their own. Phases call on them, and they follow the same rules wherever they happen.
+Review, research, decisions, and checks and evidence are not phases of their own. Phases call on them, and they follow the same rules wherever they happen.
 
 ### Review
 
@@ -499,6 +501,73 @@ Review, research and decisions are not phases of their own. Phases call on them,
 
 **Finished when** the human has chosen and the ADR is written.
 
+### Checks and evidence
+
+**Aim.** To know that the work does what it should and breaks nothing, by running the checks each change calls for, once, and keeping the result as evidence for as long as it holds.
+
+This section is the only place that says which checks each moment needs. A project's constitution may ask for more.
+
+**The guarantee:**
+
+- No known breakage is integrated.
+- Planned full runs prove the feature as a whole while it is being built.
+- Nothing reaches the human without a full pass on exactly what they receive.
+
+Between planned full runs, the feature workspace may hold a breakage nobody has seen yet. The baseline is never exposed to it.
+
+**Levels.** The stack lists the commands.
+
+| Level | What it runs |
+|---|---|
+| **Targeted** | the tests of the change, and of the areas it could affect |
+| **Quick** | every check except those the project leaves out for being slow |
+| **Full** | every check the project has |
+
+A project whose full level is fast needs no quick level: where quick is asked for, full is used.
+
+**Evidence.** Every quick or full run is recorded with its level, the saved version it checked, the environment where it matters, the result, how long it took, and where its output is.
+
+- **It holds** while the code, the checks and the environment are the same. What counts is the content, not the name of the saved version: an integration that leaves exactly the content already checked needs no new run. The feature's own records, and documents no check reads, don't count.
+- **It is stale** as soon as any of them changes. When it can be shown that only some checks read what changed, only those are run again.
+- **Evidence that holds is used, not repeated,** whichever phase or feature produced it. A run is repeated only when there is a reason to doubt its result, and the reason is recorded.
+- When it isn't clear whether evidence holds, it doesn't.
+
+**What each moment needs:**
+
+| Moment | Needs |
+|---|---|
+| Build starts | full evidence for the starting point |
+| A task or a fix is finished | targeted and quick |
+| A task is reviewed | the task's evidence, and any targeted check the reviewer chooses to run |
+| A task is integrated | quick evidence for the integrated code |
+| A planned full run | full |
+| Verify | full evidence for the finished feature |
+| Handover | full evidence for exactly what is handed over |
+
+Any change to the code, whenever it is made, needs the evidence of the moment it belongs to. That includes a minor fix made after an integration, and a release chore. A feature that changes nothing a check reads, such as most decisions, needs no run.
+
+**Planned full runs.** The plan places them:
+
+- Right after a task whose failure would be costly or far-reaching, such as a migration, security, or a foundation other tasks build on.
+- Otherwise, after at most four tasks integrated since the last full run, unless the constitution sets another number.
+
+A planned full run checks a saved version, so other tasks go on meanwhile, unless running them together would make the results unreliable. The finished feature needs none of its own: Verify covers it.
+
+**When a check fails:**
+
+| Cause | What happens |
+|---|---|
+| **The change** | It is fixed before it is integrated. When a planned full run finds it, nothing more is integrated until the cause is found; then the task responsible is undone or fixed. |
+| **It already failed before** | It is recorded as a known failure, and doesn't block. |
+| **An unreliable test** | It never counts as a pass. If the feature introduced it, the feature fixes it; otherwise it is recorded as a known failure and becomes a candidate in the roadmap, so that it is fixed. |
+| **The environment** | The run proves nothing, and is repeated once the environment works. |
+
+A cause is shown, never assumed. Until it is, the failure is treated as caused by the change.
+
+**Produces** the evidence, in the state record ([artifacts.md](artifacts.md), section 7.6) and, for Verify, in the evidence file.
+
+**Finished when** the moment has the evidence it needs.
+
 ## 14. What can happen at any point
 
 ### A problem in an artifact
@@ -539,9 +608,10 @@ Which phases each kind of item goes through is in section 4, "Paths by kind".
 | | Design review | the design and everything before it | review file | approval |
 | | Design approval | the design, its task list, open findings | — | **human approval** |
 | | Plan | the approved design | plan | consistency check clean |
-| Build, per task | Implement | the task, its criteria, design, constitution, stack, code | code and tests in the task workspace | tests and checks pass |
+| Build, per task | Implement | the task, its criteria, design, constitution, stack, code | code and tests in the task workspace | targeted and quick checks pass |
 | | Review | the change, the task, its criteria, design | review file | approval |
-| | Integrate | the approved task | the task integrated into the feature workspace | full suite passes |
+| | Integrate | the approved task | the task integrated into the feature workspace | quick evidence for the integrated code |
+| Build, as planned | Planned full run | the tasks integrated so far | full evidence | every failure explained and resolved |
 | Verify | Full check | the feature workspace | evidence, traceability matrix | — |
 | | Feature review | the whole feature, the evidence | review file | no blocking findings, or fix tasks back to Build |
 | Frame | Choose the item | the roadmap, the request | the item, split first if it holds more than one question | one ready item |
@@ -549,6 +619,6 @@ Which phases each kind of item goes through is in section 4, "Paths by kind".
 | | Question | the request, the answers | question | **human approval** |
 | Decide | Decision | the approved question | a decision (section 13): research report, reviewed write-up, ADR | **human decision**, then an ADR |
 | Document | Documentation | everything the feature produced, the documentation notes | updated documentation and roadmap | docs match what was built and decided, item closed |
-| Release | Update and release chores | the documented feature, the latest baseline | updated workspace, version or changelog if required | full suite passes |
+| Release | Update and release chores | the documented feature, the latest baseline | updated workspace, version or changelog if required | full evidence for what is handed over |
 | | Handover | the updated feature workspace | the handover | **the human accepts** |
 | | Close | the accepted feature | the feature done | feature closed |

@@ -34,12 +34,18 @@ technologies:
 
 # Project commands, by purpose, so the project is always installed, tested, checked, built and run the same way.
 # Add any purpose the project needs. Never list production deploys or infrastructure applies.
+#
+# `test` and `check` together are the full level of checks. `quick` is the same without the slow ones,
+# for finishing and integrating each task. Leave `quick` out when the full level is fast: it is then
+# used everywhere. When each level is needed is defined by the methodology ("Checks and evidence").
 commands:
   install:            # install dependencies
     - "<command>"
   test:               # the full suite
     - "<command>"
   check:              # every other check the project runs (lint, types, …)
+    - "<command>"
+  quick:              # optional: every check except the slow ones; say here which it leaves out
     - "<command>"
   build:
     - "<command>"

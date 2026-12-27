@@ -191,14 +191,14 @@ The fairness review judges the write-up, not which option is best.
 - **Follows the project:** it applies the constitution's practices and the stack's technologies.
 - **Correctness:** the logic is right, including edge cases, errors and failure handling the design calls for.
 - **Safety:** no security flaw, data loss, secret exposure, or unsafe operation is introduced.
-- **Tests:** the tests are meaningful, would fail if the behavior broke, and pass. State whether you ran them.
+- **Tests:** the tests are meaningful, would fail if the behavior broke, and pass. Rely on the task's recorded evidence when it holds for the version under review; don't repeat it. Run what you need to test a doubt, targeted at it, and state what you ran.
 - **Leftovers:** no debugging code, dead code, or unexplained to-dos; documentation the change affects is noted.
 
 ### 6.4 Feature review
 
 **Target:** the whole feature: all its changes against the baseline. **Sources:** the requirements, the design, the evidence.
 
-- Every acceptance criterion is shown to hold by the evidence, and the evidence matches the code.
+- Every acceptance criterion is shown to hold by the evidence, and the evidence matches the code: it was taken on exactly the content under review.
 - Every non-functional requirement is verified as its requirement says.
 - The design was followed, and any deviation is recorded and justified.
 - The tasks fit together: no gaps, duplication, or conflicts between them.

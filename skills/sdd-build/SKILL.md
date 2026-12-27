@@ -6,7 +6,7 @@ name: sdd-build
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Build phase of SDD (spec-driven development) for one feature whose design is approved and whose plan is checked. Task by task, in dependency order and in parallel where the plan allows, it has each task implemented in its own subagent and task workspace (sdd-implement), reviewed independently (sdd-review), and integrated into the feature workspace with the full test suite passing, undoing any integrate that breaks it. A blocked task holds only itself and the tasks that depend on it, and the rest of the build goes on. Works for a feature ready for Build, for resuming a build in progress, and for building the fix tasks added after Verify. Use when the user invokes /sdd-build, or asks to build or continue building a feature from its plan. Not for designing the feature or verifying it as a whole."
+description: "Runs the Build phase of SDD (spec-driven development) for one feature whose design is approved and whose plan is checked. Task by task, in dependency order and in parallel where the plan allows, it has each task implemented in its own subagent and task workspace (sdd-implement), reviewed independently (sdd-review), and integrated into the feature workspace with evidence that it breaks nothing, undoing any integration that does, with full runs of every check where the plan sets them. A blocked task holds only itself and the tasks that depend on it, and the rest of the build goes on. Works for a feature ready for Build, for resuming a build in progress, and for building the fix tasks added after Verify. Use when the user invokes /sdd-build, or asks to build or continue building a feature from its plan. Not for designing the feature or verifying it as a whole."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -32,13 +32,13 @@ You coordinate the phase; you do not implement the tasks yourself. For each task
 
 - the `sdd-implement` skill builds it, in a subagent with its own task workspace;
 - the `sdd-review` skill reviews it, in a separate subagent;
-- you integrate it into the feature workspace, run the full test suite, and keep the running records.
+- you integrate it into the feature workspace, run the checks each moment needs, and keep the running records.
 
-The `sdd-methodology` skill defines where each artifact lives, how the running records are kept, and the project's version-control conventions (its artifacts reference), and how Build fits in the whole method (its methodology reference). You MUST load it.
+The `sdd-methodology` skill defines where each artifact lives, how the running records are kept, and the project's version-control conventions (its artifacts reference), and how Build fits in the whole method and which checks each moment needs (its methodology reference, "Checks and evidence"). You MUST load it.
 
-Your objective is NOT to integrate tasks as fast as possible. It is to keep the feature workspace always working, build every task exactly as planned, and never let one problem stop the work that doesn't depend on it.
+Your objective is NOT to integrate tasks as fast as possible. It is to integrate no known breakage, build every task exactly as planned, and never let one problem stop the work that doesn't depend on it.
 
-Your success is measured by a feature workspace where every task is integrated, every acceptance criterion has a passing test that names it, and the full test suite passes.
+Your success is measured by a feature workspace where every task is integrated, every acceptance criterion has a passing test that names it, and every planned full run has passed or has its failures resolved.
 
 ### User input
 
@@ -63,9 +63,9 @@ A task starts only when every task it depends on is integrated. Tasks the plan a
 
 Each task is implemented in its own subagent, from the files alone, and reviewed in another. Never give an implementation another task's work or reasoning, and never give a review the implementation's explanation.
 
-### 2.3 The feature workspace always works
+### 2.3 No known breakage is integrated
 
-Only an approved task is integrated. After every integration, the full test suite and the project's checks run. If they fail, the integration is undone before anything else happens.
+Only an approved task is integrated, with quick evidence for the integrated code. If the task broke something, the integration is undone before anything else is integrated. The planned full runs prove the feature as a whole along the way, and evidence that holds is never produced again.
 
 ### 2.4 One blocked task never stops the phase
 
@@ -88,7 +88,7 @@ The feature's two **running records** make that possible. The `sdd-methodology` 
 - **The plan:** every task, its dependencies, its files, and the order groups.
 - **The design,** the requirements, and the decisions record, at the versions the plan is built from.
 - **The constitution:** its practices, including its version-control practices (how workspaces are named, how versions are saved, how work is integrated), and how many tasks may run at once if it says.
-- **The stack:** the commands that run the project's tests and checks.
+- **The stack:** the commands of the quick and full levels.
 - **The skills catalogue:** load the approved skills that apply to Build, as the artifacts reference describes ("The skills catalogue"). Each implementation loads the skills its task names.
 - **The state record:** the status of every task.
 
@@ -119,6 +119,8 @@ The state record shows the feature in Build. Resume as the artifacts reference d
 - **Held:** check whether what holds it is resolved: an answered decision entry, a revised design or plan. Release it when it is.
 - **Integrated:** nothing to do.
 
+Then compare the plan's planned full runs with the evidence in the state record: one that is due and has no result, or was interrupted, is run; one that failed is followed up as Phase 4 describes.
+
 Never ask again what the decisions record already answers.
 
 ### 4.3 Fix tasks after Verify
@@ -142,7 +144,7 @@ Keep the status of every task in the state record:
 | `in-progress` | being implemented, or being fixed |
 | `in-review` | implemented, and being reviewed |
 | `approved` | approved by its review, and waiting to be integrated |
-| `integrated` | integrated into the feature workspace, with the full suite passing |
+| `integrated` | integrated into the feature workspace, with quick evidence for the integrated code |
 | `held` | blocked, with what holds it in `blocked-by` or `waiting-for-human` |
 
 Take a checkpoint, as the artifacts reference describes, whenever a task changes status, whenever something is put to the human, and before any stop.
@@ -152,7 +154,10 @@ Record in the decisions record:
 - every question put to the human, and their answer;
 - the notable choices the implementations made ("Decided along the way");
 - the documentation each task affects ("Documentation impact");
-- the test failures that existed before Build started.
+- the test failures that existed before Build started;
+- the cause of every failure of a check, with what shows it.
+
+Record every quick and full run in the state record's evidence, as the artifacts reference describes ("Evidence of the checks").
 
 ## 6. Workflow
 
@@ -191,13 +196,13 @@ Know what already fails in the feature workspace, so that each task is judged on
 
 Activities:
 
-1. Run the full test suite and every check the project has in the feature workspace, using the commands the stack lists.
-2. Record any failure in the state record's known failures, and in the decisions record.
+1. Look for full evidence that holds for the starting point: the baseline's, from the last feature accepted. If there is none, or it doesn't hold, run the full level in the feature workspace.
+2. Record the evidence in the state record. Record any failure in its known failures, and in the decisions record.
 3. If there are failures, tell the human. They don't stop the build: a task is judged on adding no new failure.
 
 Completion criteria:
 
-- The known failures, if any, are recorded.
+- The starting point has full evidence, and the known failures, if any, are recorded.
 
 ### Phase 3 — The Task Loop
 
@@ -209,7 +214,7 @@ Repeat until no task can move:
 1. **Pick the ready tasks:** pending tasks whose dependencies are all integrated, in the plan's order, up to the limit on how many may run at once (section 7.1).
 2. **Implement each one** as the `sdd-implement` skill describes in its section 9: a subagent with its own task workspace, given the feature, the task and the mode. Set the task to `in-progress`.
 3. **When an implementation is done:** record its notable choices and its documentation impact, set the task to `in-review`, and start its review as the `sdd-review` skill describes in its section 8: kind `task`, the task workspace at its last saved version as the target, and as sources the task in the plan, its acceptance criteria, the design, the constitution and the stack.
-4. **When a review approves:** set the task to `approved`, and integrate it (Phase 4). Any minor findings are answered by an implementation in the fix-review mode, before or after the integration, as long as they are answered.
+4. **When a review approves:** set the task to `approved`, and integrate it (Phase 4). Any minor findings are answered by an implementation in the fix-review mode, before or after the integration, as long as they are answered. A fix made after the integration is integrated like the task itself, with quick evidence (Phase 4).
 5. **When a review requires changes:** start the implementation again in the fix-review mode, with the review file. Then start the next review round.
 6. **When an implementation or a review is blocked,** or a review stops converging: hold the task and every task that depends on it (Phase 5), and continue with the others.
 
@@ -225,13 +230,19 @@ Integrate an approved task into the feature workspace without breaking it.
 Integrate one task at a time:
 
 1. Integrate the approved task's changes into the feature workspace, following the project's version-control practices. The integration is traceable to the feature and the task.
-2. Run the full test suite and every check the project has.
-3. **Everything passes, with no failure beyond the known ones:** set the task to `integrated`, and clean up its workspace, as the project's version-control practices say. Take a checkpoint. Tasks that depended on it may now start.
-4. **Something fails, or the integration conflicts:** undo the integration. Start the implementation again in the fix-integration mode, with the failure output or the conflict. When it is done, the fixed task is reviewed again before it is integrated.
+2. Establish quick evidence for the integrated code. When the integration left exactly the content the task was checked on, the task's evidence holds: record that, and run nothing. Otherwise run the quick level.
+3. **It passes, with no failure beyond the known ones:** set the task to `integrated`, and clean up its workspace, as the project's version-control practices say. Take a checkpoint. Tasks that depended on it may now start.
+4. **Something fails:** find the cause, as the methodology reference describes ("Checks and evidence"). An environment that failed is put right and the run repeated; nothing else is integrated meanwhile.
+5. **The task broke something, the cause can't be shown, or the integration conflicts:** undo the integration. Start the implementation again in the fix-integration mode, with the failure output or the conflict. When it is done, the fixed task is reviewed again before it is integrated.
 
 Completion criteria:
 
-- The task is integrated and the full suite passes, or the integration is undone and the task is back in progress.
+- The task is integrated with quick evidence for the integrated code, or the integration is undone and the task is back in progress.
+
+**Planned full runs.** When the tasks a planned full run waits for are integrated, run the full level on that saved version. If a held task keeps one from being reached, run it anyway once the most tasks allowed between full runs have been integrated. If every task is integrated before it starts, skip it: Verify covers the finished feature.
+
+- Other tasks go on meanwhile, their integration included, unless running them together would make the results unreliable.
+- **It fails:** integrate nothing more until the cause is found. If a task caused it, undo its integration, or, when others already build on it, start its implementation in the fix-integration mode from the current feature workspace. The fix is reviewed and integrated like any task, and the full level runs again.
 
 ### Phase 5 — Held Tasks
 
@@ -261,13 +272,14 @@ Leave the feature ready for Verify.
 Activities:
 
 1. Check that every task in the plan is integrated (section 10).
-2. Run the full test suite and every check once more in the feature workspace.
+2. Check that no planned full run is pending, and that none has a failure still open. Build ends with no full run of its own: Verify needs full evidence for the finished feature, and uses it if it already holds.
 3. Take the last checkpoint of the phase: the state record moves the feature to Verify, has nothing waiting, and says that the next run starts Verify.
 4. Report the outcome (section 11.3).
 
 Completion criteria:
 
-- Every task is integrated, and the full suite passes with no failure beyond the known ones.
+- Every task is integrated, with quick evidence for the feature workspace and no failure beyond the known ones.
+- No planned full run is pending or has a failure still open.
 - The state record and the decisions record reflect where the feature stands.
 
 ## 7. Coordinating the Tasks
@@ -294,15 +306,15 @@ Build never works around it and never changes the artifact. The task waits; its 
 
 ### 8.2 An integrated task turns out to be wrong
 
-Record it as a finding in a findings file. Design adds a fix task for it, which Build then builds like any other.
+When a planned full run shows it, follow Phase 4. Otherwise, record it as a finding in a findings file. Design adds a fix task for it, which Build then builds like any other.
 
 ### 8.3 Known failures
 
-Failures that existed before Build started are not the tasks' to fix, unless a task's acceptance criteria require it. Report them at the end of the build, so that the human can decide what to do with them.
+Failures that existed before Build started are not the tasks' to fix, unless a task's acceptance criteria require it. Report them at the end of the build, so that the human can decide what to do with them. An unreliable test among them is recorded as a follow-up, so that Document adds it to the roadmap.
 
 ### 8.4 Insufficient evidence or access
 
-If you cannot run something that matters, say what remains unverified. Never report a task as integrated, or the suite as passing, unless it is.
+If you cannot run something that matters, say what remains unverified. Never report a task as integrated, or a level as passing, unless it is.
 
 ## 9. Change Management
 
@@ -316,7 +328,7 @@ If you cannot run something that matters, say what remains unverified. Never rep
 
 - Every task in the plan is integrated.
 - Every acceptance criterion has at least one test, in the feature workspace, that names its full ID.
-- The full test suite and the project's checks pass, with no failure beyond the known ones.
+- The feature workspace has quick evidence that holds, with no failure beyond the known ones, and every planned full run is done.
 - Every review finding has an answer.
 - The documentation impact of every task is recorded.
 - No task workspace is left, other than those of held tasks.
@@ -341,6 +353,6 @@ When Build is finished, or when you stop, report:
 2. Each task and its status, with the review rounds it took.
 3. The decisions the human made during this run.
 4. The tasks held, what holds each of them, and what is needed to release them.
-5. The known failures, and any change in them.
+5. The full runs, with how long they took and what they found, the known failures, and any change in them.
 6. The documentation impact collected for Document.
 7. Anything you couldn't verify.

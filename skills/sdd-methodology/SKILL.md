@@ -80,7 +80,7 @@ Every item has a **kind**, and the kind decides which phases its feature goes th
 | **Roadmap** | keep the coming items small, independently deliverable, of a decided kind and in order, any time | refined, split and ordered roadmap items, each with its kind | the next item is ready and the human has approved its kind and the order |
 | **Define** | agree on the problem, who has it, what success looks like and what the feature must do, before anyone thinks about how | the brief and the requirements, with acceptance criteria | the human approves both |
 | **Design** | decide how to build it, prove the approach before any code, and split the work into tasks | the design with its task list, ADRs, stack changes, the plan | the human approves the design and the plan passes its consistency check |
-| **Build** | turn the plan into working code, one reviewed task at a time | code and tests, each task reviewed and integrated | every task is reviewed and integrated, and the full test suite passes |
+| **Build** | turn the plan into working code, one reviewed task at a time | code and tests, each task reviewed and integrated | every task is reviewed and integrated, and no planned full run is pending or has a failure still open |
 | **Verify** | confirm the whole feature does what the requirements say | the evidence and a feature review | all checks pass, every acceptance criterion is shown to hold, no blocking findings |
 | **Frame** | agree on exactly what question a decision must settle, and how the answer will be judged | the question | the human approves it |
 | **Decide** | settle the question: the human chooses from a fair comparison of every viable option | the research report, the reviewed write-up, the choice and its ADR | the human has chosen and the ADR is written |
@@ -91,13 +91,14 @@ There are only two ways back. Blocking problems found in Verify become fix tasks
 
 ## Shared activities
 
-Three activities are not phases: phases call on them, and they follow the same rules wherever they happen. Review and research are carried out independently of the work they serve, from the files alone.
+Four activities are not phases: phases call on them, and they follow the same rules wherever they happen. Review and research are carried out independently of the work they serve, from the files alone.
 
 | Activity | Aims to | Used in | Produces |
 |---|---|---|---|
 | **Review** | judge a piece of work against the sources it was built from, never its author's reasoning | the design review and the fairness review of a decision (Design, Decide), each task (Build), the whole feature (Verify) | a review file with findings and a verdict, and the answers to each finding |
 | **Research** | answer a question that needs outside knowledge, with evidence and a stated confidence | any phase: the domain and regulation in Define, the options for a one-way door in Design, how a technology behaves | a research report that the work cites |
 | **Decision** | settle a hard-to-reverse choice: every viable option compared fairly, then the human chooses | a one-way door (Design), a decision item's question (Decide) | a research report, a write-up reviewed for fairness, the human's choice and an ADR |
+| **Checks and evidence** | run the checks each change calls for, once, and use the result for as long as it holds | each task and planned full run (Build), the whole feature (Verify), the handover (Release) | evidence, recorded with the version it checked |
 
 ## Project layout
 

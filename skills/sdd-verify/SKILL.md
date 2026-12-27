@@ -6,7 +6,7 @@ name: sdd-verify
 # produces and when to use it. It names no file path on purpose: where each artifact lives is
 # defined by the sdd-methodology skill and may change. Kept on one line with no ": " so every
 # YAML parser reads it.
-description: "Runs the Verify phase of SDD (spec-driven development) for one feature whose tasks are all integrated. It runs every check the project has against the feature workspace, shows which test proves each acceptance criterion, verifies each quality, and records it all as evidence from the sdd-methodology template; then it has the whole feature reviewed independently (sdd-review). When something fails, it records what failed and sends the feature back to Design for fix tasks; when everything passes, the feature moves on to Document. Use when the user invokes /sdd-verify, or asks to verify, check or validate a built feature as a whole. Not for reviewing a single task or for writing code."
+description: "Runs the Verify phase of SDD (spec-driven development) for one feature whose tasks are all integrated. It makes sure every check the project has was run on exactly the finished feature, shows which test proves each acceptance criterion, verifies each quality, and records it all as evidence from the sdd-methodology template; then it has the whole feature reviewed independently (sdd-review). When something fails, it records what failed and sends the feature back to Design for fix tasks; when everything passes, the feature moves on to Document. Use when the user invokes /sdd-verify, or asks to verify, check or validate a built feature as a whole. Not for reviewing a single task or for writing code."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1, which says how the whole run applies it.
@@ -30,10 +30,10 @@ Your task is to confirm that the feature as a whole does what its requirements s
 
 Verify has two steps:
 
-- **The full check:** you run every check the project has against the feature workspace, show which test proves each acceptance criterion, verify each quality, and record it all as **evidence**.
+- **The full check:** you establish full evidence for the finished feature, show which test proves each acceptance criterion, verify each quality, and record it all as **evidence**.
 - **The feature review:** the `sdd-review` skill judges the whole feature independently, in a subagent, against the requirements, the design and the evidence.
 
-The `sdd-methodology` skill defines where each artifact lives, the evidence template, how tests name the criteria they prove, and how the running records are kept (its artifacts reference), and how Verify fits in the whole method (its methodology reference). You MUST load it, and you MUST write the evidence from its template.
+The `sdd-methodology` skill defines where each artifact lives, the evidence template, how tests name the criteria they prove, and how the running records are kept (its artifacts reference), and how Verify fits in the whole method and when evidence holds (its methodology reference, "Checks and evidence"). You MUST load it, and you MUST write the evidence from its template.
 
 Your objective is NOT to get the feature through. It is to find out, with evidence, whether it works as specified, and to say plainly where it doesn't.
 
@@ -56,7 +56,7 @@ Apply it throughout the whole workflow:
 
 ### 2.1 Observe, never assume
 
-Every result in the evidence comes from something that actually ran or was actually inspected. A check that did not run is not a pass; a test that exists but was not run proves nothing.
+Every result in the evidence comes from something that actually ran or was actually inspected, on exactly the content being verified. A check that did not run is not a pass; a test that exists but was not run proves nothing.
 
 ### 2.2 The requirements are the measure
 
@@ -64,7 +64,7 @@ The feature is judged against the approved requirements: every acceptance criter
 
 ### 2.3 Independence
 
-The feature review runs separately, in a subagent that receives only the files. You did not build the tasks; you check their result as a whole, from the feature workspace.
+The feature review runs separately, in a subagent that receives only the files. You did not build the tasks; you check their result as a whole, from the feature workspace. Independence comes from judging again, not from repeating a run whose evidence holds.
 
 ### 2.4 Verify changes nothing
 
@@ -85,9 +85,9 @@ Everything goes into the feature's files: the evidence, the review files, the de
 - **The requirements:** every acceptance criterion and every quality, with how each quality is verified.
 - **The design and the plan:** what covers each requirement, and which task delivers each criterion.
 - **The constitution:** its quality and verification expectations.
-- **The stack:** the commands that run the project's tests and checks.
+- **The stack:** the commands of the full level.
 - **The skills catalogue:** load the approved skills that apply to Verify, as the artifacts reference describes ("The skills catalogue").
-- **The state record:** the tasks, and the failures that were already known when Build started.
+- **The state record:** the tasks, the evidence of the checks run, and the failures that were already known when Build started.
 - **The decisions record,** and the earlier evidence and feature reviews, if Verify has run before.
 
 ### 3.2 Build must be finished
@@ -106,13 +106,13 @@ Build is finished, and the state record moves the feature to Verify. Run the who
 
 ### 4.2 Verify after fix tasks
 
-Fix tasks were added after an earlier run, and Build has integrated them. Run the whole phase again from the start, as the next run. The earlier evidence and feature reviews are context, never a substitute for checking again.
+Fix tasks were added after an earlier run, and Build has integrated them. Run the whole phase again from the start, as the next run. The fix changed the code, so the earlier evidence is stale: the full level runs again, except for the checks shown not to read what changed. The traceability, the qualities the fix could affect and the feature review are done again.
 
 ### 4.3 A Verify in progress
 
 The state record shows the feature in Verify. Resume as the artifacts reference describes ("Running records"):
 
-- **The full check was interrupted:** run it again.
+- **The full check was interrupted:** continue it; a run that didn't finish is run again.
 - **The evidence exists and the feature review was not started or not finished:** start or continue the review.
 - **A decision about an unverified quality is waiting:** collect the answer, or put it to the human again.
 
@@ -152,12 +152,12 @@ Completion criteria:
 ### Phase 2 — The Full Check
 
 Objective:
-Run everything the project can check against the feature, and record what it showed.
+Have a result for everything the project can check on the finished feature, and record what it showed.
 
 Activities:
 
-1. **Checks:** run the full test suite and every other check the project has, in the feature workspace, at its latest saved version, using the commands the stack lists. Record each command and its result. Compare the failures with the known ones: a known failure is reported, but it is not a failure of this feature.
-2. **Traceability:** for each acceptance criterion, find the tests that name its full ID, and the result of each one in this run. Show, for each requirement, its criteria, the components, interfaces and tasks that cover them, and their tests. A criterion with no test that names it, or whose tests fail, is a failure.
+1. **Checks:** establish full evidence for the feature workspace at its latest saved version. If the latest full run holds for it and its output is available, use it, and say so. Otherwise run the full level, using the commands the stack lists. Record each command, its result, and the saved version it ran on. Compare the failures with the known ones: a known failure is reported, but it is not a failure of this feature.
+2. **Traceability:** for each acceptance criterion, find the tests that name its full ID, and the result of each one in the full run used. Show, for each requirement, its criteria, the components, interfaces and tasks that cover them, and their tests. A criterion with no test that names it, or whose tests fail, is a failure.
 3. **Qualities:** verify each non-functional requirement as its Verify field says: run the test, take the measurement, or do the inspection, and record the target and what was measured.
 4. **Unverified qualities:** when a quality cannot be verified in the environment available, record it as unverified, with the reason, and open a decision entry for the human: they accept verifying it later, as a recorded risk, or provide what is needed.
 5. **What failed:** record every failing check, criterion and quality, with what was observed, what was expected, the likely cause marked as an inference, and whether it seems to lie in the code, the design or the plan, or the requirements.
@@ -216,7 +216,7 @@ If a check cannot run (a missing tool, a broken command, an environment that isn
 
 ### 7.2 A flaky result
 
-If a test passes and fails on repeated runs without a change, record it as a failure: a result that cannot be trusted is not evidence. Say that it is intermittent, with what you observed.
+If a test passes and fails on repeated runs without a change, record it as a failure: a result that cannot be trusted is not evidence. Only a test recorded as a known failure, shown to be unreliable without this feature's changes, doesn't fail the feature. Say that it is intermittent, with what you observed.
 
 ### 7.3 A problem in the requirements
 
@@ -235,8 +235,8 @@ If you cannot inspect or run something that matters, say what remains unverified
 
 ## 9. Quality Checks Before the Outcome
 
-- Every check the project has was run, or its absence is recorded as a limit.
-- Every acceptance criterion appears in the traceability matrix, with its tests and their result in this run.
+- Every check the project has was run on exactly this content, or its absence is recorded as a limit.
+- Every acceptance criterion appears in the traceability matrix, with its tests and their result in the full run used.
 - Every quality has a result, or is unverified and put to the human.
 - Every failure records what was observed and what was expected.
 - The evidence's result matches what it records.
@@ -258,7 +258,7 @@ When Verify is finished, or when you stop, report:
 
 1. The outcome, where the feature goes next, and why.
 2. The run number, and the saved version checked.
-3. The checks, with their results, and the known failures.
+3. The checks, with their results, how long they took, whether an earlier full run was used, and the known failures.
 4. How many acceptance criteria and qualities passed, failed, or are unverified.
 5. The feature review's verdict, and its blocking findings.
 6. What failed, in a few lines each.

@@ -71,14 +71,14 @@ These live in the feature's folder, `specs/NNN-<slug>/`.
 
 | File | What it is | Template | Created in | Built from |
 |---|---|---|---|---|
-| `state.yaml` | where the feature stands: the roadmap item it delivers and its kind, phase, step, status, what the next run must do, what waits, tasks, stale files, history | `state.yaml` | feature start; updated after every step | — |
+| `state.yaml` | where the feature stands: the roadmap item it delivers and its kind, phase, step, status, what the next run must do, what waits, tasks, the evidence of the checks run, stale files, history | `state.yaml` | feature start; updated after every step | — |
 | `decisions.md` | every question, answer and decision about the feature | `decisions.md` | feature start; added to throughout | — |
 | `question.md` | the question a decision item must settle | `question.md` | Frame | the request and the Discover answers |
 | `brief.md` | the problem, the users, the desired outcome, the success criteria, the scope and non-goals, constraints, assumptions, open questions and risks | `brief.md` | Define | the request and the Discover answers |
 | `requirements.md` | the requirements and their acceptance criteria, the qualities the feature needs, and the exclusions, as observable behaviour | `requirements.md` | Define | `brief.md` |
 | `research/Q-nn-<slug>.md` | the answer to one question, with evidence, confidence and sources; for a choice, every viable option compared | `research.md` | any phase | — |
 | `design.md` | how the feature is built: components, interfaces, data, technologies, qualities, failure modes, and the task list | `design.md` | Design | `brief.md`, `requirements.md` |
-| `plan.md` | how to approach each task: what it delivers, its dependencies, technologies and files, how it is checked, its risks | `plan.md` | Design | `design.md`, `requirements.md` |
+| `plan.md` | how to approach each task: what it delivers, its dependencies, technologies and files, how it is checked, what else it could affect, its risks; and where the planned full runs go | `plan.md` | Design | `design.md`, `requirements.md` |
 | `reviews/<kind>[-<target>]-r<n>.md` | one review round: the findings and the verdict; for example `design-r1.md`, `task-T-03-r2.md`, `fairness-H-02-r1.md`, `feature-r1.md` | `review.md` | Design, Build, Verify | the file under review |
 | `reviews/findings-<n>.md` | findings about an artifact, raised outside a review | `review.md` | any phase | — |
 | `reviews/<review-file>-answers.md` | the answer to each finding: `R1-03: fixed (design.md@3)` or `R1-03: rejected: <reason>`, one line per finding | none | after each review | the review |
@@ -194,6 +194,15 @@ If the two ever disagree, `decisions.md` is correct and the artifact is fixed.
 Everything waiting for the human lives in one place: an open `H-nn` entry, or an unanswered `Q-nn` question, in `decisions.md`. `state.yaml` lists only their IDs, in `waiting-for-human`, and sets `status` to `waiting-for-human` when nothing else can go on.
 
 Work that doesn't depend on the answer can continue in the meantime.
+
+### 7.6 Evidence of the checks
+
+`state.yaml` holds, in `evidence`, the latest run of each level: the saved version checked, when, the environment where it matters, the result, how long it took, and where its output is. A run replaces the earlier one of its level. A run that failed is recorded too, with its cause once it is shown.
+
+- Whether evidence still holds, and what each moment needs, is defined in [methodology.md](methodology.md), section 13, "Checks and evidence". To know whether it holds, compare the content of the version checked with the content at hand.
+- A new feature starts from the baseline's evidence: that of the last feature accepted, in its `state.yaml`, if it holds for the baseline.
+- Keep the output of the latest full run until Verify has used it: the traceability matrix needs the result of each test. Without the output, the run is repeated.
+- `evidence/README.md` is the full record of a Verify run; `state.yaml` only points to it.
 
 ## 8. The skills catalogue
 

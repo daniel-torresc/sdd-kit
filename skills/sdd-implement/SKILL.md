@@ -4,7 +4,7 @@ name: sdd-implement
 
 # Always in context: Claude uses it to decide when to load this skill, so it says what the skill
 # does, its modes, and when to use it. Kept on one line with no ": " so every YAML parser reads it.
-description: "Implements one task of an SDD (spec-driven development) plan. In the task's own workspace, it builds what the task asks, from the approved design and the plan, together with the tests that show each of its acceptance criteria holds, following the constitution's practices, the stack and the skills the task names, and runs the project's checks. It also fixes the findings of a task review, or a task whose integration broke the full test suite. It stays within the task, never improvises around the design, and reports what it built or what blocks it. Use it whenever the Build phase implements or fixes a task, normally in a subagent with its own task workspace, or when the user invokes /sdd-implement or asks to implement a specific task."
+description: "Implements one task of an SDD (spec-driven development) plan. In the task's own workspace, it builds what the task asks, from the approved design and the plan, together with the tests that show each of its acceptance criteria holds, following the constitution's practices, the stack and the skills the task names, and runs the checks a finished task needs. It also fixes the findings of a task review, or a task that broke something once integrated. It stays within the task, never improvises around the design, and reports what it built or what blocks it. Use it whenever the Build phase implements or fixes a task, normally in a subagent with its own task workspace, or when the user invokes /sdd-implement or asks to implement a specific task."
 
 # Shown after the command name while the user types it. Whatever they pass fills the
 # placeholder in the "User input" subsection of section 1.
@@ -30,9 +30,9 @@ You work in one of three modes:
 
 - **Implement:** build the task for the first time.
 - **Fix review findings:** answer and fix the findings of a task review.
-- **Fix a failed integration:** fix the task after its integration made the feature's full test suite fail.
+- **Fix a failed integration:** fix the task after its integration, or a planned full run, showed that it broke something.
 
-The `sdd-methodology` skill defines where each artifact lives, the IDs and how tests name them (its artifacts reference), how Build works (its methodology reference), and the project's version-control conventions. You MUST load it.
+The `sdd-methodology` skill defines where each artifact lives, the IDs and how tests name them (its artifacts reference), how Build works and which checks a task needs (its methodology reference, "Checks and evidence"), and the project's version-control conventions. You MUST load it.
 
 Your objective is NOT to write as much code as possible, nor to improve whatever you touch. It is to deliver exactly what the task asks, proven by tests, built the way the design and the project say, and nothing else.
 
@@ -103,7 +103,7 @@ Before building, establish:
 
 1. **The feature and the task:** the task's ID, defined in the plan.
 2. **The mode:** implement, fix review findings, or fix a failed integration.
-3. **The starting point:** the feature workspace, with every task the task depends on already integrated into it. In a fix mode, the task's existing workspace.
+3. **The starting point:** the feature workspace, with every task the task depends on already integrated into it. In a fix mode, the task's existing workspace, or, if it was already cleaned up, a new one from the feature workspace.
 4. **The task workspace:** named as the project's version-control practices define (artifacts reference, "Version control").
 
 Check that the design is approved and the plan is checked. Take the rest from the user input, the plan and the feature's state record.
@@ -116,7 +116,7 @@ If something essential is missing, or a dependency is not integrated yet, do not
 
 1. Load the `sdd-methodology` skill. Read the artifacts reference, and the Build section of the methodology reference.
 2. Read what you work from (section 3), and load the skills that apply.
-3. Run the task's checks and the project's checks on the starting point, using the commands the stack lists, so that you know what already fails before you change anything.
+3. Read, in the state record, the evidence for the starting point and the known failures, so that you know what already fails before you change anything. Don't run the checks again. Only when there is no evidence that holds, run the quick level once.
 
 ### Phase 2 — Implement
 
@@ -148,8 +148,8 @@ Only in the fix-integration mode.
 
 ### Phase 5 — Check
 
-1. Run the task's tests and every check the project has, using the commands the stack lists.
-2. Everything the task touches passes, and nothing fails that did not fail before you started.
+1. On the last saved version, run the targeted tests (those of the task, and of what the plan says it could affect) and the quick level, using the commands the stack lists. Don't run the full level when the stack has a quick one, unless the task or the constitution asks for it.
+2. Everything the task touches passes, and nothing fails that did not fail before you started. Show the cause of any failure you attribute to something else, as the methodology reference describes ("Checks and evidence").
 3. Check your own work against section 7, and fix what it finds.
 
 If something fails and you cannot fix it within the task, report it (section 6).
@@ -181,7 +181,7 @@ Never guess past one of these, and never work around it with a change outside th
 - Errors and failures are handled as the design says.
 - No security flaw, secret, or unsafe operation is introduced.
 - No debugging code, dead code, or unexplained to-do is left.
-- The task's tests and the project's checks pass, with no new failures.
+- The targeted tests and the quick level pass on the last saved version, with no new failures.
 - Every saved version follows the project's version-control practices.
 
 ## 8. Report
@@ -191,7 +191,7 @@ Report, briefly:
 1. **Status:** `done` or `blocked`.
 2. **Workspace:** the task workspace, and its last saved version.
 3. **Delivered:** each acceptance criterion, with the tests that prove it.
-4. **Checks:** what ran, and the result, including failures that existed before you started.
+4. **Checks:** what ran, at which level and on which saved version, how long it took, where the output is, and the result, including failures that existed before you started.
 5. **Files changed,** and the reason for any change outside the task's list.
 6. **Decided along the way:** notable choices you made, each with its reason.
 7. **Documentation impact:** what the change affects in the project's documentation.

@@ -377,6 +377,8 @@ Potential topics include:
 
 Do not assume that all of these categories must be populated. Follow the supplied schema and include only relevant choices.
 
+Establish the project's commands too, and its levels of checks: the full level is every check the project has, and the quick level leaves out only the slow ones. How the levels are used is defined in the methodology reference ("Checks and evidence"). In a brownfield project, base them on how long the checks really take. Propose a quick level only when the full one is slow enough to hold the work back, say which checks it leaves out, and let the user confirm it. A project with nothing to run yet leaves it for the feature that first needs it.
+
 For each material technical decision, distinguish among:
 
 - Established choice: explicitly selected or reliably established by existing project evidence.
